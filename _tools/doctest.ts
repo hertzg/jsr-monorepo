@@ -8,83 +8,32 @@
  * Each block is written to `node_modules/.cache/doctest/` with its relative
  * imports rewritten to absolute paths, then run in its own process.
  */
-import { Glob } from "bun";
-import { mkdir, rm, stat } from "node:fs/promises";
+import { mkdir, rm } from "node:fs/promises";
 import { availableParallelism } from "node:os";
 import { dirname, join, resolve } from "node:path";
+import {
+  type Example,
+  extractExamples,
+  listSourceFiles,
+  rewriteRelativeImports,
+} from "./examples.ts";
 import { ROOT_DIR } from "./utils.ts";
-
-interface Example {
-  sourceFile: string;
-  sourceLine: number;
-  code: string;
-}
 
 interface Failure {
   example: Example;
   output: string;
 }
 
-const RUNNABLE_LANGUAGES = ["ts", "typescript", "js", "javascript"];
-
-function isDocumentedSource(file: string): boolean {
-  return !/(\.test\.ts|_test\.ts|\.bench\.ts|\.d\.ts)$/.test(file) &&
-    !/(^|\/)(node_modules|dist|adr|_bench)\//.test(file);
-}
-
-async function listSourceFiles(path: string): Promise<string[]> {
-  if ((await stat(path)).isFile()) return [path];
-  const files: string[] = [];
-  for await (const file of new Glob("**/*.ts").scan(path)) {
-    if (isDocumentedSource(file)) files.push(join(path, file));
-  }
-  return files.sort();
-}
-
-function countLinesBefore(text: string, index: number): number {
-  return text.slice(0, index).split("\n").length;
-}
-
-function extractExamples(sourceFile: string, source: string): Example[] {
-  const examples: Example[] = [];
-  for (const comment of source.matchAll(/\/\*\*[\s\S]*?\*\//g)) {
-    const body = comment[0]
-      .split("\n")
-      .map((line) => line.replace(/^\s*\*\s?/, ""))
-      .join("\n");
-    const fence = /^(`{3,})(\w*)([^\n]*)\n([\s\S]*?)^\1\s*$/gm;
-    for (const block of body.matchAll(fence)) {
-      const [, , language, attributes, code] = block;
-      if (!RUNNABLE_LANGUAGES.includes(language)) continue;
-      if (/\bignore\b/.test(attributes)) continue;
-      examples.push({
-        sourceFile,
-        sourceLine: countLinesBefore(source, comment.index) +
-          countLinesBefore(body, block.index),
-        code,
-      });
-    }
-  }
-  return examples;
-}
-
-function absolutizeRelativeImports(code: string, fromDir: string): string {
-  return code.replace(
-    /(\bfrom\s+|\bimport\s*\(?\s*)"(\.{1,2}\/[^"]+)"/g,
-    (_match, keyword: string, specifier: string) =>
-      `${keyword}"${resolve(fromDir, specifier)}"`,
-  );
-}
-
 async function runExample(
   example: Example,
   scriptFile: string,
 ): Promise<Failure | undefined> {
+  const fromDir = dirname(resolve(example.sourceFile));
   await Bun.write(
     scriptFile,
-    absolutizeRelativeImports(
+    rewriteRelativeImports(
       example.code,
-      dirname(resolve(example.sourceFile)),
+      (specifier) => resolve(fromDir, specifier),
     ),
   );
   const child = Bun.spawn([process.execPath, scriptFile], {

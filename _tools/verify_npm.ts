@@ -11,6 +11,10 @@
  *
  * - imports every `exports` entry under `bun` (in the bun install),
  * - imports every `exports` entry under `node` (in the npm install),
+ * - runs every JSDoc `@example` of the package under `node`, against the
+ *   installed package: relative imports in an example point at the built
+ *   `.js` file in the consumer's `node_modules`, so code that only works on
+ *   Bun or Deno (a missing `Uint8Array.prototype.toHex`) fails here,
  * - type-checks an import of every `exports` entry with `strict` and
  *   `skipLibCheck: false`.
  *
@@ -19,7 +23,13 @@
 import { $, Glob } from "bun";
 import { mkdir, mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, parse, relative, resolve } from "node:path";
+import {
+  type Example,
+  extractExamples,
+  listSourceFiles,
+  rewriteRelativeImports,
+} from "./examples.ts";
 import { ROOT_DIR } from "./utils.ts";
 
 const DIST_DIR = join(ROOT_DIR, "dist");
@@ -29,6 +39,7 @@ const CHECK_NAMES = [
   "bun import",
   "npm install",
   "node import",
+  "node examples",
   "typecheck",
 ] as const;
 
@@ -74,8 +85,27 @@ async function writeConsumer(
   dir: string,
   pkg: BuiltPackage,
   packages: BuiltPackage[],
+  examples: Example[],
 ): Promise<void> {
   await mkdir(dir, { recursive: true });
+  // What the examples import: the `@std/*` test packages of the root, and the
+  // sibling packages they name.
+  const rootManifest = await Bun.file(join(ROOT_DIR, "package.json"))
+    .json() as {
+      devDependencies: Record<string, string>;
+    };
+  const stdPackages = Object.fromEntries(
+    Object.entries(rootManifest.devDependencies)
+      .filter(([name]) => name.startsWith("@std/")),
+  );
+  const importedSiblings = Object.fromEntries(
+    packages
+      .filter((sibling) =>
+        sibling.name !== pkg.name &&
+        examples.some((example) => example.code.includes(`"${sibling.name}`))
+      )
+      .map((sibling) => [sibling.name, `file:${sibling.tarball}`]),
+  );
   const overrides = Object.fromEntries(
     packages
       .filter((sibling) => sibling.name !== pkg.name)
@@ -89,13 +119,20 @@ async function writeConsumer(
         private: true,
         type: "module",
         dependencies: { [pkg.name]: `file:${pkg.tarball}` },
-        devDependencies: { "@types/node": "^24.0.0", typescript: "^5.9.0" },
+        devDependencies: {
+          "@types/node": "^24.0.0",
+          typescript: "^5.9.0",
+          ...stdPackages,
+          ...importedSiblings,
+        },
         overrides,
       },
       null,
       2,
     ),
   );
+  // The `@std/*` aliases are `npm:@jsr/std__*`, which only JSR's npm registry has.
+  await Bun.write(join(dir, ".npmrc"), "@jsr:registry=https://npm.jsr.io\n");
   await Bun.write(
     join(dir, "imports.mjs"),
     pkg.specifiers
@@ -138,6 +175,58 @@ async function runCheck(
   return { check, output: output.split("\n").slice(0, 12).join("\n") };
 }
 
+/** Extracts the package's JSDoc examples from its workspace source. */
+async function listExamples(pkg: BuiltPackage): Promise<Example[]> {
+  const sourceDir = join(ROOT_DIR, "packages", pkg.name);
+  const examples: Example[] = [];
+  for (const file of await listSourceFiles(sourceDir)) {
+    examples.push(...extractExamples(file, await Bun.file(file).text()));
+  }
+  return examples;
+}
+
+/**
+ * Runs each example under `node` in the consumer. Relative imports are
+ * redirected from the workspace source to the built file in `node_modules`.
+ */
+async function runExamples(
+  pkg: BuiltPackage,
+  examples: Example[],
+  consumerDir: string,
+): Promise<CheckFailure | undefined> {
+  const sourceDir = join(ROOT_DIR, "packages", pkg.name);
+  const installedDir = join(consumerDir, "node_modules", pkg.name);
+  const failures: string[] = [];
+  for (const [index, example] of examples.entries()) {
+    const file = join(consumerDir, "examples", `${index}.ts`);
+    await Bun.write(
+      file,
+      rewriteRelativeImports(example.code, (specifier) => {
+        const source = resolve(dirname(example.sourceFile), specifier);
+        const { dir, name } = parse(relative(sourceDir, source));
+        return join(installedDir, dir, `${name}.js`);
+      }),
+    );
+    const failure = await runCheck(
+      "node examples",
+      $`node ${file}`.cwd(consumerDir),
+    );
+    if (failure) {
+      const location = `${
+        relative(ROOT_DIR, example.sourceFile)
+      }:${example.sourceLine}`;
+      failures.push(`${location}\n${failure.output}`);
+    }
+  }
+  if (failures.length === 0) return undefined;
+  return {
+    check: "node examples",
+    output: `${failures.length} of ${examples.length} examples failed\n${
+      failures.slice(0, 3).join("\n")
+    }`,
+  };
+}
+
 /**
  * Installs one package into fresh consumers and runs every check.
  * A failed install skips the checks that depend on it.
@@ -150,8 +239,12 @@ async function verifyPackage(
   const slug = pkg.name.replace("/", "__");
   const bunDir = join(workDir, "consumers", slug, "bun");
   const npmDir = join(workDir, "consumers", slug, "npm");
-  await writeConsumer(bunDir, pkg, packages);
-  await writeConsumer(npmDir, pkg, packages);
+  const examples = await listExamples(pkg);
+  if (examples.length === 0) {
+    console.log(`note ${pkg.name}: no JSDoc examples, nothing runs under node`);
+  }
+  await writeConsumer(bunDir, pkg, packages, examples);
+  await writeConsumer(npmDir, pkg, packages, examples);
 
   const failures: (CheckFailure | undefined)[] = [];
   const bunInstall = await runCheck("bun install", $`bun install`.cwd(bunDir));
@@ -169,6 +262,7 @@ async function verifyPackage(
   if (!npmInstall) {
     failures.push(
       await runCheck("node import", $`node imports.mjs`.cwd(npmDir)),
+      await runExamples(pkg, examples, npmDir),
       await runCheck(
         "typecheck",
         $`node node_modules/typescript/bin/tsc -p .`.cwd(npmDir),
