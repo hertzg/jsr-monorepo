@@ -3,6 +3,8 @@
  */
 
 import { md5 } from "@noble/hashes/legacy.js";
+import { decodeBase64, encodeBase64 } from "@std/encoding/base64";
+import { encodeHex } from "@std/encoding/hex";
 import { createCipher } from "./cipher/cipher.ts";
 
 export interface EncryptionOptions {
@@ -37,7 +39,9 @@ export interface Encryption {
 export function createEncryption(options: EncryptionOptions): Encryption {
   const { modulus, exponent, username, password } = options;
   const cipher = createCipher({ modulus, exponent });
-  const hash = md5(new TextEncoder().encode(`${username}${password}`)).toHex();
+  const hash = encodeHex(
+    md5(new TextEncoder().encode(`${username}${password}`)),
+  );
 
   return {
     key: cipher.key,
@@ -48,7 +52,7 @@ export function createEncryption(options: EncryptionOptions): Encryption {
       signature: Record<string, string> = {},
     ): EncryptedPayload => {
       const encryptedData = cipher.aesEncrypt(data);
-      const dataBase64 = encryptedData.toBase64();
+      const dataBase64 = encodeBase64(encryptedData);
 
       const signed = new URLSearchParams(signature);
       signed.set("h", hash);
@@ -60,11 +64,11 @@ export function createEncryption(options: EncryptionOptions): Encryption {
 
       return {
         data: dataBase64,
-        sign: encryptedSignature.toHex(),
+        sign: encodeHex(encryptedSignature),
       };
     },
     decrypt: (data: string): string => {
-      const decrypted = cipher.aesDecrypt(Uint8Array.fromBase64(data));
+      const decrypted = cipher.aesDecrypt(decodeBase64(data));
       return new TextDecoder().decode(decrypted);
     },
   };

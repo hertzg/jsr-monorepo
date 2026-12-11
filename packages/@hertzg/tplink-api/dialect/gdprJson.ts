@@ -12,6 +12,7 @@
  * separate package. What differs is documented on each member below.
  */
 
+import { encodeBase64 } from "@std/encoding/base64";
 import {
   ACT,
   type Action,
@@ -69,7 +70,7 @@ const WRITE_TYPES: ReadonlySet<ActionType> = new Set([
 const DEFAULT_STACK = "0,0,0,0,0,0";
 
 function base64(text: string): string {
-  return new TextEncoder().encode(text).toBase64();
+  return encodeBase64(new TextEncoder().encode(text));
 }
 
 function jsonHeaders(baseUrl: string): Record<string, string> {

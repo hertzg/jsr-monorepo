@@ -45,6 +45,7 @@
         "@hertzg/mymagti-api": "workspace:*",
         "@hertzg/reolink-api": "workspace:*",
         "@hertzg/routeros-api": "workspace:*",
+        "@hertzg/rtsp": "workspace:*",
         "@hertzg/tplink-api": "workspace:*",
         "@hertzg/wg-conf": "workspace:*",
         "@hertzg/wg-ini": "workspace:*",
@@ -365,12 +366,17 @@
       "name": "@hertzg/routeros-api",
       "version": "0.1.2",
     },
+    "packages/@hertzg/rtsp": {
+      "name": "@hertzg/rtsp",
+      "version": "0.2.0",
+    },
     "packages/@hertzg/tplink-api": {
       "name": "@hertzg/tplink-api",
       "version": "1.5.0",
       "dependencies": {
         "@noble/ciphers": "^2.1.1",
         "@noble/hashes": "^2.0.1",
+        "@std/encoding": "npm:@jsr/std__encoding@^1.0.10",
       },
       "devDependencies": {
         "mitata": "^1.0.34",
@@ -525,6 +531,8 @@
     "@hertzg/reolink-api": ["@hertzg/reolink-api@workspace:packages/@hertzg/reolink-api"],
 
     "@hertzg/routeros-api": ["@hertzg/routeros-api@workspace:packages/@hertzg/routeros-api"],
+
+    "@hertzg/rtsp": ["@hertzg/rtsp@workspace:packages/@hertzg/rtsp"],
 
     "@hertzg/tplink-api": ["@hertzg/tplink-api@workspace:packages/@hertzg/tplink-api"],
 

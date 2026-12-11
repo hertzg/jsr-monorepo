@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import { assertEquals } from "@std/assert";
+import { decodeHex } from "@std/encoding/hex";
 import { assertSpyCalls, resolvesNext, spy } from "@std/testing/mock";
 import { createEncryption, type Encryption } from "./client/encryption.ts";
 import { execute } from "./execute.ts";
@@ -13,10 +14,10 @@ const SEQUENCE = 742334261;
  * `authenticate.test.ts` uses. At this size a command signature (`h&s`) fits in
  * exactly one RSA block, which is what the 128-hex-char assertion below pins.
  */
-const MODULUS = Uint8Array.fromHex(
+const MODULUS = decodeHex(
   "b3096650d220465f74878dbbced0d240218e04068dbb7f2496019751b17066e46b58d5e9fdbc6a6201eb9cd1a611b94ceffec43563260a55922c520a760c32ed",
 );
-const EXPONENT = Uint8Array.fromHex("010001");
+const EXPONENT = decodeHex("010001");
 
 function newEncryption(): Encryption {
   return createEncryption({

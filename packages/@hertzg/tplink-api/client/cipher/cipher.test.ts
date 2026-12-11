@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import { assertEquals } from "@std/assert";
+import { decodeHex, encodeHex } from "@std/encoding/hex";
 import { cbc } from "@noble/ciphers/aes.js";
 import { md5 } from "@noble/hashes/legacy.js";
 import { createMontgomeryParams } from "./montgomery.ts";
@@ -43,7 +44,7 @@ test("AES-128-CBC encrypt matches node:crypto", () => {
     const encrypted = cipher.encrypt(plaintext);
 
     assertEquals(
-      encrypted.toHex(),
+      encodeHex(encrypted),
       tc.expected,
       `AES encrypt failed for "${tc.plaintext}"`,
     );
@@ -75,7 +76,7 @@ test("AES-128-CBC decrypt matches node:crypto", () => {
   for (const tc of testCases) {
     const key = new TextEncoder().encode(tc.key);
     const iv = new TextEncoder().encode(tc.iv);
-    const ciphertext = Uint8Array.fromHex(tc.ciphertext);
+    const ciphertext = decodeHex(tc.ciphertext);
 
     const cipher = cbc(key, iv);
     const decrypted = cipher.decrypt(ciphertext);
@@ -128,7 +129,7 @@ test("MD5 hash matches node:crypto", () => {
     const hash = md5(input);
 
     assertEquals(
-      hash.toHex(),
+      encodeHex(hash),
       tc.expected,
       `MD5 hash failed for "${tc.input}"`,
     );
@@ -229,14 +230,14 @@ test("RSA multi-chunk encryption matches node:crypto", () => {
   const fullEncrypted = bigIntToBytes(acc, chunkCount * rsaChunkSize);
 
   assertEquals(fullEncrypted.length, 384);
-  assertEquals(fullEncrypted.toHex(), expected);
+  assertEquals(encodeHex(fullEncrypted), expected);
 });
 
 test("createCipher allows multiple encryptions with same instance", () => {
-  const modulus = Uint8Array.fromHex(
+  const modulus = decodeHex(
     "b3096650d220465f74878dbbced0d240218e04068dbb7f2496019751b17066e46b58d5e9fdbc6a6201eb9cd1a611b94ceffec43563260a55922c520a760c32ecacfbc872006aacb202a5e573814c3e02a91fc4221635e2818a249629989d6a953eed30bd088dde1e6b933eea6f18c7f962b47e674c8f758059064178556320c7",
   );
-  const exponent = Uint8Array.fromHex("010001");
+  const exponent = decodeHex("010001");
   const key = new TextEncoder().encode("0123456789abcdef");
   const iv = new TextEncoder().encode("fedcba9876543210");
 
