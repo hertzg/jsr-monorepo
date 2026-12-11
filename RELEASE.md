@@ -40,7 +40,8 @@ regardless of the commit scope. Scopes are still used for changelog formatting.
    - Per-package `CHANGELOG.md` entries
 3. When ready to release, merge the release PR
 4. Release Please creates per-package GitHub Releases with tags
-5. The same workflow run publishes every package to JSR and to npm
+5. The same workflow run publishes every package to JSR and to npm, in two
+   jobs: `publish-jsr` and `publish-npm`
 
 `package.json` is the only place a version lives. A sibling dependency is
 written `workspace:^`, so it follows the sibling's version without a sync step.
@@ -63,12 +64,40 @@ package's `package.json` selects.
   cannot reach npm.jsr.io.
 - Never run `bun publish` or `npm publish` inside `packages/`. That would ship
   TypeScript source with unresolvable dependencies. Only `dist/` is publishable.
-- Both publishes skip versions that already exist, so re-running a failed
-  release job is safe.
+- Both publishes skip versions that already exist (`jsr publish` prints
+  "Skipping, already published" and succeeds; the npm loop checks
+  `npm view name@version` first). Publishing again is always safe.
+- npm packages go out dependencies first. The order is computed from each
+  `package.json`, so `@hertzg/binstruct` is published before every
+  `@binstruct/*` package. A failure midway never leaves a package on npm whose
+  sibling dependency is missing.
 
 Both registries authenticate the workflow through OIDC. No publish token is
 stored, apart from `NPM_TOKEN` while a package is published for the first time
 (npm only lets a trusted publisher be configured on a package that exists).
+The npm CLI tries OIDC first on every publish and uses the token only if that
+fails. The workflow sets `NODE_AUTH_TOKEN` only when the secret exists, so with
+no secret the publish runs on OIDC alone. Delete `NPM_TOKEN` once every package
+has a trusted publisher.
+
+Permissions are per job. `release-please` gets `contents: write` and
+`pull-requests: write`. The two publish jobs get `contents: read` and
+`id-token: write`. The workflow runs only on `push` to `main` and on manual
+dispatch from `main`, never on `pull_request`.
+
+## Finishing a Half-Done Release
+
+Say JSR published and npm failed, or the reverse. There are two ways to finish:
+
+1. **Re-run failed jobs.** On the workflow run, choose "Re-run failed jobs".
+   Only the failed publish job runs again. It keeps the `releases_created`
+   result of the first attempt.
+2. **Run the workflow by hand.** Choose "Run workflow" on `main` in the Actions
+   tab. Release Please is skipped. Both publish jobs build whatever version each
+   `package.json` holds and publish only what a registry is missing.
+
+Do not use "Re-run all jobs". Release Please has already tagged the release, so
+it reports no new release, and every publish job is skipped.
 
 ## Checking a Release Locally
 
