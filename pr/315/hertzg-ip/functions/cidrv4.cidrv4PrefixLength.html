@@ -1,0 +1,187 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>cidrv4PrefixLength | @hertzg/ip</title><meta name="description" content="Documentation for @hertzg/ip"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">@hertzg/ip</a>
+<div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="../modules/cidrv4.html">cidrv4</a></li>
+<li><a href="" aria-current="page">cidrv4PrefixLength</a></li></ul>
+<h1>Function cidrv4PrefixLength</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>Recovers the prefix length from an IPv4 CIDR block or network mask.</p>
+</div></section>
+<section class="tsd-panel">
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="cidrv4prefixlength"><span class="tsd-kind-call-signature">cidrv4PrefixLength</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">mask</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#cidrv4prefixlength" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Recovers the prefix length from an IPv4 network mask given as a
+32-bit unsigned integer.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">mask</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>The network mask as a 32-bit unsigned integer</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><p>The prefix length (0-32)</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-throws">
+<h4 class="tsd-anchor-link" id="throws">Throws<a href="#throws" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If the mask's one bits are not contiguous from the top</p>
+</div>
+<div class="tsd-tag-throws">
+<h4 class="tsd-anchor-link" id="throws-1">Throws<a href="#throws-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If the mask is not an integer in 0 to 0xFFFFFFFF</p>
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-recovering-prefix-lengths-from-numbers">Example: Recovering prefix lengths from numbers<a href="#example-recovering-prefix-lengths-from-numbers" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">assertEquals</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@std/assert&quot;</span><span class="hl-1">;</span><br/><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">cidrv4PrefixLength</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@hertzg/ip/cidrv4&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-7">assertEquals</span><span class="hl-1">(</span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-8">0xFFFFFF00</span><span class="hl-1">), </span><span class="hl-8">24</span><span class="hl-1">);</span><br/><span class="hl-7">assertEquals</span><span class="hl-1">(</span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-8">0xFFFF0000</span><span class="hl-1">), </span><span class="hl-8">16</span><span class="hl-1">);</span><br/><span class="hl-7">assertEquals</span><span class="hl-1">(</span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-8">0xFF000000</span><span class="hl-1">), </span><span class="hl-8">8</span><span class="hl-1">);</span><br/><span class="hl-7">assertEquals</span><span class="hl-1">(</span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-8">0xFFFFFFFF</span><span class="hl-1">), </span><span class="hl-8">32</span><span class="hl-1">);</span><br/><span class="hl-7">assertEquals</span><span class="hl-1">(</span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-8">0</span><span class="hl-1">), </span><span class="hl-8">0</span><span class="hl-1">);</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/ip/cidrv4.ts#L279">cidrv4.ts:279</a></li></ul></aside></div></li>
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="cidrv4prefixlength-1"><span class="tsd-kind-call-signature">cidrv4PrefixLength</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">cidr</span><span class="tsd-signature-symbol">:</span> <a href="../types/cidrv4.Cidrv4.html" class="tsd-signature-type tsd-kind-type-alias">Cidrv4</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#cidrv4prefixlength-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Returns the prefix length of an IPv4 CIDR block.</p>
+<p>A <a href="../types/cidrv4.PrefixedCidrv4.html" class="tsd-kind-type-alias">PrefixedCidrv4</a> gives back the prefix length it stores; a
+<a href="../types/cidrv4.MaskedCidrv4.html" class="tsd-kind-type-alias">MaskedCidrv4</a> has its mask converted, which is where this can
+throw: a mask such as <code>255.0.255.0</code> describes no prefix length, so a
+block storing one has no answer here (ADR 0006).</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">cidr</span>: <a href="../types/cidrv4.Cidrv4.html" class="tsd-signature-type tsd-kind-type-alias">Cidrv4</a></span>
+<div class="tsd-comment tsd-typography"><p>The CIDR block</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><p>The prefix length (0-32)</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-throws">
+<h4 class="tsd-anchor-link" id="throws-2">Throws<a href="#throws-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If a masked block's mask is not contiguous</p>
+</div>
+<div class="tsd-tag-throws">
+<h4 class="tsd-anchor-link" id="throws-3">Throws<a href="#throws-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If a masked block's mask is not a 32-bit unsigned integer</p>
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-both-dialects-yield-the-same-prefix-length">Example: Both dialects yield the same prefix length<a href="#example-both-dialects-yield-the-same-prefix-length" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">assertEquals</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@std/assert&quot;</span><span class="hl-1">;</span><br/><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">cidrv4PrefixLength</span><span class="hl-1">, </span><span class="hl-2">parseCidrv4</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@hertzg/ip/cidrv4&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-7">assertEquals</span><span class="hl-1">(</span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-7">parseCidrv4</span><span class="hl-1">(</span><span class="hl-3">&quot;192.168.1.0/24&quot;</span><span class="hl-1">)), </span><span class="hl-8">24</span><span class="hl-1">);</span><br/><span class="hl-7">assertEquals</span><span class="hl-1">(</span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">({ </span><span class="hl-2">address:</span><span class="hl-1"> </span><span class="hl-8">3232235776</span><span class="hl-1">, </span><span class="hl-2">mask:</span><span class="hl-1"> </span><span class="hl-8">0xFFFFFF00</span><span class="hl-1"> }), </span><span class="hl-8">24</span><span class="hl-1">);</span>
+</code><button type="button">Copy</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-a-non-contiguous-mask-has-no-prefix-length">Example: A non-contiguous mask has no prefix length<a href="#example-a-non-contiguous-mask-has-no-prefix-length" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">assertThrows</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@std/assert&quot;</span><span class="hl-1">;</span><br/><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">cidrv4PrefixLength</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@hertzg/ip/cidrv4&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-7">assertThrows</span><span class="hl-1">(() </span><span class="hl-5">=&gt;</span><span class="hl-1"> </span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">({ </span><span class="hl-2">address:</span><span class="hl-1"> </span><span class="hl-8">0</span><span class="hl-1">, </span><span class="hl-2">mask:</span><span class="hl-1"> </span><span class="hl-8">0xFF00FF00</span><span class="hl-1"> }), </span><span class="hl-2">TypeError</span><span class="hl-1">);</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/ip/cidrv4.ts#L310">cidrv4.ts:310</a></li></ul></aside></div></li>
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="cidrv4prefixlength-2"><span class="tsd-kind-call-signature">cidrv4PrefixLength</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">mask</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#cidrv4prefixlength-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Recovers the prefix length from an IPv4 network mask given in dotted
+decimal notation.</p>
+<p>The string is parsed with the same rules as <a href="addressv4.parseAddressv4.html" class="tsd-kind-function">parseAddressv4</a> -- four
+octets, each 0-255, no leading zeros -- and then interpreted as a mask
+rather than an address.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">mask</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>The network mask in dotted decimal notation (e.g. &quot;255.255.255.0&quot;)</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><p>The prefix length (0-32)</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-throws">
+<h4 class="tsd-anchor-link" id="throws-4">Throws<a href="#throws-4" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If the notation is malformed, or the mask's one bits
+are not contiguous from the top</p>
+</div>
+<div class="tsd-tag-throws">
+<h4 class="tsd-anchor-link" id="throws-5">Throws<a href="#throws-5" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If any octet is out of range (not 0-255)</p>
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-recovering-prefix-lengths-from-dotted-decimal">Example: Recovering prefix lengths from dotted decimal<a href="#example-recovering-prefix-lengths-from-dotted-decimal" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">assertEquals</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@std/assert&quot;</span><span class="hl-1">;</span><br/><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">cidrv4PrefixLength</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@hertzg/ip/cidrv4&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-7">assertEquals</span><span class="hl-1">(</span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-3">&quot;255.255.255.0&quot;</span><span class="hl-1">), </span><span class="hl-8">24</span><span class="hl-1">);</span><br/><span class="hl-7">assertEquals</span><span class="hl-1">(</span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-3">&quot;255.255.0.0&quot;</span><span class="hl-1">), </span><span class="hl-8">16</span><span class="hl-1">);</span><br/><span class="hl-7">assertEquals</span><span class="hl-1">(</span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-3">&quot;255.255.255.252&quot;</span><span class="hl-1">), </span><span class="hl-8">30</span><span class="hl-1">);</span><br/><span class="hl-7">assertEquals</span><span class="hl-1">(</span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-3">&quot;0.0.0.0&quot;</span><span class="hl-1">), </span><span class="hl-8">0</span><span class="hl-1">);</span><br/><span class="hl-7">assertEquals</span><span class="hl-1">(</span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-3">&quot;255.255.255.255&quot;</span><span class="hl-1">), </span><span class="hl-8">32</span><span class="hl-1">);</span>
+</code><button type="button">Copy</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-building-a-cidr-from-an-interface-netmask">Example: Building a CIDR from an interface netmask<a href="#example-building-a-cidr-from-an-interface-netmask" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">assertEquals</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@std/assert&quot;</span><span class="hl-1">;</span><br/><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">cidrv4PrefixLength</span><span class="hl-1">, </span><span class="hl-2">stringifyCidrv4</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@hertzg/ip/cidrv4&quot;</span><span class="hl-1">;</span><br/><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">parseAddressv4</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@hertzg/ip/addressv4&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-5">const</span><span class="hl-1"> { </span><span class="hl-6">address</span><span class="hl-1">, </span><span class="hl-6">netmask</span><span class="hl-1"> } = { </span><span class="hl-2">address:</span><span class="hl-1"> </span><span class="hl-3">&quot;192.168.1.42&quot;</span><span class="hl-1">, </span><span class="hl-2">netmask:</span><span class="hl-1"> </span><span class="hl-3">&quot;255.255.255.0&quot;</span><span class="hl-1"> };</span><br/><br/><span class="hl-7">assertEquals</span><span class="hl-1">(</span><br/><span class="hl-1">  </span><span class="hl-7">stringifyCidrv4</span><span class="hl-1">({</span><br/><span class="hl-1">    </span><span class="hl-2">address:</span><span class="hl-1"> </span><span class="hl-7">parseAddressv4</span><span class="hl-1">(</span><span class="hl-2">address</span><span class="hl-1">).</span><span class="hl-2">address</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-2">prefixLength:</span><span class="hl-1"> </span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-2">netmask</span><span class="hl-1">),</span><br/><span class="hl-1">  }),</span><br/><span class="hl-1">  </span><span class="hl-3">&quot;192.168.1.42/24&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">);</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/ip/cidrv4.ts#L354">cidrv4.ts:354</a></li></ul></aside></div></li>
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="cidrv4prefixlength-3"><span class="tsd-kind-call-signature">cidrv4PrefixLength</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">cidrOrMask</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <a href="../types/cidrv4.Cidrv4.html" class="tsd-signature-type tsd-kind-type-alias">Cidrv4</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#cidrv4prefixlength-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Recovers the prefix length from an IPv4 CIDR block or network mask.</p>
+<p>The inverse of <a href="cidrv4.cidrv4Mask.html" class="tsd-kind-function">cidrv4Mask</a>. Accepts a <a href="../types/cidrv4.Cidrv4.html" class="tsd-kind-type-alias">Cidrv4</a> in either
+dialect, a 32-bit unsigned integer, or dotted decimal notation.</p>
+<p>A CIDR mask is a run of one bits from the most significant end followed
+by zeros; masks that do not have that shape (<code>0xFF00FF00</code>,
+<code>&quot;255.0.255.0&quot;</code>) describe no prefix length at all and are rejected
+rather than answered with a plausible-looking count of set bits. This is
+the one place a stored mask is checked, because it is the one call that
+has no answer for it (ADR 0006).</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">cidrOrMask</span>: <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <a href="../types/cidrv4.Cidrv4.html" class="tsd-signature-type tsd-kind-type-alias">Cidrv4</a></span>
+<div class="tsd-comment tsd-typography"><p>A Cidrv4 block, or the network mask as a 32-bit unsigned integer or dotted decimal</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><p>The prefix length (0-32)</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-throws">
+<h4 class="tsd-anchor-link" id="throws-6">Throws<a href="#throws-6" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If the mask is not contiguous, or the notation is malformed</p>
+</div>
+<div class="tsd-tag-throws">
+<h4 class="tsd-anchor-link" id="throws-7">Throws<a href="#throws-7" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>If the mask is out of range</p>
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-both-forms-agree">Example: Both forms agree<a href="#example-both-forms-agree" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">assertEquals</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@std/assert&quot;</span><span class="hl-1">;</span><br/><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">cidrv4PrefixLength</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@hertzg/ip/cidrv4&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-7">assertEquals</span><span class="hl-1">(</span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-3">&quot;255.255.255.0&quot;</span><span class="hl-1">), </span><span class="hl-8">24</span><span class="hl-1">);</span><br/><span class="hl-7">assertEquals</span><span class="hl-1">(</span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-8">0xFFFFFF00</span><span class="hl-1">), </span><span class="hl-8">24</span><span class="hl-1">);</span>
+</code><button type="button">Copy</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-non-contiguous-masks-throw-in-either-form">Example: Non-contiguous masks throw, in either form<a href="#example-non-contiguous-masks-throw-in-either-form" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">assertThrows</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@std/assert&quot;</span><span class="hl-1">;</span><br/><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">cidrv4PrefixLength</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@hertzg/ip/cidrv4&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-7">assertThrows</span><span class="hl-1">(() </span><span class="hl-5">=&gt;</span><span class="hl-1"> </span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-8">0xFF00FF00</span><span class="hl-1">), </span><span class="hl-2">TypeError</span><span class="hl-1">);</span><br/><span class="hl-7">assertThrows</span><span class="hl-1">(() </span><span class="hl-5">=&gt;</span><span class="hl-1"> </span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-3">&quot;255.0.255.0&quot;</span><span class="hl-1">), </span><span class="hl-2">TypeError</span><span class="hl-1">);</span><br/><span class="hl-7">assertThrows</span><span class="hl-1">(() </span><span class="hl-5">=&gt;</span><span class="hl-1"> </span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-3">&quot;0.0.0.255&quot;</span><span class="hl-1">), </span><span class="hl-2">TypeError</span><span class="hl-1">);</span>
+</code><button type="button">Copy</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-round-trips-with-cidrv4mask">Example: Round-trips with cidrv4Mask<a href="#example-round-trips-with-cidrv4mask" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">assertEquals</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@std/assert&quot;</span><span class="hl-1">;</span><br/><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">cidrv4Mask</span><span class="hl-1">, </span><span class="hl-2">cidrv4PrefixLength</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@hertzg/ip/cidrv4&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-0">for</span><span class="hl-1"> (</span><span class="hl-5">let</span><span class="hl-1"> </span><span class="hl-2">prefixLength</span><span class="hl-1"> = </span><span class="hl-8">0</span><span class="hl-1">; </span><span class="hl-2">prefixLength</span><span class="hl-1"> &lt;= </span><span class="hl-8">32</span><span class="hl-1">; </span><span class="hl-2">prefixLength</span><span class="hl-1">++) {</span><br/><span class="hl-1">  </span><span class="hl-7">assertEquals</span><span class="hl-1">(</span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-7">cidrv4Mask</span><span class="hl-1">(</span><span class="hl-2">prefixLength</span><span class="hl-1">)), </span><span class="hl-2">prefixLength</span><span class="hl-1">);</span><br/><span class="hl-1">}</span>
+</code><button type="button">Copy</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-error-handling">Example: Error handling<a href="#example-error-handling" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">assertThrows</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@std/assert&quot;</span><span class="hl-1">;</span><br/><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">cidrv4PrefixLength</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@hertzg/ip/cidrv4&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-4">// Wrong shape -- in range, but not a mask</span><br/><span class="hl-7">assertThrows</span><span class="hl-1">(() </span><span class="hl-5">=&gt;</span><span class="hl-1"> </span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-8">0xFF00FF00</span><span class="hl-1">), </span><span class="hl-2">TypeError</span><span class="hl-1">);</span><br/><span class="hl-7">assertThrows</span><span class="hl-1">(() </span><span class="hl-5">=&gt;</span><span class="hl-1"> </span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-3">&quot;255.0.255.0&quot;</span><span class="hl-1">), </span><span class="hl-2">TypeError</span><span class="hl-1">);</span><br/><br/><span class="hl-4">// Malformed notation</span><br/><span class="hl-7">assertThrows</span><span class="hl-1">(() </span><span class="hl-5">=&gt;</span><span class="hl-1"> </span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-3">&quot;255.255.255&quot;</span><span class="hl-1">), </span><span class="hl-2">TypeError</span><span class="hl-1">);</span><br/><span class="hl-7">assertThrows</span><span class="hl-1">(() </span><span class="hl-5">=&gt;</span><span class="hl-1"> </span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-3">&quot;255.255.255.256&quot;</span><span class="hl-1">), </span><span class="hl-2">RangeError</span><span class="hl-1">);</span><br/><br/><span class="hl-4">// Wrong range -- not a 32-bit unsigned integer at all</span><br/><span class="hl-7">assertThrows</span><span class="hl-1">(() </span><span class="hl-5">=&gt;</span><span class="hl-1"> </span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(-</span><span class="hl-8">1</span><span class="hl-1">), </span><span class="hl-2">RangeError</span><span class="hl-1">);</span><br/><span class="hl-7">assertThrows</span><span class="hl-1">(() </span><span class="hl-5">=&gt;</span><span class="hl-1"> </span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-8">0x100000000</span><span class="hl-1">), </span><span class="hl-2">RangeError</span><span class="hl-1">);</span><br/><span class="hl-7">assertThrows</span><span class="hl-1">(() </span><span class="hl-5">=&gt;</span><span class="hl-1"> </span><span class="hl-7">cidrv4PrefixLength</span><span class="hl-1">(</span><span class="hl-8">1.5</span><span class="hl-1">), </span><span class="hl-2">RangeError</span><span class="hl-1">);</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/ip/cidrv4.ts#L421">cidrv4.ts:421</a></li></ul></aside></div></li></ul></section></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div></div>
+<div class="site-menu">
+<nav class="tsd-navigation"><a href="../index.html">@hertzg/ip</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>

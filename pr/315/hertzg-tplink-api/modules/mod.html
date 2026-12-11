@@ -1,0 +1,403 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>mod | @hertzg/tplink-api</title><meta name="description" content="Documentation for @hertzg/tplink-api"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">@hertzg/tplink-api</a>
+<div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">mod</a></li></ul>
+<h1>Module mod</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>TP-Link Router API client library.</p>
+<p>This module provides authentication and command execution capabilities for
+TP-Link routers (EU/GDPR versions) via direct API calls. The library handles
+the router's proprietary encryption protocol (AES + RSA) and provides a
+type-safe interface for executing commands.</p>
+<h2 id="how-the-protocol-works" class="tsd-anchor-link">How the protocol works<a href="#how-the-protocol-works" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>There is no specification for any of this. It was read out of the routers'
+own web UI, which any of these devices will serve you without logging in.</p>
+<p>A TP-Link router is a <strong>settings database with a web page in front of it</strong>.
+The web UI has no real pages — every screen reads and writes rows in that
+database, and this library talks to the same interface. So every request
+says four things:</p>
+<ul>
+<li><strong>what to do</strong> — read, write, add, delete, list (<a href="../variables/mod.ACT.html" class="tsd-kind-variable">ACT</a>)</li>
+<li><strong>which group of settings</strong> — the <code>oid</code></li>
+<li><strong>which one of them</strong> — the <code>stack</code></li>
+<li><strong>what values</strong> — the attributes</li>
+</ul>
+<h3 id="-a-group-of-settings" class="tsd-anchor-link"><code>oid</code> — a group of settings<a href="#-a-group-of-settings" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>Despite the name this is <em>not</em> an SNMP or ASN.1 OID; there are no dotted
+numbers. It is the name of an object in the device's data model, which
+descends from the Broadband Forum's CWMP/TR-069 standards for remotely
+managing home routers. Two generations are in the field, and the prefix
+tells you which one a device speaks:</p>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Data model</th>
+<th>Specification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IGD_*</code></td>
+<td><code>InternetGatewayDevice:1</code></td>
+<td>TR-098 (older)</td>
+</tr>
+<tr>
+<td><code>DEV2_*</code></td>
+<td><code>Device:2</code></td>
+<td>TR-181 (newer)</td>
+</tr>
+</tbody>
+</table>
+<p>So <code>DEV2_DEV_INFO</code> is <code>Device.DeviceInfo</code>. Names containing <code>X_TP_</code> are
+TP-Link vendor extensions — <code>X_&lt;VENDOR&gt;_</code> is the TR-069 convention for
+anything outside the standard model.</p>
+<p>For <code>ACT.OP</code> the same slot holds an operation name instead (<code>ACT_REBOOT</code>,
+<code>ACT_WLAN_SCAN</code>, …), and for <code>ACT.CGI</code> it holds a CGI path (<code>/cgi/login</code>).</p>
+<h3 id="-which-instance" class="tsd-anchor-link"><code>stack</code> — which instance<a href="#-which-instance" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>A router can have several WAN connections and several wireless networks, so
+naming the settings group is not enough. <code>stack</code> is six comma-separated
+numbers selecting <em>which instance</em>, one slot per level of nesting:</p>
+<pre><code class="text">0,0,0,0,0,0   unspecified — the object itself, or every instance for a list
+1,0,0,0,0,0   the first instance
+2,3,0,0,0,0   the third instance nested under the second
+</code><button type="button">Copy</button></pre>
+
+<p>Trailing zeros mean &quot;unset&quot;. <code>pStack</code> is the same path for the <em>parent</em>
+object; it exists for <a href="../variables/mod.ACT.html" class="tsd-kind-variable">ACT</a>.ADD, where the instance being created has
+no path of its own yet.</p>
+<blockquote>
+<p><code>stack</code> here is unrelated to TR-181's <code>Device.InterfaceStack</code>, which is
+about network-interface layering. Same word, different concept.</p>
+</blockquote>
+<h3 id="gdpr-names-the-encryption-not-the-format" class="tsd-anchor-link">&quot;GDPR&quot; names the encryption, not the format<a href="#gdpr-names-the-encryption-not-the-format" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p><code>cgi_gdpr</code>, <code>getGDPRParm</code> and the firmware's own <code>gdprProxy.js</code> all refer to
+the encryption layer TP-Link retrofitted for EU compliance. <strong>Both</strong> dialects
+below are &quot;GDPR&quot; firmware — the word does not distinguish them. What
+distinguishes them is the data model generation above.</p>
+<h2 id="supported-models" class="tsd-anchor-link">Supported Models<a href="#supported-models" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Speaking the <a href="../variables/mod.gdprText.html" class="tsd-kind-variable">gdprText</a> dialect, which is the default — nothing needs
+to be selected for them:</p>
+<ul>
+<li>TL-MR6400</li>
+<li>Archer VR900v</li>
+<li>TL-MR6500v</li>
+<li>Archer MR600 v2</li>
+<li>Other EU/GDPR TP-Link routers with similar firmware</li>
+</ul>
+<p>Speaking the <a href="../variables/mod.gdprJson.html" class="tsd-kind-variable">gdprJson</a> dialect, which has to be passed explicitly:</p>
+<ul>
+<li>EX220</li>
+</ul>
+<h2 id="unconfirmed-on-hardware" class="tsd-anchor-link">Unconfirmed on hardware<a href="#unconfirmed-on-hardware" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>The <a href="../variables/mod.gdprJson.html" class="tsd-kind-variable">gdprJson</a> dialect describes a second protocol shape seen on newer
+firmware: a JSON payload posted to <code>/cgi_gdpr?9</code>. It is built from that
+firmware's own JavaScript, recovered from the capture attached to
+<a href="https://github.com/hertzg/jsr-monorepo/issues/82">issue #82</a> — so the
+endpoint, the operation vocabulary and the payload shape come from the
+vendor's source rather than from guesswork. An EX220 owner then ran it
+unmodified and both the login and a read worked
+(<a href="https://github.com/hertzg/jsr-monorepo/issues/254">issue #254</a>).</p>
+<p>The models it was reconstructed from are the ones still nobody has run it
+against:</p>
+<ul>
+<li>TP-LINK NE200 5G</li>
+<li>VX800v (reported as &quot;seems identical&quot;, zero captures)</li>
+</ul>
+<p>Only reads and the login call have ever been observed on this wire format, so
+write actions have no mapping and throw.</p>
+<p>If you own one of these, pass <code>dialect: gdprJson</code> and please report what
+happens on issue #82 — confirming it is what moves these models onto the
+supported list.</p>
+<pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">authenticate</span><span class="hl-1">, </span><span class="hl-2">gdprJson</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@hertzg/tplink-api&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">auth</span><span class="hl-1"> = </span><span class="hl-0">await</span><span class="hl-1"> </span><span class="hl-4">authenticate</span><span class="hl-1">(</span><span class="hl-3">&quot;http://192.168.254.1&quot;</span><span class="hl-1">, {</span><br/><span class="hl-1">  </span><span class="hl-2">password:</span><span class="hl-1"> </span><span class="hl-3">&quot;secret&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-2">dialect:</span><span class="hl-1"> </span><span class="hl-2">gdprJson</span><span class="hl-1">,</span><br/><span class="hl-1">});</span>
+</code><button type="button">Copy</button></pre>
+
+<h2 id="main-functions" class="tsd-anchor-link">Main Functions<a href="#main-functions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li><a href="../functions/mod.authenticate.html" class="tsd-kind-function">authenticate</a>: Establish a session with the router</li>
+<li><a href="../functions/mod.execute.html" class="tsd-kind-function">execute</a>: Execute commands on an authenticated router</li>
+</ul>
+<h2 id="firmware-dialects" class="tsd-anchor-link">Firmware Dialects<a href="#firmware-dialects" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>A <a href="../interfaces/mod.Dialect.html" class="tsd-kind-interface">Dialect</a> is a plain object of pure functions describing one firmware
+family's wire protocol. Both <code>authenticate</code> and <code>execute</code> take an optional
+<code>dialect</code> (and an optional <code>fetch</code>); <code>authenticate</code> carries the dialect
+forward on its result, so <code>execute(baseUrl, actions, auth)</code> keeps working
+unchanged. See the <code>@hertzg/tplink-api/dialect</code> entrypoint for the full
+contract and for how to author a dialect for a model that is not covered.</p>
+<h2 id="action-format" class="tsd-anchor-link">Action Format<a href="#action-format" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Actions are tuples of type <a href="../types/mod.Action.html" class="tsd-kind-type-alias">Action</a> with the following structure:
+<code>[actionType, operationId, attributes?, stack?, pStack?]</code></p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>actionType</td>
+<td>Yes</td>
+<td>—</td>
+<td>Operation type from <a href="../variables/mod.ACT.html" class="tsd-kind-variable">ACT</a></td>
+</tr>
+<tr>
+<td>oid</td>
+<td>Yes</td>
+<td>—</td>
+<td>Settings group (<code>IGD_*</code> / <code>DEV2_*</code>); an operation name for <code>ACT.OP</code>; a CGI path for <code>ACT.CGI</code></td>
+</tr>
+<tr>
+<td>attributes</td>
+<td>No</td>
+<td><code>[]</code></td>
+<td>Names to read, or an object of values to write</td>
+</tr>
+<tr>
+<td>stack</td>
+<td>No</td>
+<td><code>&quot;0,0,0,0,0,0&quot;</code></td>
+<td>Which instance to address</td>
+</tr>
+<tr>
+<td>pStack</td>
+<td>No</td>
+<td><code>&quot;0,0,0,0,0,0&quot;</code></td>
+<td>Parent object's instance. Needed by <code>ACT.ADD</code></td>
+</tr>
+</tbody>
+</table>
+<p>On the wire, reading and writing are the same syntax — an attribute is sent
+bare to read it and as <code>name=value</code> to write it. The array form produces the
+former and the object form the latter, which is why they look like two
+different shapes in this API.</p>
+<h2 id="discovering-actions" class="tsd-anchor-link">Discovering Actions<a href="#discovering-actions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h3 id="read-the-firmware-no-login-required" class="tsd-anchor-link">Read the firmware — no login required<a href="#read-the-firmware-no-login-required" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>The fastest route is usually the router's own JavaScript, which it serves
+unauthenticated:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/js/gdprProxy.js</code></td>
+<td>the <code>ACT_*</code> constants, the payload codec, the endpoint</td>
+</tr>
+<tr>
+<td><code>/js/oid_str.js</code></td>
+<td>every <code>oid</code> the firmware knows</td>
+</tr>
+<tr>
+<td><code>/js/lib.js</code></td>
+<td>real call sites — how <code>stack</code> values are actually used</td>
+</tr>
+<tr>
+<td><code>/locale/errCode.js</code></td>
+<td>every error code, by name</td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>model name, <code>adminType</code>, lockout state (see below)</td>
+</tr>
+</tbody>
+</table>
+<p>In <code>gdprProxy.js</code>, look for the <code>ACT_*</code> block at the top, <code>act:</code> / <code>exe:</code>
+for the older text codec, and any <code>$.dm.Proxy.setup({ ajax: { url: … } })</code>
+block — its <code>url</code> <em>is</em> the command endpoint, and the operation table right
+after it is the complete vocabulary that firmware accepts.</p>
+<h3 id="watch-live-traffic" class="tsd-anchor-link">Watch live traffic<a href="#watch-live-traffic" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>To see decrypted payloads as you click around, hook the encryptor from the
+browser console while logged in:</p>
+<pre><code class="js"><span class="hl-2">$</span><span class="hl-1">.</span><span class="hl-2">Iencryptor</span><span class="hl-1">.</span><span class="hl-2">AESDecrypt_backup</span><span class="hl-1"> = </span><span class="hl-2">$</span><span class="hl-1">.</span><span class="hl-2">Iencryptor</span><span class="hl-1">.</span><span class="hl-2">AESDecrypt</span><span class="hl-1">;</span><br/><span class="hl-2">$</span><span class="hl-1">.</span><span class="hl-2">Iencryptor</span><span class="hl-1">.</span><span class="hl-2">AESEncrypt_backup</span><span class="hl-1"> = </span><span class="hl-2">$</span><span class="hl-1">.</span><span class="hl-2">Iencryptor</span><span class="hl-1">.</span><span class="hl-2">AESEncrypt</span><span class="hl-1">;</span><br/><span class="hl-2">$</span><span class="hl-1">.</span><span class="hl-2">Iencryptor</span><span class="hl-1">.</span><span class="hl-4">AESDecrypt</span><span class="hl-1"> = </span><span class="hl-5">function</span><span class="hl-1"> (</span><span class="hl-2">data</span><span class="hl-1">) {</span><br/><span class="hl-1">    </span><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">decrypted</span><span class="hl-1"> = </span><span class="hl-2">$</span><span class="hl-1">.</span><span class="hl-2">Iencryptor</span><span class="hl-1">.</span><span class="hl-4">AESDecrypt_backup</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">);</span><br/><span class="hl-1">    </span><span class="hl-2">console</span><span class="hl-1">.</span><span class="hl-4">log</span><span class="hl-1">(</span><span class="hl-3">&quot;RECV:</span><span class="hl-8">\n</span><span class="hl-3">&quot;</span><span class="hl-1"> + </span><span class="hl-2">decrypted</span><span class="hl-1">);</span><br/><span class="hl-1">    </span><span class="hl-0">return</span><span class="hl-1"> </span><span class="hl-2">decrypted</span><span class="hl-1">;</span><br/><span class="hl-1">};</span><br/><span class="hl-2">$</span><span class="hl-1">.</span><span class="hl-2">Iencryptor</span><span class="hl-1">.</span><span class="hl-4">AESEncrypt</span><span class="hl-1"> = </span><span class="hl-5">function</span><span class="hl-1"> (</span><span class="hl-2">data</span><span class="hl-1">, </span><span class="hl-2">isLogin</span><span class="hl-1">) {</span><br/><span class="hl-1">    </span><span class="hl-2">console</span><span class="hl-1">.</span><span class="hl-4">log</span><span class="hl-1">(</span><span class="hl-3">&quot;SEND:</span><span class="hl-8">\n</span><span class="hl-3">&quot;</span><span class="hl-1"> + </span><span class="hl-2">data</span><span class="hl-1">);</span><br/><span class="hl-1">    </span><span class="hl-0">return</span><span class="hl-1"> </span><span class="hl-2">$</span><span class="hl-1">.</span><span class="hl-2">Iencryptor</span><span class="hl-1">.</span><span class="hl-4">AESEncrypt_backup</span><span class="hl-1">(</span><span class="hl-2">data</span><span class="hl-1">, </span><span class="hl-2">isLogin</span><span class="hl-1">);</span><br/><span class="hl-1">};</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Note the second argument: <code>AESEncrypt</code> takes <code>isLogin</code>, and dropping it
+breaks the login request, because login is the one call that must carry the
+AES key and IV inside its signature. That flag — not any signature length —
+is the real distinction between a login and everything else.</p>
+<p>Navigate the UI and read the console to discover the <code>actionType</code>, <code>oid</code>,
+<code>attributes</code>, <code>stack</code> and <code>pStack</code> for each operation.</p>
+<h2 id="action-type-constants" class="tsd-anchor-link">Action Type Constants<a href="#action-type-constants" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>The <a href="../variables/mod.ACT.html" class="tsd-kind-variable">ACT</a> object provides action type constants:</p>
+<ul>
+<li><a href="../variables/mod.ACT.html" class="tsd-kind-variable">ACT</a>.GET (1) - Read one object</li>
+<li><a href="../variables/mod.ACT.html" class="tsd-kind-variable">ACT</a>.SET (2) - Write attributes</li>
+<li><a href="../variables/mod.ACT.html" class="tsd-kind-variable">ACT</a>.ADD (3) - Create an instance</li>
+<li><a href="../variables/mod.ACT.html" class="tsd-kind-variable">ACT</a>.DEL (4) - Delete an instance</li>
+<li><a href="../variables/mod.ACT.html" class="tsd-kind-variable">ACT</a>.GL (5) - Get list — every instance</li>
+<li><a href="../variables/mod.ACT.html" class="tsd-kind-variable">ACT</a>.GS (6) - Get sub-list — instances beneath a parent</li>
+<li><a href="../variables/mod.ACT.html" class="tsd-kind-variable">ACT</a>.OP (7) - Invoke an operation</li>
+<li><a href="../variables/mod.ACT.html" class="tsd-kind-variable">ACT</a>.CGI (8) - Call a CGI endpoint</li>
+</ul>
+<p>A ninth value, <code>ACT_SIG = 9</code>, exists in the firmware but is not an action you
+can request — it is why the newer firmware's endpoint is spelled
+<code>/cgi_gdpr?9</code>. In the pre-encryption protocol the query string carried the
+list of action types in the request (<code>/cgi?1&amp;2&amp;5</code>); encryption moved that
+list into the payload, and the newer JSON transport kept the old spelling
+with a single fixed type.</p>
+<h2 id="response-structure" class="tsd-anchor-link">Response Structure<a href="#response-structure" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>The <a href="../functions/mod.execute.html" class="tsd-kind-function">execute</a> function returns an <a href="../interfaces/mod.ExecuteResult.html" class="tsd-kind-interface">ExecuteResult</a>:</p>
+<ul>
+<li><code>error</code>: Error code from router (0 = success), or null</li>
+<li><code>actions</code>: Array of <a href="../interfaces/mod.ActionResult.html" class="tsd-kind-interface">ActionResult</a> mapping requests to responses</li>
+</ul>
+<p><code>error</code> is a raw firmware code. The full table lives in the router's own
+<code>/locale/errCode.js</code>; the ones you are most likely to see:</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Firmware name</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>9000</code></td>
+<td><code>CMM_METHOD_NOT_SUPPORTED</code></td>
+<td>that action is not allowed here</td>
+</tr>
+<tr>
+<td><code>9001</code></td>
+<td><code>CMM_REQUEST_DENIED</code></td>
+<td>refused, often not authenticated</td>
+</tr>
+<tr>
+<td><code>9003</code></td>
+<td><code>CMM_INVALID_ARGUMENTS</code></td>
+<td>malformed attributes</td>
+</tr>
+<tr>
+<td><code>9005</code></td>
+<td><code>CMM_INVALID_PARAM_NAME</code></td>
+<td>unknown attribute name</td>
+</tr>
+<tr>
+<td><code>9007</code></td>
+<td><code>CMM_INVALID_PARAM_VALUE</code></td>
+<td>value rejected</td>
+</tr>
+<tr>
+<td><code>9804</code></td>
+<td><code>CMM_OBJECT_NOT_FOUND</code></td>
+<td>no such <code>oid</code></td>
+</tr>
+<tr>
+<td><code>9805</code></td>
+<td><code>CMM_INSTANCE_NOT_FOUND</code></td>
+<td>no such <code>stack</code> instance</td>
+</tr>
+<tr>
+<td><code>9812</code></td>
+<td><code>CMM_REACH_MAX_INSTANCE_NUM</code></td>
+<td>cannot add another</td>
+</tr>
+<tr>
+<td><code>71012</code></td>
+<td><code>ERR_HTTP_ERR_GET</code></td>
+<td>read failed</td>
+</tr>
+<tr>
+<td><code>71013</code></td>
+<td><code>ERR_HTTP_ERR_SET</code></td>
+<td>write failed</td>
+</tr>
+<tr>
+<td><code>71233</code></td>
+<td><code>ERR_HTTP_ERR_USER_PWD_NOT_CORRECT</code></td>
+<td>bad credentials</td>
+</tr>
+</tbody>
+</table>
+<p>A <code>-1</code> means the request never completed — a non-200 response, not a
+firmware code.</p>
+<h2 id="why-a-failed-login-tells-you-so-little" class="tsd-anchor-link">Why a failed login tells you so little<a href="#why-a-failed-login-tells-you-so-little" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p><a href="../functions/mod.authenticate.html" class="tsd-kind-function">authenticate</a> returns <code>null</code> when it does not get a session, and it
+cannot tell you why. That is the router's design, not an omission here: the
+device answers a wrong password and a correct one the same way, and its own
+web UI simply reloads the login page and reads the counters off it.</p>
+<p>Those counters are on <a href="../interfaces/mod.AuthResult.html" class="tsd-kind-interface">AuthResult</a><code>.info</code> when a login succeeds, and
+they are the only signal available:</p>
+<ul>
+<li><code>authTimes</code> — the number of <strong>failed</strong> attempts so far</li>
+<li><code>forbidFlag</code> / <code>forbidTime</code> — whether the device has locked you out, and
+for how long</li>
+</ul>
+<p>Routers in this family lock out after 3–5 failed attempts. If you are
+automating retries, read those values rather than looping — and note that a
+lockout looks identical to a wrong password from <code>authenticate</code>'s return
+value alone.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-basic-authentication-and-command-execution">Example: Basic authentication and command execution<a href="#example-basic-authentication-and-command-execution" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">ACT</span><span class="hl-1">, </span><span class="hl-2">authenticate</span><span class="hl-1">, </span><span class="hl-2">execute</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@hertzg/tplink-api&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">auth</span><span class="hl-1"> = </span><span class="hl-0">await</span><span class="hl-1"> </span><span class="hl-4">authenticate</span><span class="hl-1">(</span><span class="hl-3">&quot;http://192.168.1.1&quot;</span><span class="hl-1">, {</span><br/><span class="hl-1">  </span><span class="hl-2">password:</span><span class="hl-1"> </span><span class="hl-3">&quot;admin&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">});</span><br/><br/><span class="hl-0">if</span><span class="hl-1"> (</span><span class="hl-2">auth</span><span class="hl-1">) {</span><br/><span class="hl-1">  </span><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">result</span><span class="hl-1"> = </span><span class="hl-0">await</span><span class="hl-1"> </span><span class="hl-4">execute</span><span class="hl-1">(</span><br/><span class="hl-1">    </span><span class="hl-3">&quot;http://192.168.1.1&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">    [[</span><span class="hl-6">ACT</span><span class="hl-1">.</span><span class="hl-6">GET</span><span class="hl-1">, </span><span class="hl-3">&quot;LTE_BANDINFO&quot;</span><span class="hl-1">]],</span><br/><span class="hl-1">    </span><span class="hl-2">auth</span><span class="hl-1">,</span><br/><span class="hl-1">  );</span><br/><span class="hl-1">  </span><span class="hl-9">// result.error === 0 indicates success</span><br/><span class="hl-1">  </span><span class="hl-9">// result.actions[0].res contains the response data</span><br/><span class="hl-1">}</span>
+</code><button type="button">Copy</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-get-unread-sms-count-with-specific-attributes">Example: Get unread SMS count with specific attributes<a href="#example-get-unread-sms-count-with-specific-attributes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">ACT</span><span class="hl-1">, </span><span class="hl-0">type</span><span class="hl-1"> </span><span class="hl-2">Action</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@hertzg/tplink-api&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">actions</span><span class="hl-1">: </span><span class="hl-7">Action</span><span class="hl-1">[] = [</span><br/><span class="hl-1">  [</span><span class="hl-6">ACT</span><span class="hl-1">.</span><span class="hl-6">GET</span><span class="hl-1">, </span><span class="hl-3">&quot;LTE_SMS_UNREADMSGBOX&quot;</span><span class="hl-1">, [</span><span class="hl-3">&quot;totalNumber&quot;</span><span class="hl-1">]],</span><br/><span class="hl-1">];</span>
+</code><button type="button">Copy</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-retrieve-sms-messages-with-pagination">Example: Retrieve SMS messages with pagination<a href="#example-retrieve-sms-messages-with-pagination" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">ACT</span><span class="hl-1">, </span><span class="hl-0">type</span><span class="hl-1"> </span><span class="hl-2">Action</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@hertzg/tplink-api&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">actions</span><span class="hl-1">: </span><span class="hl-7">Action</span><span class="hl-1">[] = [</span><br/><span class="hl-1">  [</span><span class="hl-6">ACT</span><span class="hl-1">.</span><span class="hl-6">SET</span><span class="hl-1">, </span><span class="hl-3">&quot;LTE_SMS_UNREADMSGBOX&quot;</span><span class="hl-1">, { </span><span class="hl-2">pageNumber:</span><span class="hl-1"> </span><span class="hl-3">&quot;1&quot;</span><span class="hl-1"> }],</span><br/><span class="hl-1">  [</span><span class="hl-6">ACT</span><span class="hl-1">.</span><span class="hl-6">GS</span><span class="hl-1">, </span><span class="hl-3">&quot;LTE_SMS_UNREADMSGENTRY&quot;</span><span class="hl-1">, [</span><span class="hl-3">&quot;index&quot;</span><span class="hl-1">, </span><span class="hl-3">&quot;from&quot;</span><span class="hl-1">, </span><span class="hl-3">&quot;content&quot;</span><span class="hl-1">, </span><span class="hl-3">&quot;receivedTime&quot;</span><span class="hl-1">]],</span><br/><span class="hl-1">];</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Interfaces"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="interfaces">Interfaces<a href="#interfaces" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary><dl class="tsd-member-summaries"><dt class="tsd-member-summary" id="actionresult"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><a href="../interfaces/mod.ActionResult.html">ActionResult</a><a href="#actionresult" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="authoptions"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><a href="../interfaces/mod.AuthOptions.html">AuthOptions</a><a href="#authoptions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="authresult"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><a href="../interfaces/mod.AuthResult.html">AuthResult</a><a href="#authresult" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="busystatus"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><a href="../interfaces/mod.BusyStatus.html">BusyStatus</a><a href="#busystatus" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="commandbatch"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><a href="../interfaces/mod.CommandBatch.html">CommandBatch</a><a href="#commandbatch" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="credentials"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><a href="../interfaces/mod.Credentials.html">Credentials</a><a href="#credentials" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="decodedbatch"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><a href="../interfaces/mod.DecodedBatch.html">DecodedBatch</a><a href="#decodedbatch" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="dialect"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><a href="../interfaces/mod.Dialect.html">Dialect</a><a href="#dialect" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="envelope"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><a href="../interfaces/mod.Envelope.html">Envelope</a><a href="#envelope" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="executeoptions"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><a href="../interfaces/mod.ExecuteOptions.html">ExecuteOptions</a><a href="#executeoptions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="executeresult"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><a href="../interfaces/mod.ExecuteResult.html">ExecuteResult</a><a href="#executeresult" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="publickeyinfo"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><a href="../interfaces/mod.PublicKeyInfo.html">PublicKeyInfo</a><a href="#publickeyinfo" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="routerinfo"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><a href="../interfaces/mod.RouterInfo.html">RouterInfo</a><a href="#routerinfo" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="sessioncontext"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><a href="../interfaces/mod.SessionContext.html">SessionContext</a><a href="#sessioncontext" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd></dl></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Type Aliases"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="type-aliases">Type Aliases<a href="#type-aliases" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary><dl class="tsd-member-summaries"><dt class="tsd-member-summary" id="action"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Type Alias"><use href="../assets/icons.svg#icon-2097152"></use></svg><a href="../types/mod.Action.html">Action</a><a href="#action" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="actiontype"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Type Alias"><use href="../assets/icons.svg#icon-2097152"></use></svg><a href="../types/mod.ActionType.html">ActionType</a><a href="#actiontype" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd></dl></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Variables"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="variables">Variables<a href="#variables" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary><dl class="tsd-member-summaries"><dt class="tsd-member-summary" id="act"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Variable"><use href="../assets/icons.svg#icon-32"></use></svg><a href="../variables/mod.ACT.html">ACT</a><a href="#act" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="gdprjson"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Variable"><use href="../assets/icons.svg#icon-32"></use></svg><a href="../variables/mod.gdprJson.html">gdprJson</a><a href="#gdprjson" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="gdprtext"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Variable"><use href="../assets/icons.svg#icon-32"></use></svg><a href="../variables/mod.gdprText.html">gdprText</a><a href="#gdprtext" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd></dl></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Functions"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="functions">Functions<a href="#functions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary><dl class="tsd-member-summaries"><dt class="tsd-member-summary" id="authenticate"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Function"><use href="../assets/icons.svg#icon-64"></use></svg><a href="../functions/mod.authenticate.html">authenticate</a><a href="#authenticate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="execute"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Function"><use href="../assets/icons.svg#icon-64"></use></svg><a href="../functions/mod.execute.html">execute</a><a href="#execute" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd></dl></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details"><a href="#how-the-protocol-works"><span>How the protocol works</span></a>
+<ul>
+<li><a href="#-a-group-of-settings"><span> — a group of settings</span></a></li>
+<li><a href="#-which-instance"><span> — which instance</span></a></li>
+<li><a href="#gdpr-names-the-encryption-not-the-format"><span>&quot;<wbr/>GDPR&quot; names the encryption, not the format</span></a></li></ul><a href="#supported-models"><span>Supported <wbr/>Models</span></a><a href="#unconfirmed-on-hardware"><span>Unconfirmed on hardware</span></a><a href="#main-functions"><span>Main <wbr/>Functions</span></a><a href="#firmware-dialects"><span>Firmware <wbr/>Dialects</span></a><a href="#action-format"><span>Action <wbr/>Format</span></a><a href="#discovering-actions"><span>Discovering <wbr/>Actions</span></a>
+<ul>
+<li><a href="#read-the-firmware-no-login-required"><span>Read the firmware — no login required</span></a></li>
+<li><a href="#watch-live-traffic"><span>Watch live traffic</span></a></li></ul><a href="#action-type-constants"><span>Action <wbr/>Type <wbr/>Constants</span></a><a href="#response-structure"><span>Response <wbr/>Structure</span></a><a href="#why-a-failed-login-tells-you-so-little"><span>Why a failed login tells you so little</span></a>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Interfaces"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Interfaces</summary>
+<div><a href="#actionresult"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><span>Action<wbr/>Result</span></a><a href="#authoptions"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><span>Auth<wbr/>Options</span></a><a href="#authresult"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><span>Auth<wbr/>Result</span></a><a href="#busystatus"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><span>Busy<wbr/>Status</span></a><a href="#commandbatch"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><span>Command<wbr/>Batch</span></a><a href="#credentials"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><span>Credentials</span></a><a href="#decodedbatch"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><span>Decoded<wbr/>Batch</span></a><a href="#dialect"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><span>Dialect</span></a><a href="#envelope"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><span>Envelope</span></a><a href="#executeoptions"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><span>Execute<wbr/>Options</span></a><a href="#executeresult"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><span>Execute<wbr/>Result</span></a><a href="#publickeyinfo"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><span>Public<wbr/>Key<wbr/>Info</span></a><a href="#routerinfo"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><span>Router<wbr/>Info</span></a><a href="#sessioncontext"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><span>Session<wbr/>Context</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Type Aliases"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Type Aliases</summary>
+<div><a href="#action"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Type Alias"><use href="../assets/icons.svg#icon-2097152"></use></svg><span>Action</span></a><a href="#actiontype"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Type Alias"><use href="../assets/icons.svg#icon-2097152"></use></svg><span>Action<wbr/>Type</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Variables"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Variables</summary>
+<div><a href="#act"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Variable"><use href="../assets/icons.svg#icon-32"></use></svg><span>ACT</span></a><a href="#gdprjson"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Variable"><use href="../assets/icons.svg#icon-32"></use></svg><span>gdpr<wbr/>Json</span></a><a href="#gdprtext"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Variable"><use href="../assets/icons.svg#icon-32"></use></svg><span>gdpr<wbr/>Text</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Functions"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Functions</summary>
+<div><a href="#authenticate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Function"><use href="../assets/icons.svg#icon-64"></use></svg><span>authenticate</span></a><a href="#execute"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Function"><use href="../assets/icons.svg#icon-64"></use></svg><span>execute</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav class="tsd-navigation"><a href="../index.html">@hertzg/tplink-api</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>
