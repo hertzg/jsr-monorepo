@@ -68,6 +68,7 @@
     "@hertzg/mymagti-api": "workspace:*",
     "@hertzg/reolink-api": "workspace:*",
     "@hertzg/routeros-api": "workspace:*",
+    "@hertzg/rtsp": "workspace:*",
     "@hertzg/tplink-api": "workspace:*",
     "@hertzg/wg-conf": "workspace:*",
     "@hertzg/wg-ini": "workspace:*",

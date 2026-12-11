@@ -204,12 +204,9 @@
       "component": "@hertzg/routeros-api"
     },
     "packages/@hertzg/rtsp": {
-      "release-type": "simple",
+      "release-type": "node",
       "package-name": "@hertzg/rtsp",
-      "component": "@hertzg/rtsp",
-      "extra-files": [
-        { "type": "json", "path": "deno.json", "jsonpath": "$.version" }
-      ]
+      "component": "@hertzg/rtsp"
     },
     "packages/@hertzg/tplink-api": {
       "release-type": "node",
