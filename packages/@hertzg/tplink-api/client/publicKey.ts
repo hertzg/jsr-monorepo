@@ -2,6 +2,7 @@
  * Extract the RSA public key and sequence base from the router's key endpoint.
  */
 
+import { decodeHex } from "@std/encoding/hex";
 import type { PublicKeyInfo } from "../dialect/dialect.ts";
 
 interface ExtractedVars {
@@ -79,8 +80,8 @@ export function parsePublicKeyText(text: string): PublicKeyInfo {
   const { exponent, modulus, sequence } = _extractVariables(text);
 
   return {
-    exponent: Uint8Array.fromHex(exponent),
-    modulus: Uint8Array.fromHex(modulus),
+    exponent: decodeHex(exponent),
+    modulus: decodeHex(modulus),
     sequence: Number(sequence),
   };
 }

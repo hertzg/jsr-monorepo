@@ -1,0 +1,699 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "jsr-monorepo",
+      "devDependencies": {
+        "@binstruct/arp": "workspace:*",
+        "@binstruct/au": "workspace:*",
+        "@binstruct/bfd": "workspace:*",
+        "@binstruct/bmp": "workspace:*",
+        "@binstruct/dos-mz": "workspace:*",
+        "@binstruct/esp": "workspace:*",
+        "@binstruct/ethernet": "workspace:*",
+        "@binstruct/icmp": "workspace:*",
+        "@binstruct/icmpv6": "workspace:*",
+        "@binstruct/ico": "workspace:*",
+        "@binstruct/igmp": "workspace:*",
+        "@binstruct/inet": "workspace:*",
+        "@binstruct/ipv4": "workspace:*",
+        "@binstruct/ipv6": "workspace:*",
+        "@binstruct/mbr": "workspace:*",
+        "@binstruct/mp3": "workspace:*",
+        "@binstruct/ntp": "workspace:*",
+        "@binstruct/pcap": "workspace:*",
+        "@binstruct/png": "workspace:*",
+        "@binstruct/pppoe": "workspace:*",
+        "@binstruct/rtp": "workspace:*",
+        "@binstruct/sll": "workspace:*",
+        "@binstruct/sqlite": "workspace:*",
+        "@binstruct/tar": "workspace:*",
+        "@binstruct/tcp": "workspace:*",
+        "@binstruct/tga": "workspace:*",
+        "@binstruct/tls-record": "workspace:*",
+        "@binstruct/udp": "workspace:*",
+        "@binstruct/vlan": "workspace:*",
+        "@binstruct/vxlan": "workspace:*",
+        "@binstruct/wav": "workspace:*",
+        "@hertzg/binstruct": "workspace:*",
+        "@hertzg/bx": "workspace:*",
+        "@hertzg/crc": "workspace:*",
+        "@hertzg/hikvision-api": "workspace:*",
+        "@hertzg/ip": "workspace:*",
+        "@hertzg/mac": "workspace:*",
+        "@hertzg/mymagti-api": "workspace:*",
+        "@hertzg/reolink-api": "workspace:*",
+        "@hertzg/routeros-api": "workspace:*",
+        "@hertzg/rtsp": "workspace:*",
+        "@hertzg/tplink-api": "workspace:*",
+        "@hertzg/wg-conf": "workspace:*",
+        "@hertzg/wg-ini": "workspace:*",
+        "@hertzg/wg-keys": "workspace:*",
+        "@hertzg/xhb": "workspace:*",
+        "@noble/ciphers": "^2.1.1",
+        "@noble/hashes": "^2.0.1",
+        "@std/assert": "npm:@jsr/std__assert@^1.0.16",
+        "@std/bytes": "npm:@jsr/std__bytes@^1.0.6",
+        "@std/cache": "npm:@jsr/std__cache@^0.2.1",
+        "@std/encoding": "npm:@jsr/std__encoding@^1.0.10",
+        "@std/expect": "npm:@jsr/std__expect@^1.0.17",
+        "@std/streams": "npm:@jsr/std__streams@^1.0.16",
+        "@std/testing": "npm:@jsr/std__testing@^1.0.16",
+        "@std/xml": "npm:@jsr/std__xml@^0.2.0",
+        "@std/yaml": "npm:@jsr/std__yaml@^1.0.10",
+        "@types/bun": "^1.4.4",
+        "@types/node": "^24.0.0",
+        "dprint": "^0.65.0",
+        "fflate": "^0.8.2",
+        "jsr": "^0.14.3",
+        "mitata": "^1.0.34",
+        "oxlint": "^1.94.0",
+        "typedoc": "^0.28.20",
+        "typescript": "^5.9.0",
+      },
+    },
+    "packages/@binstruct/arp": {
+      "name": "@binstruct/arp",
+      "version": "1.0.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/au": {
+      "name": "@binstruct/au",
+      "version": "0.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/bfd": {
+      "name": "@binstruct/bfd",
+      "version": "0.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/bmp": {
+      "name": "@binstruct/bmp",
+      "version": "1.0.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/dos-mz": {
+      "name": "@binstruct/dos-mz",
+      "version": "0.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/esp": {
+      "name": "@binstruct/esp",
+      "version": "0.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/ethernet": {
+      "name": "@binstruct/ethernet",
+      "version": "1.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/icmp": {
+      "name": "@binstruct/icmp",
+      "version": "1.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/icmpv6": {
+      "name": "@binstruct/icmpv6",
+      "version": "0.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/ico": {
+      "name": "@binstruct/ico",
+      "version": "0.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/igmp": {
+      "name": "@binstruct/igmp",
+      "version": "1.0.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/inet": {
+      "name": "@binstruct/inet",
+      "version": "2.0.0",
+      "dependencies": {
+        "@binstruct/arp": "workspace:^",
+        "@binstruct/bfd": "workspace:^",
+        "@binstruct/esp": "workspace:^",
+        "@binstruct/ethernet": "workspace:^",
+        "@binstruct/icmp": "workspace:^",
+        "@binstruct/icmpv6": "workspace:^",
+        "@binstruct/igmp": "workspace:^",
+        "@binstruct/ipv4": "workspace:^",
+        "@binstruct/ipv6": "workspace:^",
+        "@binstruct/ntp": "workspace:^",
+        "@binstruct/pppoe": "workspace:^",
+        "@binstruct/sll": "workspace:^",
+        "@binstruct/tcp": "workspace:^",
+        "@binstruct/udp": "workspace:^",
+        "@binstruct/vlan": "workspace:^",
+        "@binstruct/vxlan": "workspace:^",
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/ipv4": {
+      "name": "@binstruct/ipv4",
+      "version": "1.0.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/ipv6": {
+      "name": "@binstruct/ipv6",
+      "version": "1.0.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/mbr": {
+      "name": "@binstruct/mbr",
+      "version": "0.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/mp3": {
+      "name": "@binstruct/mp3",
+      "version": "0.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/ntp": {
+      "name": "@binstruct/ntp",
+      "version": "0.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/pcap": {
+      "name": "@binstruct/pcap",
+      "version": "1.0.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/png": {
+      "name": "@binstruct/png",
+      "version": "0.5.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+        "@hertzg/crc": "workspace:^",
+        "fflate": "^0.8.2",
+      },
+    },
+    "packages/@binstruct/pppoe": {
+      "name": "@binstruct/pppoe",
+      "version": "0.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/rtp": {
+      "name": "@binstruct/rtp",
+      "version": "0.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/sll": {
+      "name": "@binstruct/sll",
+      "version": "0.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/sqlite": {
+      "name": "@binstruct/sqlite",
+      "version": "0.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/tar": {
+      "name": "@binstruct/tar",
+      "version": "0.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/tcp": {
+      "name": "@binstruct/tcp",
+      "version": "0.2.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/tga": {
+      "name": "@binstruct/tga",
+      "version": "0.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/tls-record": {
+      "name": "@binstruct/tls-record",
+      "version": "0.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/udp": {
+      "name": "@binstruct/udp",
+      "version": "1.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/vlan": {
+      "name": "@binstruct/vlan",
+      "version": "0.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/vxlan": {
+      "name": "@binstruct/vxlan",
+      "version": "0.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@binstruct/wav": {
+      "name": "@binstruct/wav",
+      "version": "1.0.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+      },
+    },
+    "packages/@hertzg/binstruct": {
+      "name": "@hertzg/binstruct",
+      "version": "3.4.0",
+    },
+    "packages/@hertzg/bx": {
+      "name": "@hertzg/bx",
+      "version": "3.0.3",
+    },
+    "packages/@hertzg/crc": {
+      "name": "@hertzg/crc",
+      "version": "0.3.1",
+      "dependencies": {
+        "@std/cache": "npm:@jsr/std__cache@^0.2.1",
+      },
+    },
+    "packages/@hertzg/hikvision-api": {
+      "name": "@hertzg/hikvision-api",
+      "version": "0.1.2",
+      "dependencies": {
+        "@std/bytes": "npm:@jsr/std__bytes@^1.0.6",
+        "@std/encoding": "npm:@jsr/std__encoding@^1.0.10",
+        "@std/xml": "npm:@jsr/std__xml@^0.2.0",
+      },
+    },
+    "packages/@hertzg/ip": {
+      "name": "@hertzg/ip",
+      "version": "5.0.1",
+      "devDependencies": {
+        "cidr-tools": "^12.1.3",
+        "ip-address": "^10.5.0",
+        "ip-num": "^1.6.2",
+        "ip-regex": "^5.0.0",
+        "ipaddr.js": "^2.5.0",
+        "mitata": "^1.0.34",
+        "netmask": "^2.1.1",
+      },
+    },
+    "packages/@hertzg/mac": {
+      "name": "@hertzg/mac",
+      "version": "0.2.0",
+    },
+    "packages/@hertzg/mymagti-api": {
+      "name": "@hertzg/mymagti-api",
+      "version": "0.1.2",
+    },
+    "packages/@hertzg/reolink-api": {
+      "name": "@hertzg/reolink-api",
+      "version": "0.1.0",
+      "dependencies": {
+        "@hertzg/binstruct": "workspace:^",
+        "@std/bytes": "npm:@jsr/std__bytes@^1.0.6",
+        "@std/xml": "npm:@jsr/std__xml@^0.2.0",
+      },
+    },
+    "packages/@hertzg/routeros-api": {
+      "name": "@hertzg/routeros-api",
+      "version": "0.1.2",
+    },
+    "packages/@hertzg/rtsp": {
+      "name": "@hertzg/rtsp",
+      "version": "0.2.0",
+    },
+    "packages/@hertzg/tplink-api": {
+      "name": "@hertzg/tplink-api",
+      "version": "1.5.0",
+      "dependencies": {
+        "@noble/ciphers": "^2.1.1",
+        "@noble/hashes": "^2.0.1",
+        "@std/encoding": "npm:@jsr/std__encoding@^1.0.10",
+      },
+      "devDependencies": {
+        "mitata": "^1.0.34",
+      },
+    },
+    "packages/@hertzg/wg-conf": {
+      "name": "@hertzg/wg-conf",
+      "version": "0.2.3",
+      "dependencies": {
+        "@hertzg/wg-ini": "workspace:^",
+      },
+    },
+    "packages/@hertzg/wg-ini": {
+      "name": "@hertzg/wg-ini",
+      "version": "0.2.4",
+      "dependencies": {
+        "@std/streams": "npm:@jsr/std__streams@^1.0.16",
+      },
+    },
+    "packages/@hertzg/wg-keys": {
+      "name": "@hertzg/wg-keys",
+      "version": "2.2.0",
+      "dependencies": {
+        "@std/encoding": "npm:@jsr/std__encoding@^1.0.10",
+      },
+    },
+    "packages/@hertzg/xhb": {
+      "name": "@hertzg/xhb",
+      "version": "4.0.0",
+      "dependencies": {
+        "@std/xml": "npm:@jsr/std__xml@^0.2.0",
+      },
+    },
+  },
+  "packages": {
+    "@binstruct/arp": ["@binstruct/arp@workspace:packages/@binstruct/arp"],
+
+    "@binstruct/au": ["@binstruct/au@workspace:packages/@binstruct/au"],
+
+    "@binstruct/bfd": ["@binstruct/bfd@workspace:packages/@binstruct/bfd"],
+
+    "@binstruct/bmp": ["@binstruct/bmp@workspace:packages/@binstruct/bmp"],
+
+    "@binstruct/dos-mz": ["@binstruct/dos-mz@workspace:packages/@binstruct/dos-mz"],
+
+    "@binstruct/esp": ["@binstruct/esp@workspace:packages/@binstruct/esp"],
+
+    "@binstruct/ethernet": ["@binstruct/ethernet@workspace:packages/@binstruct/ethernet"],
+
+    "@binstruct/icmp": ["@binstruct/icmp@workspace:packages/@binstruct/icmp"],
+
+    "@binstruct/icmpv6": ["@binstruct/icmpv6@workspace:packages/@binstruct/icmpv6"],
+
+    "@binstruct/ico": ["@binstruct/ico@workspace:packages/@binstruct/ico"],
+
+    "@binstruct/igmp": ["@binstruct/igmp@workspace:packages/@binstruct/igmp"],
+
+    "@binstruct/inet": ["@binstruct/inet@workspace:packages/@binstruct/inet"],
+
+    "@binstruct/ipv4": ["@binstruct/ipv4@workspace:packages/@binstruct/ipv4"],
+
+    "@binstruct/ipv6": ["@binstruct/ipv6@workspace:packages/@binstruct/ipv6"],
+
+    "@binstruct/mbr": ["@binstruct/mbr@workspace:packages/@binstruct/mbr"],
+
+    "@binstruct/mp3": ["@binstruct/mp3@workspace:packages/@binstruct/mp3"],
+
+    "@binstruct/ntp": ["@binstruct/ntp@workspace:packages/@binstruct/ntp"],
+
+    "@binstruct/pcap": ["@binstruct/pcap@workspace:packages/@binstruct/pcap"],
+
+    "@binstruct/png": ["@binstruct/png@workspace:packages/@binstruct/png"],
+
+    "@binstruct/pppoe": ["@binstruct/pppoe@workspace:packages/@binstruct/pppoe"],
+
+    "@binstruct/rtp": ["@binstruct/rtp@workspace:packages/@binstruct/rtp"],
+
+    "@binstruct/sll": ["@binstruct/sll@workspace:packages/@binstruct/sll"],
+
+    "@binstruct/sqlite": ["@binstruct/sqlite@workspace:packages/@binstruct/sqlite"],
+
+    "@binstruct/tar": ["@binstruct/tar@workspace:packages/@binstruct/tar"],
+
+    "@binstruct/tcp": ["@binstruct/tcp@workspace:packages/@binstruct/tcp"],
+
+    "@binstruct/tga": ["@binstruct/tga@workspace:packages/@binstruct/tga"],
+
+    "@binstruct/tls-record": ["@binstruct/tls-record@workspace:packages/@binstruct/tls-record"],
+
+    "@binstruct/udp": ["@binstruct/udp@workspace:packages/@binstruct/udp"],
+
+    "@binstruct/vlan": ["@binstruct/vlan@workspace:packages/@binstruct/vlan"],
+
+    "@binstruct/vxlan": ["@binstruct/vxlan@workspace:packages/@binstruct/vxlan"],
+
+    "@binstruct/wav": ["@binstruct/wav@workspace:packages/@binstruct/wav"],
+
+    "@dprint/android-arm64": ["@dprint/android-arm64@0.65.0", "", { "os": "android", "cpu": "arm64" }, "sha512-BEE0RLN+yjDZnPHnw/c+QUk6l0YIIoQP/dqbw5WjYWsl0AC5htu/6f9gIYFdtu7H7TzLQhqIQuIq5uRpHEuU3g=="],
+
+    "@dprint/android-x64": ["@dprint/android-x64@0.65.0", "", { "os": "android", "cpu": "x64" }, "sha512-oYA0/qqXwY+invZ2+l+7RyzPS3yH96ERh2PL6BWwBMKUSg9IoI/o+O9sgbQRb5UudqGQXq0QBf1uQLRA3u3M9w=="],
+
+    "@dprint/darwin-arm64": ["@dprint/darwin-arm64@0.65.0", "", { "os": "darwin", "cpu": "arm64" }, "sha512-bfkOminRCL4/chnj9hsQGyWz4S8h2WS32D1wlO5QCVwZU0SEpoGpo1ih8yDfIY/XL+RWfM5ygCtqdarnQ/nrFA=="],
+
+    "@dprint/darwin-x64": ["@dprint/darwin-x64@0.65.0", "", { "os": "darwin", "cpu": "x64" }, "sha512-9hsmOWv7V69oILyPtK4xHoqKyT3C2QG4pAL2wHis5vPkQ99iGWNiEd8M5EQhObWzSK59ud/6MrwMRpK2IGeMVw=="],
+
+    "@dprint/freebsd-arm64": ["@dprint/freebsd-arm64@0.65.0", "", { "os": "freebsd", "cpu": "arm64" }, "sha512-2qGBfSn7PgxDJ4BXkp9YBQkzdx2oUdZPljBSxJ+vUYHlJ5nhXDuQwSY6anY1tQbFUOYKJ++7NO/7VPfYDrkrIQ=="],
+
+    "@dprint/freebsd-x64": ["@dprint/freebsd-x64@0.65.0", "", { "os": "freebsd", "cpu": "x64" }, "sha512-oOD/AZUyBGI5Fu1SWcoTBtk2KrTMzCupOTSN7bzZBQhxwzxufcirrfy0W/IX89S4yU578PvaCdEdgueqs9DGkg=="],
+
+    "@dprint/linux-arm64-glibc": ["@dprint/linux-arm64-glibc@0.65.0", "", { "os": "linux", "cpu": "arm64", "libc": "glibc" }, "sha512-veuVnT240iB2Ysy1RcieOKMT4PAKMv8wmUa3qAIm1zDIVSxWRuaYDECLuqGKnM3LhFmK/MDEk3fVth5K4A9OtA=="],
+
+    "@dprint/linux-arm64-musl": ["@dprint/linux-arm64-musl@0.65.0", "", { "os": "linux", "cpu": "arm64", "libc": "musl" }, "sha512-FAyIptI7XKv6Fh7GUDJO7vnB7qP+bf6XTr2Gzz0k/hGzD1SN6EhKmi7OHXIf4SeojtVZc6gwSL1jknRbMsrZLQ=="],
+
+    "@dprint/linux-loong64-glibc": ["@dprint/linux-loong64-glibc@0.65.0", "", { "os": "linux", "cpu": "none", "libc": "glibc" }, "sha512-aVMSJuq2LKfEk8mxLzuWOkj8q+qamednMpmiWtIwJzqAw0zGth0HrTukR7zpyv6LwQxE5A3ezwZTlaSHcmqOWA=="],
+
+    "@dprint/linux-loong64-musl": ["@dprint/linux-loong64-musl@0.65.0", "", { "os": "linux", "cpu": "none", "libc": "musl" }, "sha512-ndMc3Ln8Fz8BrZ5Wlmuc9fb+zdAWoPccimMF0rFVPOUUmbipHynWl9l/FFIEQrZfMoyyKcZUtH27RN8ripvi5A=="],
+
+    "@dprint/linux-ppc64-glibc": ["@dprint/linux-ppc64-glibc@0.65.0", "", { "os": "linux", "cpu": "ppc64", "libc": "glibc" }, "sha512-nZgokeKrkOzDzcZeNEuMu13EXi1dt6rF25+ltHS9o57DLlM0XKdOhf2Iyo3qxFZtBBt+43Zkr7DaT4ljafI/Ow=="],
+
+    "@dprint/linux-ppc64-musl": ["@dprint/linux-ppc64-musl@0.65.0", "", { "os": "linux", "cpu": "ppc64", "libc": "musl" }, "sha512-RJIs8iM4xc7XpCgYhh3S5kPsb/KEj91Ea4XFZ4hbndU7hT/+pnGCe8j8H9z9T4hw6WWJEdNwxJpPm9r0IwxluA=="],
+
+    "@dprint/linux-riscv64-glibc": ["@dprint/linux-riscv64-glibc@0.65.0", "", { "os": "linux", "cpu": "none", "libc": "glibc" }, "sha512-bSQdJNW91GUeecmUoWeQg7kXWChWxKSZTGCJS9ZwS7/T9yL89H4a7ZxgotBAYOF1bH08nEiySbYeKypXNNVLpQ=="],
+
+    "@dprint/linux-riscv64-musl": ["@dprint/linux-riscv64-musl@0.65.0", "", { "os": "linux", "cpu": "none", "libc": "musl" }, "sha512-NCYhmZQ8qFHhzahGP2bqag98lNlMlfumMUIL1p78TROCcmeDx/jf4xMwp9r92CbG4vxjicaFVCBRJdloKXlgiA=="],
+
+    "@dprint/linux-s390x-glibc": ["@dprint/linux-s390x-glibc@0.65.0", "", { "os": "linux", "cpu": "s390x", "libc": "glibc" }, "sha512-qlOTzlUacVDzgPAUX/UIw5ZHiDj1Z1i990NzhFdLJiUYg5+NFCmAtMKORB2e/JQZ8I2V3xpHXUgIlCryKe4ngQ=="],
+
+    "@dprint/linux-x64-glibc": ["@dprint/linux-x64-glibc@0.65.0", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-edcSFtFrpH/X/j0stOHsPLt4FCDERZ7ov5zKnFUi/kOb7BVt3ffq2aHsLEPmQsVsifZRavM8M3GIcHNzGQvYSw=="],
+
+    "@dprint/linux-x64-musl": ["@dprint/linux-x64-musl@0.65.0", "", { "os": "linux", "cpu": "x64", "libc": "musl" }, "sha512-8KM8bdLsDd2orYtkBvFFGsL0iNMbckPSIJAQvi/k77qz2uX2i6EokGYP2AzUchNBDsEPypURxcICh6IDRzWNgQ=="],
+
+    "@dprint/win32-arm64": ["@dprint/win32-arm64@0.65.0", "", { "os": "win32", "cpu": "arm64" }, "sha512-sdJYY9U1je/K10rgfB+T/W4Bza+pHanvvJt+WWFsS2zaphAU3ZqgaJLbboXykR1sr8BoZoXQmP6FhGZP+1qGEg=="],
+
+    "@dprint/win32-x64": ["@dprint/win32-x64@0.65.0", "", { "os": "win32", "cpu": "x64" }, "sha512-o7QJa5Idq6VocfyXLsXTuJUZF9OBipDEzCcjqRZQWzb1AdxZigwt6jTZeliyclkfsCuCtYc8678DUVe53uGpGw=="],
+
+    "@gerrit0/mini-shiki": ["@gerrit0/mini-shiki@3.23.0", "", { "dependencies": { "@shikijs/engine-oniguruma": "^3.23.0", "@shikijs/langs": "^3.23.0", "@shikijs/themes": "^3.23.0", "@shikijs/types": "^3.23.0", "@shikijs/vscode-textmate": "^10.0.2" } }, "sha512-bEMORlG0cqdjVyCEuU0cDQbORWX+kYCeo0kV1lbxF5bt4r7SID2l9bqsxJEM0zndaxpOUT7riCyIVEuqq/Ynxg=="],
+
+    "@hertzg/binstruct": ["@hertzg/binstruct@workspace:packages/@hertzg/binstruct"],
+
+    "@hertzg/bx": ["@hertzg/bx@workspace:packages/@hertzg/bx"],
+
+    "@hertzg/crc": ["@hertzg/crc@workspace:packages/@hertzg/crc"],
+
+    "@hertzg/hikvision-api": ["@hertzg/hikvision-api@workspace:packages/@hertzg/hikvision-api"],
+
+    "@hertzg/ip": ["@hertzg/ip@workspace:packages/@hertzg/ip"],
+
+    "@hertzg/mac": ["@hertzg/mac@workspace:packages/@hertzg/mac"],
+
+    "@hertzg/mymagti-api": ["@hertzg/mymagti-api@workspace:packages/@hertzg/mymagti-api"],
+
+    "@hertzg/reolink-api": ["@hertzg/reolink-api@workspace:packages/@hertzg/reolink-api"],
+
+    "@hertzg/routeros-api": ["@hertzg/routeros-api@workspace:packages/@hertzg/routeros-api"],
+
+    "@hertzg/rtsp": ["@hertzg/rtsp@workspace:packages/@hertzg/rtsp"],
+
+    "@hertzg/tplink-api": ["@hertzg/tplink-api@workspace:packages/@hertzg/tplink-api"],
+
+    "@hertzg/wg-conf": ["@hertzg/wg-conf@workspace:packages/@hertzg/wg-conf"],
+
+    "@hertzg/wg-ini": ["@hertzg/wg-ini@workspace:packages/@hertzg/wg-ini"],
+
+    "@hertzg/wg-keys": ["@hertzg/wg-keys@workspace:packages/@hertzg/wg-keys"],
+
+    "@hertzg/xhb": ["@hertzg/xhb@workspace:packages/@hertzg/xhb"],
+
+    "@jsr/std__assert": ["@jsr/std__assert@1.0.19", "https://npm.jsr.io/~/11/@jsr/std__assert/1.0.19.tgz", { "dependencies": { "@jsr/std__internal": "^1.0.12" } }, "sha512-pEj6RPkGbqlgRmyKwATp4cUs6+ijxtdrv3bq8v1d2I2CEcMEyPaO8cVKro61wGRDH4cNg8Zx6haztvK/9m7gkA=="],
+
+    "@jsr/std__async": ["@jsr/std__async@1.5.1", "https://npm.jsr.io/~/11/@jsr/std__async/1.5.1.tgz", { "dependencies": { "@jsr/std__data-structures": "^1.1.3" } }, "sha512-L6CfoI0FsWWTdnR6tWej3mcRObhmz7dthGj577uLwbDXpA1jZQTnIOL2PRdqgzqHzz9Q6Y8xvfOcEUpDNp8Wkw=="],
+
+    "@jsr/std__bytes": ["@jsr/std__bytes@1.0.6", "https://npm.jsr.io/~/11/@jsr/std__bytes/1.0.6.tgz", {}, "sha512-St6yKggjFGhxS52IFLJWvkchRFbAKg2Xh8UxA4S1EGz7GJ2Ui+ssDDldj/w2c8vCxvl6qgR0HaYbKeFJNqujmA=="],
+
+    "@jsr/std__data-structures": ["@jsr/std__data-structures@1.1.3", "https://npm.jsr.io/~/11/@jsr/std__data-structures/1.1.3.tgz", { "dependencies": { "@jsr/std__assert": "^1.0.19" } }, "sha512-crPd/DvrElv0WDxCuDIlA4PDLvBgVbo+Ry3/XgOFKQTnWTNnpi/XC4znW6awQQZ0nbJLpWoo9AYc/+CxTYfUpQ=="],
+
+    "@jsr/std__fs": ["@jsr/std__fs@1.0.24", "https://npm.jsr.io/~/11/@jsr/std__fs/1.0.24.tgz", { "dependencies": { "@jsr/std__internal": "^1.0.14", "@jsr/std__path": "^1.1.5" } }, "sha512-UunW2Rg++9sA74NJnYMGTsMVQgoFRAwPP02wRRohL0PQBNorbyxHiyCMRaxYQCtLepTLkC4nUyMtcwrGKqTR6g=="],
+
+    "@jsr/std__internal": ["@jsr/std__internal@1.0.14", "https://npm.jsr.io/~/11/@jsr/std__internal/1.0.14.tgz", {}, "sha512-JT8b/t40WcR9q0GDwRZUooY7aXeXnFal8iidE/5TckdAFtvpVAsaJ71/Xgf1SfoChs41s6CZkuCYM8toaNgdvA=="],
+
+    "@jsr/std__path": ["@jsr/std__path@1.1.6", "https://npm.jsr.io/~/11/@jsr/std__path/1.1.6.tgz", { "dependencies": { "@jsr/std__internal": "^1.0.14" } }, "sha512-H1Cmg6z8jFyIsQbVV+vZB4eOx4k6Qg8lyUM6l7nZysj5MZumg89kb0M1bsPBTGQis3fw6mJFkJELo5+AK6oCFA=="],
+
+    "@noble/ciphers": ["@noble/ciphers@2.4.0", "", {}, "sha512-AnjFn0Jv92laAkvMrghlFZq4qQCIN/4DxFV/eooqtC2YTjB7kBeLMS2T9KJX4Dn+ZVXLOwK0lSgqDtx9gvxtiw=="],
+
+    "@noble/hashes": ["@noble/hashes@2.4.0", "", {}, "sha512-X5XaVWZIBCT7HHZGm5I7ZQXDwLG+bGXuSrMQAW+7Zvl87h1kmc1ZB1VSRJcpUfoUrGQp4Fkoxm5kZ+Ms+aW+eA=="],
+
+    "@oxlint/binding-android-arm-eabi": ["@oxlint/binding-android-arm-eabi@1.94.0", "", { "os": "android", "cpu": "arm" }, "sha512-730FKSBsKg/NawYnpI3gXRroXptOVqY32iYBPLUZaSx0vgYzOeiNtwojZL4gJdzo9wDvHUlstShmGRHrWcbRYg=="],
+
+    "@oxlint/binding-android-arm64": ["@oxlint/binding-android-arm64@1.94.0", "", { "os": "android", "cpu": "arm64" }, "sha512-8v8TICIiZpXLot1HSq5+vsG9NEKQ5czQBYlUqJR75OVfFDr3cGOmRU/CtHDWnS4tm8nW+Z4Y357qGToSfYqFvA=="],
+
+    "@oxlint/binding-darwin-arm64": ["@oxlint/binding-darwin-arm64@1.94.0", "", { "os": "darwin", "cpu": "arm64" }, "sha512-NePcRMO/ltt1Pnytohl6pl0bd/QyRX8HbpptuDz9LK7FTsFD4lKxDMBt7di9k6IFLO0J05jO2nm7wGqIh6dRHA=="],
+
+    "@oxlint/binding-darwin-x64": ["@oxlint/binding-darwin-x64@1.94.0", "", { "os": "darwin", "cpu": "x64" }, "sha512-QV+m+OaEgLmYyillvP1wKXhMm6tDZEWx3vG7Wjmx9ybg15+6YMfqzvp6e+uPukC6zNywuule0vMn0fZgihZzZA=="],
+
+    "@oxlint/binding-freebsd-x64": ["@oxlint/binding-freebsd-x64@1.94.0", "", { "os": "freebsd", "cpu": "x64" }, "sha512-KVZjca581nrV6P71kZ9M1otBib9LH0IMn9rr4mrnbRp18V0HiZhBHbU26gji/Ieq2G34qMacnMc3zrmKmvWqWA=="],
+
+    "@oxlint/binding-linux-arm-gnueabihf": ["@oxlint/binding-linux-arm-gnueabihf@1.94.0", "", { "os": "linux", "cpu": "arm" }, "sha512-AMQtgQJk8DgdIV+qaQ5sFoHAko4iKa8zo+gYqELy2grtU8hXWB08DAGB3u90aQL1YSxbd3zqHjgcODBHDFyzBQ=="],
+
+    "@oxlint/binding-linux-arm-musleabihf": ["@oxlint/binding-linux-arm-musleabihf@1.94.0", "", { "os": "linux", "cpu": "arm" }, "sha512-ZLzoGVGAmQkp9leeB5rNxAXLcvlmkmd/GY71LKd5uikk+28NEApY3S2FB3pq6MkfOCFFnFg6QgD9lJIjd07D0Q=="],
+
+    "@oxlint/binding-linux-arm64-gnu": ["@oxlint/binding-linux-arm64-gnu@1.94.0", "", { "os": "linux", "cpu": "arm64", "libc": "glibc" }, "sha512-N1dW6o7cY90hLVkDsvz8nWIFOwbO+n272pvW7uLYB7u47HagJVnLChfK6QA9dWFdiPudud9zfksVUOciHc5PNA=="],
+
+    "@oxlint/binding-linux-arm64-musl": ["@oxlint/binding-linux-arm64-musl@1.94.0", "", { "os": "linux", "cpu": "arm64", "libc": "musl" }, "sha512-7tCF4OV/bGDQ2xxgb+sDI97SpmmDrUII4JxTG553voJVA9cnkbXSGSXzo78Ax73BuhEOPoQc2Qi6VrfT0cDG2A=="],
+
+    "@oxlint/binding-linux-ppc64-gnu": ["@oxlint/binding-linux-ppc64-gnu@1.94.0", "", { "os": "linux", "cpu": "ppc64", "libc": "glibc" }, "sha512-B5vUHE4wNisVEuaYxwFUn6tY+vw7A+9APxxqGKI+UmP3yKLpkhnt0qsaCrzjpX55F8rCRHBaTvIDdYo32NE36g=="],
+
+    "@oxlint/binding-linux-riscv64-gnu": ["@oxlint/binding-linux-riscv64-gnu@1.94.0", "", { "os": "linux", "cpu": "none", "libc": "glibc" }, "sha512-/U0b15+c4hTodo8YhEqDlQ6OjnGKvc8igjM/mh23ukqqCUBKiBCaxqUV8bcaofK9uZ+f8wCygkyXLS6LN25YSA=="],
+
+    "@oxlint/binding-linux-riscv64-musl": ["@oxlint/binding-linux-riscv64-musl@1.94.0", "", { "os": "linux", "cpu": "none", "libc": "musl" }, "sha512-ba94Vwl0qOnwXIXNDR33AEbLXuX++ckM74t+9Te7CiPSPAHivhOYyeEkUAicrvOEei1pxXkWggLbFeBFFBTuHA=="],
+
+    "@oxlint/binding-linux-s390x-gnu": ["@oxlint/binding-linux-s390x-gnu@1.94.0", "", { "os": "linux", "cpu": "s390x", "libc": "glibc" }, "sha512-GVwwwms3O8pdgbCiPavwq2vltyB4661GkDz6kJduZ0E5nsSJUDJ0svaP+ePYpuDVYi4+K1qhCKnWa/Ec8I4LUA=="],
+
+    "@oxlint/binding-linux-x64-gnu": ["@oxlint/binding-linux-x64-gnu@1.94.0", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-iUfCFJN8ZIresSnpTfiIkhF3s8X+XA4I9KJ249QwR2QYTMwh0+pla1pj1xaFi+HtR9McjM4Jaemf70HzX7ilOQ=="],
+
+    "@oxlint/binding-linux-x64-musl": ["@oxlint/binding-linux-x64-musl@1.94.0", "", { "os": "linux", "cpu": "x64", "libc": "musl" }, "sha512-RqWVeWpDACS4Oh0m21OBmy+CQ50CbbhuHFmNNPVS2P/4R3d188MjEuEuV7So82/tAM8UAT+UuMDtRDESd9NJ7g=="],
+
+    "@oxlint/binding-openharmony-arm64": ["@oxlint/binding-openharmony-arm64@1.94.0", "", { "os": "none", "cpu": "arm64" }, "sha512-K/2DHOUoypwYVqzxJMRPdMuBKjAetZEAsGPP7rHimd+2+5J1TxM+17pG8kw+ayH4+rqBXiPd+H9wgPcU+fF77A=="],
+
+    "@oxlint/binding-win32-arm64-msvc": ["@oxlint/binding-win32-arm64-msvc@1.94.0", "", { "os": "win32", "cpu": "arm64" }, "sha512-hYOCaOJiB4ZCGswBWKl3JQrhqu6mnC5DCUw/1UMNzRXgsHIJ0V226J43LAVICVIDGlhFUZTYShFW+wHWpt6qCQ=="],
+
+    "@oxlint/binding-win32-ia32-msvc": ["@oxlint/binding-win32-ia32-msvc@1.94.0", "", { "os": "win32", "cpu": "ia32" }, "sha512-1l1FDlzbPmAeDoZ8UGspOE2dOmz1ZL6SlDsvOmRCmWSQjCdTy5LzUepS8mO/SGpAoz4D6WAt/yNZAUyHqbkmkQ=="],
+
+    "@oxlint/binding-win32-x64-msvc": ["@oxlint/binding-win32-x64-msvc@1.94.0", "", { "os": "win32", "cpu": "x64" }, "sha512-I3eZdd4bemIJQDNv9XDV/FEofDxIoN32tzCv98wIgLdW05EqxZb5hF4AwPrRzHD/dQhl0n7KgPy5AQPfM0HWrA=="],
+
+    "@shikijs/engine-oniguruma": ["@shikijs/engine-oniguruma@3.23.0", "", { "dependencies": { "@shikijs/types": "3.23.0", "@shikijs/vscode-textmate": "^10.0.2" } }, "sha512-1nWINwKXxKKLqPibT5f4pAFLej9oZzQTsby8942OTlsJzOBZ0MWKiwzMsd+jhzu8YPCHAswGnnN1YtQfirL35g=="],
+
+    "@shikijs/langs": ["@shikijs/langs@3.23.0", "", { "dependencies": { "@shikijs/types": "3.23.0" } }, "sha512-2Ep4W3Re5aB1/62RSYQInK9mM3HsLeB91cHqznAJMuylqjzNVAVCMnNWRHFtcNHXsoNRayP9z1qj4Sq3nMqYXg=="],
+
+    "@shikijs/themes": ["@shikijs/themes@3.23.0", "", { "dependencies": { "@shikijs/types": "3.23.0" } }, "sha512-5qySYa1ZgAT18HR/ypENL9cUSGOeI2x+4IvYJu4JgVJdizn6kG4ia5Q1jDEOi7gTbN4RbuYtmHh0W3eccOrjMA=="],
+
+    "@shikijs/types": ["@shikijs/types@3.23.0", "", { "dependencies": { "@shikijs/vscode-textmate": "^10.0.2", "@types/hast": "^3.0.4" } }, "sha512-3JZ5HXOZfYjsYSk0yPwBrkupyYSLpAE26Qc0HLghhZNGTZg/SKxXIIgoxOpmmeQP0RRSDJTk1/vPfw9tbw+jSQ=="],
+
+    "@shikijs/vscode-textmate": ["@shikijs/vscode-textmate@10.1.0", "", {}, "sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ=="],
+
+    "@std/assert": ["@jsr/std__assert@1.0.19", "https://npm.jsr.io/~/11/@jsr/std__assert/1.0.19.tgz", { "dependencies": { "@jsr/std__internal": "^1.0.12" } }, "sha512-pEj6RPkGbqlgRmyKwATp4cUs6+ijxtdrv3bq8v1d2I2CEcMEyPaO8cVKro61wGRDH4cNg8Zx6haztvK/9m7gkA=="],
+
+    "@std/bytes": ["@jsr/std__bytes@1.0.6", "https://npm.jsr.io/~/11/@jsr/std__bytes/1.0.6.tgz", {}, "sha512-St6yKggjFGhxS52IFLJWvkchRFbAKg2Xh8UxA4S1EGz7GJ2Ui+ssDDldj/w2c8vCxvl6qgR0HaYbKeFJNqujmA=="],
+
+    "@std/cache": ["@jsr/std__cache@0.2.4", "https://npm.jsr.io/~/11/@jsr/std__cache/0.2.4.tgz", {}, "sha512-sn2DvH7Nog+7A0wTwUkBS6DP+TlqnlT8e6GiaJLEmMQ9hXUe1Sf9U1PWSjEzq0Q/Z2H2lDbzvmzlmszYFsOXSw=="],
+
+    "@std/encoding": ["@jsr/std__encoding@1.0.11", "https://npm.jsr.io/~/11/@jsr/std__encoding/1.0.11.tgz", {}, "sha512-4SmW8WXf4x4FjkxVpxbir06QYwxw/h/2+RU5A66iKXbJC9WAYCICZkH01mcOGj8FgSitF/lSTlT585RZfo8Ukg=="],
+
+    "@std/expect": ["@jsr/std__expect@1.0.20", "https://npm.jsr.io/~/11/@jsr/std__expect/1.0.20.tgz", { "dependencies": { "@jsr/std__assert": "^1.0.19", "@jsr/std__internal": "^1.0.14", "@jsr/std__path": "^1.1.6" } }, "sha512-AkDNshk9qIKP7OzRcSZ9qb4txPJVOxd2mDWl0XtU19eZecIzcNrxrG9gnz1j5t+U+vm6AEHkjMdwnvIfFQsJ7g=="],
+
+    "@std/streams": ["@jsr/std__streams@1.2.0", "https://npm.jsr.io/~/11/@jsr/std__streams/1.2.0.tgz", { "dependencies": { "@jsr/std__bytes": "^1.0.6" } }, "sha512-cQnU2wdP12rYRy+gGAiFarEK9YmWjVwnFMiOGIe0wMKmRLY68INH9hB/mqjKdPX/ruUhNYB70x5YRPLzUYIrbg=="],
+
+    "@std/testing": ["@jsr/std__testing@1.0.21", "https://npm.jsr.io/~/11/@jsr/std__testing/1.0.21.tgz", { "dependencies": { "@jsr/std__assert": "^1.0.19", "@jsr/std__async": "^1.5.1", "@jsr/std__data-structures": "^1.1.3", "@jsr/std__fs": "^1.0.24", "@jsr/std__internal": "^1.0.14", "@jsr/std__path": "^1.1.6" } }, "sha512-co+fpkfJIthVk8XP9tJOrkOIBjKac2ubY7FtCOM9zWj53OxXhP7XiOb6pRQZKWVcdH3byf9+kMAKYe+Ar9YaVQ=="],
+
+    "@std/xml": ["@jsr/std__xml@0.2.0", "https://npm.jsr.io/~/11/@jsr/std__xml/0.2.0.tgz", {}, "sha512-uuUkBEiLfxa8P6cu9Sl8MjRNNzf5v96UbYmBMn+YE7+7OCBKoCLctjpSXf8vttWTBEM+Raa4FZ6B09L2CPl/Yg=="],
+
+    "@std/yaml": ["@jsr/std__yaml@1.3.0", "https://npm.jsr.io/~/11/@jsr/std__yaml/1.3.0.tgz", {}, "sha512-TuFbXlSy3nRuQuR8co2t7yzhv53ObdYZZidn8M958Glj6vBp5b7nxg7wTN8VTyCwC3vpbr6Mfdx9auNe/BMAVA=="],
+
+    "@types/bun": ["@types/bun@1.4.4", "", { "dependencies": { "bun-types": "1.4.4" } }, "sha512-9wkRDXUXK124pEnAutE6n/l18j+i9GC5IAHK8TmX/2nlySETmky0OU6yL5U8pW1AoKh++AN9auDCr647BfurjQ=="],
+
+    "@types/hast": ["@types/hast@3.0.5", "", { "dependencies": { "@types/unist": "*" } }, "sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g=="],
+
+    "@types/node": ["@types/node@24.19.2", "", { "dependencies": { "undici-types": ">=7.24.0 <7.24.7" } }, "sha512-93d49wCWJkCyN87MxLpNN6KXPCwFw7bVUg79mGUV1OS40JGWwVCr8n61DXCSqz7CV6/VfPkb7xec7uP2M+QHWQ=="],
+
+    "@types/unist": ["@types/unist@3.0.3", "", {}, "sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q=="],
+
+    "argparse": ["argparse@2.0.1", "", {}, "sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q=="],
+
+    "balanced-match": ["balanced-match@4.0.4", "", {}, "sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA=="],
+
+    "brace-expansion": ["brace-expansion@5.0.13", "", { "dependencies": { "balanced-match": "^4.0.2" } }, "sha512-Vh3dmFbc4wZeox7M9I/0L9GfFd83Su4+yCck/OF9Gi/P/dAHn0RT7X4K9R7gMNMhDck3DvhR6QXsnQdjjgwNvQ=="],
+
+    "bun-types": ["bun-types@1.4.4", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-yjrJh5oGX7mMPKGd19YXyIjmEuj4G4zNC30bs7PM9Az7NQ3ndF3j6hbeRdvJTRQEhJ/FYQwW0a2moweEi2hMxQ=="],
+
+    "cidr-tools": ["cidr-tools@12.1.3", "", { "dependencies": { "ip-bigint": "^9.0.7" } }, "sha512-nrz3c8ARh18FGrDZG4O6DffMcsOeh/Sw4hsMLSxAxxcCl3OfE2aGinplB1URIE2LSkrSQltL/eYweqw1E9FBuQ=="],
+
+    "dprint": ["dprint@0.65.0", "", { "optionalDependencies": { "@dprint/android-arm64": "0.65.0", "@dprint/android-x64": "0.65.0", "@dprint/darwin-arm64": "0.65.0", "@dprint/darwin-x64": "0.65.0", "@dprint/freebsd-arm64": "0.65.0", "@dprint/freebsd-x64": "0.65.0", "@dprint/linux-arm64-glibc": "0.65.0", "@dprint/linux-arm64-musl": "0.65.0", "@dprint/linux-loong64-glibc": "0.65.0", "@dprint/linux-loong64-musl": "0.65.0", "@dprint/linux-ppc64-glibc": "0.65.0", "@dprint/linux-ppc64-musl": "0.65.0", "@dprint/linux-riscv64-glibc": "0.65.0", "@dprint/linux-riscv64-musl": "0.65.0", "@dprint/linux-s390x-glibc": "0.65.0", "@dprint/linux-x64-glibc": "0.65.0", "@dprint/linux-x64-musl": "0.65.0", "@dprint/win32-arm64": "0.65.0", "@dprint/win32-x64": "0.65.0" }, "hasInstallScript": true, "bin": { "dprint": "bin.cjs" } }, "sha512-K7z0wMfGYAQejZ7T4iOMlEaqLtCKnueJsZ4HVjBP9VCik/zS2opp2qxO4lU1zJDhPsyfm3vSoZwulvSDGV0RVw=="],
+
+    "entities": ["entities@4.5.0", "", {}, "sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw=="],
+
+    "fflate": ["fflate@0.8.3", "", {}, "sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA=="],
+
+    "ip-address": ["ip-address@10.7.6", "", {}, "sha512-00LYkM6byILa9eQIx6qoaXCM40xTLd56AZ4vyaPW3YTyb49VZYPo5xsiAq4tuQ54GH4R7gVdYScJ1B7B77PuTg=="],
+
+    "ip-bigint": ["ip-bigint@9.0.8", "", {}, "sha512-DxVFaACbpbgORsUxhcfD7TOsUgeNmKUcoJDXps/Y3CjTJpfcVfFwNu6sXIL4Y1iI8SqiCOAEKvCtIUWFZx8Qvw=="],
+
+    "ip-num": ["ip-num@1.6.2", "", {}, "sha512-NECaiXtcprXHALHE3c/isP2mJAjhJqnMWbrNLnZXoKg8LsZm1TTGkvbXBodXaNfXMCJ24uE5SUq7tCln9vUBwQ=="],
+
+    "ip-regex": ["ip-regex@5.0.0", "", {}, "sha512-fOCG6lhoKKakwv+C6KdsOnGvgXnmgfmp0myi3bcNwj3qfwPAxRKWEuFhvEFF7ceYIz6+1jRZ+yguLFAmUNPEfw=="],
+
+    "ipaddr.js": ["ipaddr.js@2.5.0", "", {}, "sha512-aq+t5NAc+cS6rZQQVWC2x98CPqGtKKTMDd4Gaodv0wShnItdKg/51djkGJ1hqH+Oy0ivDftCbSLCQob8zso01w=="],
+
+    "jsr": ["jsr@0.14.3", "", { "dependencies": { "node-stream-zip": "^1.15.0", "semiver": "^1.1.0" }, "bin": { "jsr": "dist/bin.js" } }, "sha512-PGxnDepx7vwJoZQe2SHbyBiFfpGwsOKmX4kn/wZZqfMafV7fjXqTxSaX6lp9QHYkSTLKkER+P/wmrZY3gVJNzg=="],
+
+    "linkify-it": ["linkify-it@5.0.2", "", { "dependencies": { "uc.micro": "^2.0.0" } }, "sha512-ONTm2jCMAVZjgQa/Fy1kScXsuOoF5NPTsoFBdE1KVIZ2vAh/r9+Bqo+0jINCBYnavTPQZz38QzFTme79ENoN3Q=="],
+
+    "lunr": ["lunr@2.3.9", "", {}, "sha512-zTU3DaZaF3Rt9rhN3uBMGQD3dD2/vFQqnvZCDv4dl5iOzq2IZQqTxu90r4E5J+nP70J3ilqVCrbho2eWaeW8Ow=="],
+
+    "markdown-it": ["markdown-it@14.3.3", "", { "dependencies": { "argparse": "^2.0.1", "entities": "^4.5.0", "linkify-it": "^5.0.2", "mdurl": "^2.0.0", "punycode.js": "^2.3.1", "uc.micro": "^2.1.0" }, "bin": { "markdown-it": "bin/markdown-it.mjs" } }, "sha512-L//tDAkjTjJCU6pBUSBTgs3Kg4InVaZuUZog/b6V12UKhcDQ7S78877ibbCanRExwPuYP1CZD7Gd2dxSy1GXRg=="],
+
+    "mdurl": ["mdurl@2.1.0", "", {}, "sha512-1+HBaOx0zi/dQWht8rNv9MYf9qqpqL/kxI0hXImU6Y547zM6Sni8BQibt7ifgMcYtQg41ao3Ivd6cnSM86inpg=="],
+
+    "minimatch": ["minimatch@10.2.6", "", { "dependencies": { "brace-expansion": "^5.0.8" } }, "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A=="],
+
+    "mitata": ["mitata@1.0.34", "", {}, "sha512-Mc3zrtNBKIMeHSCQ0XqRLo1vbdIx1wvFV9c8NJAiyho6AjNfMY8bVhbS12bwciUdd1t4rj8099CH3N3NFahaUA=="],
+
+    "netmask": ["netmask@2.1.1", "", {}, "sha512-eonl3sLUha+S1GzTPxychyhnUzKyeQkZ7jLjKrBagJgPla13F+uQ71HgpFefyHgqrjEbCPkDArxYsjY8/+gLKA=="],
+
+    "node-stream-zip": ["node-stream-zip@1.16.0", "", {}, "sha512-ObaRrRoR8T68wF6suxHd7R4XQNamij6ZQHrwG7Dx1D2zeHcDNLsIOBcWrIwtDm7AsCXBguaPHgXhcjxDa2szrg=="],
+
+    "oxlint": ["oxlint@1.94.0", "", { "optionalDependencies": { "@oxlint/binding-android-arm-eabi": "1.94.0", "@oxlint/binding-android-arm64": "1.94.0", "@oxlint/binding-darwin-arm64": "1.94.0", "@oxlint/binding-darwin-x64": "1.94.0", "@oxlint/binding-freebsd-x64": "1.94.0", "@oxlint/binding-linux-arm-gnueabihf": "1.94.0", "@oxlint/binding-linux-arm-musleabihf": "1.94.0", "@oxlint/binding-linux-arm64-gnu": "1.94.0", "@oxlint/binding-linux-arm64-musl": "1.94.0", "@oxlint/binding-linux-ppc64-gnu": "1.94.0", "@oxlint/binding-linux-riscv64-gnu": "1.94.0", "@oxlint/binding-linux-riscv64-musl": "1.94.0", "@oxlint/binding-linux-s390x-gnu": "1.94.0", "@oxlint/binding-linux-x64-gnu": "1.94.0", "@oxlint/binding-linux-x64-musl": "1.94.0", "@oxlint/binding-openharmony-arm64": "1.94.0", "@oxlint/binding-win32-arm64-msvc": "1.94.0", "@oxlint/binding-win32-ia32-msvc": "1.94.0", "@oxlint/binding-win32-x64-msvc": "1.94.0" }, "peerDependencies": { "oxlint-tsgolint": ">=7.0.2007", "vite-plus": "*" }, "optionalPeers": ["oxlint-tsgolint", "vite-plus"], "bin": { "oxlint": "bin/oxlint" } }, "sha512-Fnt+3wSKRhtLmvgRfxgRX0excSPCoyiXRol4eWKZLtXxWMQtwQ3KjKQUYXOw5loyinfnZfGzh4RCYf7opfL0vw=="],
+
+    "punycode.js": ["punycode.js@2.3.1", "", {}, "sha512-uxFIHU0YlHYhDQtV4R9J6a52SLx28BCjT+4ieh7IGbgwVJWO+km431c4yRlREUAsAmt/uMjQUyQHNEPf0M39CA=="],
+
+    "semiver": ["semiver@1.1.0", "", {}, "sha512-QNI2ChmuioGC1/xjyYwyZYADILWyW6AmS1UH6gDj/SFUUUS4MBAWs/7mxnkRPc/F4iHezDP+O8t0dO8WHiEOdg=="],
+
+    "typedoc": ["typedoc@0.28.20", "", { "dependencies": { "@gerrit0/mini-shiki": "^3.23.0", "lunr": "^2.3.9", "markdown-it": "^14.3.0", "minimatch": "^10.2.5", "yaml": "^2.9.0" }, "peerDependencies": { "typescript": "5.0.x || 5.1.x || 5.2.x || 5.3.x || 5.4.x || 5.5.x || 5.6.x || 5.7.x || 5.8.x || 5.9.x || 6.0.x" }, "bin": { "typedoc": "bin/typedoc" } }, "sha512-uSKqkh8Cr48vllnEy+jdaAgOeR6Y+QCBW7usgUsKj7gJEfR7stw9U/fE49LBnj2tPRKPY0c0EBJSWe9Appmplg=="],
+
+    "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
+
+    "uc.micro": ["uc.micro@2.1.0", "", {}, "sha512-ARDJmphmdvUk6Glw7y9DQ2bFkKBHwQHLi2lsaH6PPmz/Ka9sFOBsBluozhDltWmnv9u/cF6Rt87znRTPV+yp/A=="],
+
+    "undici-types": ["undici-types@7.24.6", "", {}, "sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg=="],
+
+    "yaml": ["yaml@2.9.1", "", { "bin": { "yaml": "bin.mjs" } }, "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw=="],
+  }
+}

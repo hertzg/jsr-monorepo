@@ -1,10 +1,12 @@
+import { bench } from "mitata";
+import { decodeHex } from "@std/encoding/hex";
 import { createCipher } from "./cipher.ts";
 
 // Test RSA key (1024-bit modulus from test vectors)
-const modulus = Uint8Array.fromHex(
+const modulus = decodeHex(
   "b3096650d220465f74878dbbced0d240218e04068dbb7f2496019751b17066e46b58d5e9fdbc6a6201eb9cd1a611b94ceffec43563260a55922c520a760c32ecacfbc872006aacb202a5e573814c3e02a91fc4221635e2818a249629989d6a953eed30bd088dde1e6b933eea6f18c7f962b47e674c8f758059064178556320c7",
 );
-const exponent = Uint8Array.fromHex("010001");
+const exponent = decodeHex("010001");
 const key = new TextEncoder().encode("0123456789abcdef");
 const iv = new TextEncoder().encode("fedcba9876543210");
 
@@ -22,11 +24,11 @@ const testData = sizes.map((size) => {
 
 // AES benchmarks
 for (const { size, data, encrypted } of testData) {
-  Deno.bench(`aesEncrypt (${size} bytes)`, () => {
+  bench(`aesEncrypt (${size} bytes)`, () => {
     cipher.aesEncrypt(data);
   });
 
-  Deno.bench(`aesDecrypt (${size} bytes)`, () => {
+  bench(`aesDecrypt (${size} bytes)`, () => {
     cipher.aesDecrypt(encrypted);
   });
 }
@@ -42,7 +44,7 @@ const rsaTestData = rsaSizes.map((size) => {
 
 for (const { size, data } of rsaTestData) {
   const chunks = Math.ceil(size / modulus.length);
-  Deno.bench(
+  bench(
     `cipher.rsaEncrypt (${size} bytes, ${chunks} chunk${
       chunks > 1 ? "s" : ""
     })`,
@@ -53,10 +55,10 @@ for (const { size, data } of rsaTestData) {
 }
 
 // createCipher benchmark
-Deno.bench("createCipher (with provided key/iv)", () => {
+bench("createCipher (with provided key/iv)", () => {
   createCipher({ modulus, exponent, key, iv });
 });
 
-Deno.bench("createCipher (generate key/iv)", () => {
+bench("createCipher (generate key/iv)", () => {
   createCipher({ modulus, exponent });
 });

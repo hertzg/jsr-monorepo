@@ -1,18 +1,32 @@
 name: Release Please
 
+# `push` to main runs Release Please and, when a release PR was just merged,
+# publishes. `workflow_dispatch` skips Release Please and publishes whatever
+# version each package.json holds, to whichever registry is missing it. It is
+# the recovery path: see RELEASE.md. Nothing here runs on `pull_request`.
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: write
-  id-token: write
+# Nothing by default. Each job asks for what it needs.
+permissions: {}
+
+# Two runs must not publish at the same time.
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release-please:
+    if: ${{ github.event_name == 'push' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      releases_created: ${{ steps.release.outputs.releases_created }}
     steps:
       - uses: actions/create-github-app-token@v3
         id: app-token
@@ -27,34 +41,118 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
-      # When the release PR is created/updated, sync import_map.json
-      # to match the bumped package versions
-      - if: ${{ steps.release.outputs.pr }}
-        uses: actions/checkout@v7
+  # JSR gets the TypeScript source. The jsr CLI downloads its own Deno and
+  # skips every version that is already published.
+  #
+  # The publish jobs are separate from release-please on purpose: "Re-run
+  # failed jobs" then re-runs only the failed registry and keeps the
+  # `releases_created` output of the first attempt. "Re-run all jobs" runs
+  # Release Please again, which finds nothing to release and publishes nothing.
+  # Use the manual trigger then.
+  publish-jsr:
+    needs: release-please
+    if: >-
+      ${{ !cancelled() && github.ref == 'refs/heads/main' && (
+      github.event_name == 'workflow_dispatch' ||
+      needs.release-please.outputs.releases_created == 'true') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # OIDC: JSR trusts this workflow instead of a stored token.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
         with:
-          ref: ${{ fromJSON(steps.release.outputs.pr).headBranchName }}
-          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false
 
-      - if: ${{ steps.release.outputs.pr }}
-        uses: denoland/setup-deno@v2
+      - uses: oven-sh/setup-bun@v2
 
-      - if: ${{ steps.release.outputs.pr }}
-        run: deno run -A _tools/sync_import_map.ts
+      - run: bun install --frozen-lockfile
 
-      - if: ${{ steps.release.outputs.pr }}
+      - name: Publish to JSR
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add import_map.json
-          git diff --staged --quiet || git commit -m "chore: sync import_map.json versions"
-          git push
+          bun _tools/build_jsr.ts
+          bun x jsr publish
 
-      # When releases are created, publish to JSR
-      - if: ${{ steps.release.outputs.releases_created == 'true' }}
-        uses: actions/checkout@v7
+  # npm gets built JavaScript and declarations. `bun pm pack` makes the tarball
+  # and `npm publish` uploads it: only the npm CLI can publish through OIDC and
+  # attach provenance. Versions already on npm are skipped, and packages go out
+  # dependencies first, so a failure midway never leaves a package on npm whose
+  # sibling dependency is missing.
+  publish-npm:
+    needs: release-please
+    if: >-
+      ${{ !cancelled() && github.ref == 'refs/heads/main' && (
+      github.event_name == 'workflow_dispatch' ||
+      needs.release-please.outputs.releases_created == 'true') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # OIDC: npm trusts this workflow, and provenance needs it too.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
-      - if: ${{ steps.release.outputs.releases_created == 'true' }}
-        uses: denoland/setup-deno@v2
+      - uses: oven-sh/setup-bun@v2
 
-      - if: ${{ steps.release.outputs.releases_created == 'true' }}
-        run: deno publish
+      # npm 11.5.1 or newer is what speaks trusted publishing.
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - run: bun install --frozen-lockfile
+
+      - name: Build for npm
+        run: bun _tools/build_npm.ts
+
+      # The npm CLI tries OIDC first on every publish and falls back to the
+      # configured token only when the exchange fails (npm/cli
+      # lib/utils/oidc.js). NODE_AUTH_TOKEN is therefore set only when the
+      # secret exists: it is needed for the first publish of a package, since
+      # npm lets a trusted publisher be configured on an existing package only.
+      # Delete the secret once every package has one. Without the secret
+      # setup-node's placeholder token stays and OIDC does the work.
+      - name: Publish to npm
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then
+            export NODE_AUTH_TOKEN="$NPM_TOKEN"
+          fi
+          # Dependencies first: a package comes after every workspace sibling
+          # it lists in `dependencies` or `peerDependencies`.
+          bun -e '
+            import { Glob } from "bun";
+            const manifests = new Map();
+            for await (const file of new Glob("packages/@*/*/package.json").scan(".")) {
+              const manifest = await Bun.file(file).json();
+              manifests.set(manifest.name, manifest);
+            }
+            const result = [];
+            const place = (name) => {
+              if (result.includes(name)) return;
+              const { dependencies = {}, peerDependencies = {} } = manifests.get(name);
+              for (const dependency of Object.keys({ ...peerDependencies, ...dependencies }).sort()) {
+                if (manifests.has(dependency)) place(dependency);
+              }
+              result.push(name);
+            };
+            for (const name of [...manifests.keys()].sort()) place(name);
+            console.log(result.join("\n"));
+          ' > dist/publish-order.txt
+          mkdir -p dist/tarballs
+          while read -r name; do
+            dir="dist/$name"
+            version=$(jq -r .version "$dir/package.json")
+            # An empty user config keeps the placeholder token off this read:
+            # the registry answers 401 to an invalid token, even for a public package.
+            if npm view "$name@$version" version --userconfig /dev/null > /dev/null 2>&1; then
+              echo "skip $name@$version: already published"
+              continue
+            fi
+            tarball=$(cd "$dir" && bun pm pack --quiet --destination "$GITHUB_WORKSPACE/dist/tarballs" | tail -n 1)
+            npm publish "$tarball" --access public --provenance
+          done < dist/publish-order.txt

@@ -1,0 +1,31 @@
+{
+  "name": "@hertzg/routeros-api",
+  "version": "0.1.2",
+  "description": "MikroTik RouterOS API client",
+  "license": "GPL-2.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hertzg/jsr-monorepo.git",
+    "directory": "packages/@hertzg/routeros-api"
+  },
+  "homepage": "https://jsr.io/@hertzg/routeros-api",
+  "bugs": "https://github.com/hertzg/jsr-monorepo/issues",
+  "type": "module",
+  "exports": {
+    ".": "./mod.ts",
+    "./encoding/length": "./encoding/length.ts",
+    "./encoding/word": "./encoding/word.ts",
+    "./encoding/sentence": "./encoding/sentence.ts",
+    "./protocol/command": "./protocol/command.ts",
+    "./protocol/reply": "./protocol/reply.ts",
+    "./streams/encode": "./streams/encode.ts",
+    "./streams/decode": "./streams/decode.ts",
+    "./utils/tag": "./utils/tag.ts",
+    "./client": "./client.ts"
+  },
+  "files": [
+    "**/*.ts",
+    "!**/*.test.ts",
+    "!adr/**"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "@binstruct/inet",
+  "version": "2.0.0",
+  "description": "Internet stack coder (Ethernet→IPv4→UDP/ICMP/ARP) + RFC 1071 checksum",
+  "license": "GPL-2.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hertzg/jsr-monorepo.git",
+    "directory": "packages/@binstruct/inet"
+  },
+  "homepage": "https://jsr.io/@binstruct/inet",
+  "bugs": "https://github.com/hertzg/jsr-monorepo/issues",
+  "type": "module",
+  "exports": {
+    ".": "./mod.ts"
+  },
+  "files": [
+    "**/*.ts",
+    "!**/*.test.ts"
+  ],
+  "dependencies": {
+    "@binstruct/arp": "workspace:^",
+    "@binstruct/bfd": "workspace:^",
+    "@binstruct/esp": "workspace:^",
+    "@binstruct/ethernet": "workspace:^",
+    "@binstruct/icmp": "workspace:^",
+    "@binstruct/icmpv6": "workspace:^",
+    "@binstruct/igmp": "workspace:^",
+    "@binstruct/ipv4": "workspace:^",
+    "@binstruct/ipv6": "workspace:^",
+    "@binstruct/ntp": "workspace:^",
+    "@binstruct/pppoe": "workspace:^",
+    "@binstruct/sll": "workspace:^",
+    "@binstruct/tcp": "workspace:^",
+    "@binstruct/udp": "workspace:^",
+    "@binstruct/vlan": "workspace:^",
+    "@binstruct/vxlan": "workspace:^",
+    "@hertzg/binstruct": "workspace:^"
+  }
+}
