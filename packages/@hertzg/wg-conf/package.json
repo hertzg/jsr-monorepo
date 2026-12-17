@@ -2,6 +2,11 @@
   "name": "@hertzg/wg-conf",
   "version": "0.2.3",
   "description": "WireGuard configuration handling",
+  "keywords": [
+    "wireguard",
+    "vpn",
+    "config"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

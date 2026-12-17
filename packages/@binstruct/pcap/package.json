@@ -2,6 +2,15 @@
   "name": "@binstruct/pcap",
   "version": "1.0.0",
   "description": "libpcap (.pcap) capture file format support",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "pcap",
+    "libpcap",
+    "wireshark",
+    "network",
+    "packet"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

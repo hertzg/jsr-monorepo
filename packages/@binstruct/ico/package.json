@@ -2,6 +2,14 @@
   "name": "@binstruct/ico",
   "version": "0.1.0",
   "description": "ICO/CUR icon directory header parsing",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "ico",
+    "cur",
+    "favicon",
+    "image"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

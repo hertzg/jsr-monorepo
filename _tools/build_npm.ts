@@ -3,8 +3,8 @@
  * `bun pm pack` and `npm publish`.
  *
  * A built package holds the emitted `.js` and `.d.ts` of its shipped sources,
- * a publish-ready `package.json`, the `LICENSE`, and a `node_modules/` with
- * its bundled dependencies.
+ * a publish-ready `package.json`, the `LICENSE`, a short `README.md` for the
+ * npm page, and a `node_modules/` with its bundled dependencies.
  *
  * - One compiler program for every package, not one per package. Siblings
  *   import each other's `.ts` source through the workspace links, so a
@@ -319,8 +319,8 @@ async function collectBundledDependencies(
 
 /**
  * Writes everything the compiler does not emit into the output:
- * `package.json`, `LICENSE`, hand-written `.d.ts` files and bundled
- * dependencies.
+ * `package.json`, `LICENSE`, `README.md`, hand-written `.d.ts` files and
+ * bundled dependencies.
  */
 async function writePackageFiles(
   pkg: SourcePackage,
@@ -384,6 +384,18 @@ async function writePackageFiles(
     ? ownLicense
     : Bun.file(join(ROOT_DIR, "LICENSE"));
   await Bun.write(join(outDir, "LICENSE"), license);
+
+  const { name, description, homepage } = manifest;
+  if (!description || !homepage) {
+    throw new Error(
+      `${name} needs a description and a homepage for its README`,
+    );
+  }
+  await Bun.write(
+    join(outDir, "README.md"),
+    `# ${name}\n\n${description}\n\n\`\`\`sh\nnpm install ${name}\n\`\`\`\n\n` +
+      `Examples and API docs: <${homepage}>\n`,
+  );
 }
 
 async function buildPackages(requestedDirs: string[]): Promise<boolean> {

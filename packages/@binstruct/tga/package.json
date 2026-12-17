@@ -2,6 +2,13 @@
   "name": "@binstruct/tga",
   "version": "0.1.0",
   "description": "Truevision TGA image header",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "tga",
+    "targa",
+    "image"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

@@ -2,6 +2,14 @@
   "name": "@binstruct/tls-record",
   "version": "0.1.0",
   "description": "TLS record layer header parsing (RFC 8446 section 5.1)",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "tls",
+    "ssl",
+    "network",
+    "packet"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

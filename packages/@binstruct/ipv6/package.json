@@ -2,6 +2,14 @@
   "name": "@binstruct/ipv6",
   "version": "1.0.0",
   "description": "IPv6 fixed header parsing (RFC 8200)",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "ipv6",
+    "ip",
+    "network",
+    "packet"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

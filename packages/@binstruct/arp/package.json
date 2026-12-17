@@ -2,6 +2,13 @@
   "name": "@binstruct/arp",
   "version": "1.0.0",
   "description": "ARP packet parsing (RFC 826)",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "arp",
+    "network",
+    "packet"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

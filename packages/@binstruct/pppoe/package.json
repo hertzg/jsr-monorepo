@@ -2,6 +2,14 @@
   "name": "@binstruct/pppoe",
   "version": "0.1.0",
   "description": "PPPoE header parsing (RFC 2516)",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "pppoe",
+    "ppp",
+    "network",
+    "packet"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

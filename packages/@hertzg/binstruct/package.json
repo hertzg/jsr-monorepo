@@ -2,6 +2,15 @@
   "name": "@hertzg/binstruct",
   "version": "3.4.0",
   "description": "Core binary structure encoding/decoding library",
+  "keywords": [
+    "binary",
+    "struct",
+    "encode",
+    "decode",
+    "parser",
+    "buffer",
+    "typescript"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

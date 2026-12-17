@@ -2,6 +2,12 @@
   "name": "@hertzg/wg-keys",
   "version": "2.2.1",
   "description": "WireGuard key management",
+  "keywords": [
+    "wireguard",
+    "x25519",
+    "keys",
+    "vpn"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

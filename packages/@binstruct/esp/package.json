@@ -2,6 +2,14 @@
   "name": "@binstruct/esp",
   "version": "0.1.0",
   "description": "IPsec ESP header parsing (RFC 4303)",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "esp",
+    "ipsec",
+    "network",
+    "packet"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

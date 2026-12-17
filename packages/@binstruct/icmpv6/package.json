@@ -2,6 +2,14 @@
   "name": "@binstruct/icmpv6",
   "version": "0.1.0",
   "description": "ICMPv6 message parsing (RFC 4443)",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "icmpv6",
+    "ipv6",
+    "network",
+    "packet"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

@@ -2,6 +2,11 @@
   "name": "@hertzg/mymagti-api",
   "version": "0.1.2",
   "description": "MyMagti API client",
+  "keywords": [
+    "magti",
+    "mymagti",
+    "api-client"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

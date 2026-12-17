@@ -2,6 +2,13 @@
   "name": "@binstruct/mp3",
   "version": "0.1.0",
   "description": "MPEG audio (MP3) frame header parsing",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "mp3",
+    "mpeg",
+    "audio"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

@@ -2,6 +2,13 @@
   "name": "@binstruct/tcp",
   "version": "0.2.0",
   "description": "TCP segment parsing (RFC 9293)",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "tcp",
+    "network",
+    "packet"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

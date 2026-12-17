@@ -2,6 +2,11 @@
   "name": "@hertzg/mac",
   "version": "0.2.0",
   "description": "EUI-48 MAC address parse/stringify",
+  "keywords": [
+    "mac-address",
+    "eui-48",
+    "parse"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

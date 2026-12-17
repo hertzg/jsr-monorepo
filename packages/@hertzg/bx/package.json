@@ -2,6 +2,12 @@
   "name": "@hertzg/bx",
   "version": "3.0.3",
   "description": "Binary hex string utilities",
+  "keywords": [
+    "hex",
+    "binary",
+    "bytes",
+    "uint8array"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",
