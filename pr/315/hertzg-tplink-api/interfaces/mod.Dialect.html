@@ -35,7 +35,7 @@ scratch — so spreading is the sanctioned style.</p>
 </div></div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">Dialect</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#defaultusername">defaultUsername</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#id">id</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#busyrequest-1">busyRequest</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">baseUrl</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Request</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#commandrequest-1">commandRequest</a><span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">baseUrl</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">envelope</span><span class="tsd-signature-symbol">:</span> <a href="mod.Envelope.html" class="tsd-signature-type tsd-kind-interface">Envelope</a><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">session</span><span class="tsd-signature-symbol">:</span> <a href="mod.SessionContext.html" class="tsd-signature-type tsd-kind-interface">SessionContext</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Request</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#decodecommand-1">decodeCommand</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">text</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">batch</span><span class="tsd-signature-symbol">:</span> <a href="mod.CommandBatch.html" class="tsd-signature-type tsd-kind-interface">CommandBatch</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="mod.DecodedBatch.html" class="tsd-signature-type tsd-kind-interface">DecodedBatch</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#encodecommands-1">encodeCommands</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">actions</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-keyword">readonly</span> <a href="../types/mod.Action.html" class="tsd-signature-type tsd-kind-type-alias">Action</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-keyword">readonly</span> <a href="mod.CommandBatch.html" class="tsd-signature-type tsd-kind-interface">CommandBatch</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#encodelogin-1">encodeLogin</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">credentials</span><span class="tsd-signature-symbol">:</span> <a href="mod.Credentials.html" class="tsd-signature-type tsd-kind-interface">Credentials</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#inforequest-1">infoRequest</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">baseUrl</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Request</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#loginrequest-1">loginRequest</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">baseUrl</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">envelope</span><span class="tsd-signature-symbol">:</span> <a href="mod.Envelope.html" class="tsd-signature-type tsd-kind-interface">Envelope</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Request</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#parsebusy-1">parseBusy</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">text</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="mod.BusyStatus.html" class="tsd-signature-type tsd-kind-interface">BusyStatus</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#parseinfo-1">parseInfo</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">html</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="mod.RouterInfo.html" class="tsd-signature-type tsd-kind-interface">RouterInfo</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#parsepublickey-1">parsePublicKey</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">text</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="mod.PublicKeyInfo.html" class="tsd-signature-type tsd-kind-interface">PublicKeyInfo</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#parsesessionid-1">parseSessionId</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">headers</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Headers</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#parsetokenid-1">parseTokenId</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">html</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#publickeyrequest-1">publicKeyRequest</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">baseUrl</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Request</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#tokenrequest-1">tokenRequest</a><span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">baseUrl</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">session</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Pick</span><span class="tsd-signature-symbol">&lt;</span><a href="mod.SessionContext.html" class="tsd-signature-type tsd-kind-interface">SessionContext</a><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">&quot;sessionId&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;authTimes&quot;</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Request</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/tplink-api/dialect/dialect.ts#L234">dialect/dialect.ts:234</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/ebf332d781b388bfba191036471e0c6471780454/packages/@hertzg/tplink-api/dialect/dialect.ts#L234">dialect/dialect.ts:234</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -72,14 +72,14 @@ scratch — so spreading is the sanctioned style.</p>
 <div class="tsd-comment tsd-typography"><p>Username used when the caller supplies none.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/tplink-api/dialect/dialect.ts#L238">dialect/dialect.ts:238</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/ebf332d781b388bfba191036471e0c6471780454/packages/@hertzg/tplink-api/dialect/dialect.ts#L238">dialect/dialect.ts:238</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="id"><code class="tsd-tag">Readonly</code><span>id</span><a href="#id" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">id</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>Stable identifier, carried on the authentication result for diagnostics.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/tplink-api/dialect/dialect.ts#L236">dialect/dialect.ts:236</a></li></ul></aside></section></section></details>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/ebf332d781b388bfba191036471e0c6471780454/packages/@hertzg/tplink-api/dialect/dialect.ts#L236">dialect/dialect.ts:236</a></li></ul></aside></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -100,7 +100,7 @@ scratch — so spreading is the sanctioned style.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Request</span></h4><p>Request for the busy endpoint</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/tplink-api/dialect/dialect.ts#L277">dialect/dialect.ts:277</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/ebf332d781b388bfba191036471e0c6471780454/packages/@hertzg/tplink-api/dialect/dialect.ts#L277">dialect/dialect.ts:277</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="commandrequest"><span>command<wbr/>Request</span><a href="#commandrequest" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -124,7 +124,7 @@ scratch — so spreading is the sanctioned style.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Request</span></h4><p>Command request</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/tplink-api/dialect/dialect.ts#L345">dialect/dialect.ts:345</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/ebf332d781b388bfba191036471e0c6471780454/packages/@hertzg/tplink-api/dialect/dialect.ts#L345">dialect/dialect.ts:345</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="decodecommand"><span>decode<wbr/>Command</span><a href="#decodecommand" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -145,7 +145,7 @@ scratch — so spreading is the sanctioned style.</p>
 <h4 class="tsd-returns-title">Returns <a href="mod.DecodedBatch.html" class="tsd-signature-type tsd-kind-interface">DecodedBatch</a></h4><p>Error code and one result per batch index</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/tplink-api/dialect/dialect.ts#L357">dialect/dialect.ts:357</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/ebf332d781b388bfba191036471e0c6471780454/packages/@hertzg/tplink-api/dialect/dialect.ts#L357">dialect/dialect.ts:357</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="encodecommands"><span>encode<wbr/>Commands</span><a href="#encodecommands" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -164,7 +164,7 @@ vocabulary, stack defaults, and batching.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-keyword">readonly</span> <a href="mod.CommandBatch.html" class="tsd-signature-type tsd-kind-interface">CommandBatch</a><span class="tsd-signature-symbol">[]</span></h4><p>One batch per HTTP round trip needed</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/tplink-api/dialect/dialect.ts#L336">dialect/dialect.ts:336</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/ebf332d781b388bfba191036471e0c6471780454/packages/@hertzg/tplink-api/dialect/dialect.ts#L336">dialect/dialect.ts:336</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="encodelogin"><span>encode<wbr/>Login</span><a href="#encodelogin" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -182,7 +182,7 @@ vocabulary, stack defaults, and batching.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span></h4><p>Plaintext login payload</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/tplink-api/dialect/dialect.ts#L292">dialect/dialect.ts:292</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/ebf332d781b388bfba191036471e0c6471780454/packages/@hertzg/tplink-api/dialect/dialect.ts#L292">dialect/dialect.ts:292</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="inforequest"><span>info<wbr/>Request</span><a href="#inforequest" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -201,7 +201,7 @@ vocabulary, stack defaults, and batching.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Request</span></h4><p>Request for the login page</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/tplink-api/dialect/dialect.ts#L247">dialect/dialect.ts:247</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/ebf332d781b388bfba191036471e0c6471780454/packages/@hertzg/tplink-api/dialect/dialect.ts#L247">dialect/dialect.ts:247</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="loginrequest"><span>login<wbr/>Request</span><a href="#loginrequest" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -223,7 +223,7 @@ request body, or anywhere else the firmware expects it.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Request</span></h4><p>Login request</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/tplink-api/dialect/dialect.ts#L301">dialect/dialect.ts:301</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/ebf332d781b388bfba191036471e0c6471780454/packages/@hertzg/tplink-api/dialect/dialect.ts#L301">dialect/dialect.ts:301</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="parsebusy"><span>parse<wbr/>Busy</span><a href="#parsebusy" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -241,7 +241,7 @@ request body, or anywhere else the firmware expects it.</p>
 <h4 class="tsd-returns-title">Returns <a href="mod.BusyStatus.html" class="tsd-signature-type tsd-kind-interface">BusyStatus</a></h4><p>Login and busy state</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/tplink-api/dialect/dialect.ts#L284">dialect/dialect.ts:284</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/ebf332d781b388bfba191036471e0c6471780454/packages/@hertzg/tplink-api/dialect/dialect.ts#L284">dialect/dialect.ts:284</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="parseinfo"><span>parse<wbr/>Info</span><a href="#parseinfo" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -259,7 +259,7 @@ request body, or anywhere else the firmware expects it.</p>
 <h4 class="tsd-returns-title">Returns <a href="mod.RouterInfo.html" class="tsd-signature-type tsd-kind-interface">RouterInfo</a></h4><p>Scraped router variables</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/tplink-api/dialect/dialect.ts#L254">dialect/dialect.ts:254</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/ebf332d781b388bfba191036471e0c6471780454/packages/@hertzg/tplink-api/dialect/dialect.ts#L254">dialect/dialect.ts:254</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="parsepublickey"><span>parse<wbr/>Public<wbr/>Key</span><a href="#parsepublickey" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -277,7 +277,7 @@ request body, or anywhere else the firmware expects it.</p>
 <h4 class="tsd-returns-title">Returns <a href="mod.PublicKeyInfo.html" class="tsd-signature-type tsd-kind-interface">PublicKeyInfo</a></h4><p>RSA modulus, exponent and sequence base</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/tplink-api/dialect/dialect.ts#L269">dialect/dialect.ts:269</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/ebf332d781b388bfba191036471e0c6471780454/packages/@hertzg/tplink-api/dialect/dialect.ts#L269">dialect/dialect.ts:269</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="parsesessionid"><span>parse<wbr/>Session<wbr/>Id</span><a href="#parsesessionid" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -295,7 +295,7 @@ request body, or anywhere else the firmware expects it.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>Session id, or <code>null</code> when the router refused the login</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/tplink-api/dialect/dialect.ts#L308">dialect/dialect.ts:308</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/ebf332d781b388bfba191036471e0c6471780454/packages/@hertzg/tplink-api/dialect/dialect.ts#L308">dialect/dialect.ts:308</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="parsetokenid"><span>parse<wbr/>Token<wbr/>Id</span><a href="#parsetokenid" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -313,7 +313,7 @@ request body, or anywhere else the firmware expects it.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span></h4><p>Security token</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/tplink-api/dialect/dialect.ts#L327">dialect/dialect.ts:327</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/ebf332d781b388bfba191036471e0c6471780454/packages/@hertzg/tplink-api/dialect/dialect.ts#L327">dialect/dialect.ts:327</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="publickeyrequest"><span>public<wbr/>Key<wbr/>Request</span><a href="#publickeyrequest" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -331,7 +331,7 @@ request body, or anywhere else the firmware expects it.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Request</span></h4><p>Request for the public key endpoint</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/tplink-api/dialect/dialect.ts#L262">dialect/dialect.ts:262</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/ebf332d781b388bfba191036471e0c6471780454/packages/@hertzg/tplink-api/dialect/dialect.ts#L262">dialect/dialect.ts:262</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="tokenrequest"><span>token<wbr/>Request</span><a href="#tokenrequest" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -352,7 +352,7 @@ request body, or anywhere else the firmware expects it.</p>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Request</span></h4><p>Request for the token-bearing page</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/281c610e4e5d14cfb58822f63a8f527815dc06f3/packages/@hertzg/tplink-api/dialect/dialect.ts#L317">dialect/dialect.ts:317</a></li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/ebf332d781b388bfba191036471e0c6471780454/packages/@hertzg/tplink-api/dialect/dialect.ts#L317">dialect/dialect.ts:317</a></li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
