@@ -32,7 +32,10 @@ export type ClientOptions = {
 export type Client = {
   /** Execute a command and await all replies */
   send: (command: Command) => Promise<Reply[]>;
-  /** Close the connection gracefully */
+  /**
+   * Send `/quit` and close the client's side of the streams. The socket stays
+   * open: the caller closes it once this resolves.
+   */
   quit: () => Promise<void>;
 };
 
@@ -58,7 +61,8 @@ type PendingRequest = {
  * import { createClient } from "@hertzg/routeros-api/client";
  *
  * // Create connection (example uses node:net, but works with any streams)
- * const conn = Duplex.toWeb(connect({ host: "192.168.88.1", port: 8728 }));
+ * const socket = connect({ host: "192.168.88.1", port: 8728 });
+ * const conn = Duplex.toWeb(socket);
  *
  * // Create client
  * const client = createClient({
@@ -69,8 +73,9 @@ type PendingRequest = {
  * // Send command and get replies
  * const replies = await client.send({ command: "/interface/print" });
  *
- * // Close connection
+ * // Close the session, then the socket
  * await client.quit();
+ * socket.destroy();
  * ```
  *
  * @example Concurrent commands
@@ -102,9 +107,6 @@ export function createClient(options: ClientOptions): Client {
   const decodeStream = readable.pipeThrough(createApiDecodeStream());
   const encodeStream = createApiEncodeStream();
 
-  // Connect streams (don't await, let it run)
-  encodeStream.readable.pipeTo(writable);
-
   const reader = decodeStream.getReader();
   const writer = encodeStream.writable.getWriter();
 
@@ -112,6 +114,20 @@ export function createClient(options: ClientOptions): Client {
   const pendingRequests = new Map<string, PendingRequest>();
   let readLoopRunning = true;
   let closed = false;
+
+  const rejectPending = (error: Error) => {
+    for (const pending of pendingRequests.values()) {
+      pending.resolvers.reject(error);
+    }
+    pendingRequests.clear();
+  };
+
+  // Connect streams (don't await, let it run). A broken write side fails the
+  // pending requests; left unhandled, the rejection would end the process.
+  encodeStream.readable.pipeTo(writable).catch((error) => {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    rejectPending(new Error(`Write error: ${errorMessage}`, { cause: error }));
+  });
 
   // Background read loop
   const readLoop = (async () => {
@@ -143,14 +159,11 @@ export function createClient(options: ClientOptions): Client {
             );
 
             // Reject all other pending requests
-            for (const [, otherPending] of pendingRequests.entries()) {
-              otherPending.resolvers.reject(
-                new Error(
-                  `Connection closed due to fatal error: ${value.message}`,
-                ),
-              );
-            }
-            pendingRequests.clear();
+            rejectPending(
+              new Error(
+                `Connection closed due to fatal error: ${value.message}`,
+              ),
+            );
             break;
           } else if (!isEmpty(value)) {
             // `!empty` only says there are no rows; the `!done` after it
@@ -164,10 +177,7 @@ export function createClient(options: ClientOptions): Client {
       const errorMessage = error instanceof Error
         ? error.message
         : String(error);
-      for (const [_, pending] of pendingRequests.entries()) {
-        pending.resolvers.reject(new Error(`Read loop error: ${errorMessage}`));
-      }
-      pendingRequests.clear();
+      rejectPending(new Error(`Read loop error: ${errorMessage}`));
     }
   })();
 
@@ -187,17 +197,20 @@ export function createClient(options: ClientOptions): Client {
     pendingRequests.set(tag, { buffer: [], resolvers });
 
     try {
-      // Send command with tag (overwrite any existing tag)
-      await writer.write({
-        ...command,
-        attributes: {
-          ...(command.attributes || {}),
-          ".tag": tag,
-        },
-      });
-
-      // Wait for response
-      return await resolvers.promise;
+      // Send command with tag (overwrite any existing tag) and wait for the
+      // response. Awaiting both together keeps a response rejected while the
+      // write is still pending from going unhandled.
+      const [, replies] = await Promise.all([
+        writer.write({
+          ...command,
+          attributes: {
+            ...(command.attributes || {}),
+            ".tag": tag,
+          },
+        }),
+        resolvers.promise,
+      ]);
+      return replies;
     } catch (error) {
       // Clean up on error
       pendingRequests.delete(tag);
@@ -228,10 +241,7 @@ export function createClient(options: ClientOptions): Client {
     await readLoop;
 
     // Clean up any remaining pending requests
-    for (const [_, pending] of pendingRequests.entries()) {
-      pending.resolvers.reject(new Error("Connection closed"));
-    }
-    pendingRequests.clear();
+    rejectPending(new Error("Connection closed"));
   };
 
   return { send, quit };

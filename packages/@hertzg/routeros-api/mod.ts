@@ -11,7 +11,8 @@
  * import { createClient } from '@hertzg/routeros-api';
  *
  * // Connect to router (example uses node:net, but works with any streams)
- * const conn = Duplex.toWeb(connect({ host: '192.168.88.1', port: 8728 }));
+ * const socket = connect({ host: '192.168.88.1', port: 8728 });
+ * const conn = Duplex.toWeb(socket);
  *
  * // Create client
  * const client = createClient({
@@ -37,7 +38,7 @@
  * await client.quit();
  *
  * // Close connection
- * await conn.close();
+ * socket.destroy();
  * ```
  *
  * @module

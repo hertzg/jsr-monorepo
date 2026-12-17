@@ -48,8 +48,9 @@ they're using.
   `IdentityStream` to round-trip commands and replies in pure
   memory.
 - **Connection failure is the caller's problem.** A dropped TCP
-  socket surfaces as a stream error, which the package propagates
-  but does not handle.
+  socket rejects every pending `send()` with the stream error, and
+  nothing else: the client leaves no rejected promise unhandled. It
+  does not retry or reconnect.
 - **The client owns no socket lifetime guarantees.** `client.quit()`
   is a graceful protocol close; it does not promise the underlying
   transport is closed when it returns.
