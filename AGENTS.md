@@ -334,8 +334,13 @@ Example structure:
   `@std/assert`
 - Group related tests logically, with `describe`/`it` from `node:test`.
   `@std/testing/bdd` does not work here: it calls `Deno.test`
-- `@std/testing/mock` and `@std/testing/time` work and are the way to stub and
-  fake time
+- Stub and fake time with what `node:test` has built in: `t.mock.method`,
+  `t.mock.fn` and `t.mock.timers`. They undo themselves when the test ends.
+  `@std/testing/mock` and `@std/testing/time` also work; use them only for what
+  `node:test` lacks. Never hand-roll a test double
+- The order for anything a test or tool needs: `node:` built-ins first, then
+  `@std/*`, then `bun:` APIs. `@std` is allowed but does not outrank `node:`,
+  and a `bun:` API does not outrank `node:` by default
 - Test positive and negative cases
 - Include edge cases and error conditions
 - `bun test` does not count `t.test()` subtests in its summary, so a file with
