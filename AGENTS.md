@@ -110,7 +110,7 @@ the JSR coordinate. Two scopes:
 - `mac` - EUI-48 MAC address parse/stringify
 - `mymagti-api` - MyMagti API client
 - `reolink-api` - Reolink camera client over Baichuan (events, siren, privacy
-  mode, snapshot, PTZ)
+  mode, snapshot, PTZ, live stream with AI boxes)
 - `routeros-api` - MikroTik RouterOS API client
 - `rtsp` - RTSP connection over a byte stream pair (messages, interleaved
   binary data, request/response by CSeq)

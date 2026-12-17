@@ -1,7 +1,7 @@
 {
   "name": "@hertzg/reolink-api",
   "version": "0.1.0",
-  "description": "Reolink camera client over Baichuan (events, siren, privacy mode, snapshot, PTZ)",
+  "description": "Reolink camera client over Baichuan (events, siren, privacy mode, snapshot, PTZ, live stream with AI boxes)",
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",
@@ -15,6 +15,7 @@
     ".": "./mod.ts",
     "./encoding/header": "./encoding/header.ts",
     "./encoding/cipher": "./encoding/cipher.ts",
+    "./encoding/lz4": "./encoding/lz4.ts",
     "./protocol/message": "./protocol/message.ts",
     "./protocol/login": "./protocol/login.ts",
     "./protocol/event": "./protocol/event.ts",
@@ -26,8 +27,10 @@
     "./protocol/privacy": "./protocol/privacy.ts",
     "./protocol/snapshot": "./protocol/snapshot.ts",
     "./protocol/ptz": "./protocol/ptz.ts",
+    "./protocol/extra-header": "./protocol/extra-header.ts",
     "./streams/encode": "./streams/encode.ts",
     "./streams/decode": "./streams/decode.ts",
+    "./streams/media": "./streams/media.ts",
     "./client": "./client.ts"
   },
   "files": [
