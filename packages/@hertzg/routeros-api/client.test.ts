@@ -128,3 +128,119 @@ test("createClient - quit leaves nothing unhandled when the socket resets on clo
   await client.quit();
   await setTimeout(0);
 });
+
+// The tests below hang on a client that misses the end of the connection, so
+// each gets a short timeout to fail instead.
+
+test(
+  "createClient - a pending send rejects when the router closes the connection",
+  { timeout: 1000 },
+  async () => {
+    const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
+    const client = createClient({
+      readable: fromRouter.readable,
+      writable: new WritableStream(),
+    });
+
+    const replies = client.send({ command: "/interface/print" });
+    await fromRouter.writable.close();
+
+    await assertRejects(() => replies, Error, "Connection closed");
+    await setTimeout(0);
+  },
+);
+
+test(
+  "createClient - a send after the router closed the connection rejects",
+  { timeout: 1000 },
+  async () => {
+    const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
+    const client = createClient({
+      readable: fromRouter.readable,
+      writable: new WritableStream(),
+    });
+    const pending = client.send({ command: "/interface/print" });
+    await fromRouter.writable.close();
+    await assertRejects(() => pending);
+
+    await assertRejects(
+      () => client.send({ command: "/ip/address/print" }),
+      Error,
+      "Connection closed",
+    );
+    await setTimeout(0);
+  },
+);
+
+test(
+  "createClient - an untagged !fatal rejects every pending send with its message",
+  { timeout: 1000 },
+  async () => {
+    const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
+    const client = createClient({
+      readable: fromRouter.readable,
+      writable: new WritableStream(),
+    });
+
+    const interfaces = client.send({ command: "/interface/print" });
+    const addresses = client.send({ command: "/ip/address/print" });
+    await fromRouter.writable.getWriter().write(
+      encodeSentence(["!fatal", "=message=session terminated on request"]),
+    );
+
+    await assertRejects(
+      () => interfaces,
+      Error,
+      "session terminated on request",
+    );
+    await assertRejects(
+      () => addresses,
+      Error,
+      "session terminated on request",
+    );
+    await setTimeout(0);
+  },
+);
+
+test(
+  "createClient - quit resolves when the router answers /quit with !fatal and closes",
+  { timeout: 1000 },
+  async () => {
+    const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
+    const client = createClient({
+      readable: fromRouter.readable,
+      writable: new WritableStream(),
+    });
+
+    const quit = client.quit();
+    const router = fromRouter.writable.getWriter();
+    await router.write(
+      encodeSentence(["!fatal", "=message=session terminated on request"]),
+    );
+    await router.close();
+
+    await quit;
+    await setTimeout(0);
+  },
+);
+
+test(
+  "createClient - a send after the write pipe failed rejects",
+  { timeout: 1000 },
+  async () => {
+    const client = createClient({
+      readable: new ReadableStream(),
+      writable: new WritableStream({
+        write: () => Promise.reject(new Error("write EPIPE")),
+      }),
+    });
+    await assertRejects(() => client.send({ command: "/interface/print" }));
+
+    await assertRejects(
+      () => client.send({ command: "/ip/address/print" }),
+      Error,
+      "write EPIPE",
+    );
+    await setTimeout(0);
+  },
+);

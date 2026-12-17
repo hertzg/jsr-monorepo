@@ -49,8 +49,11 @@ they're using.
   memory.
 - **Connection failure is the caller's problem.** A dropped TCP
   socket rejects every pending `send()` with the stream error, and
-  nothing else: the client leaves no rejected promise unhandled. It
-  does not retry or reconnect.
+  nothing else: the client leaves no rejected promise unhandled. A
+  clean close of the read side rejects them with `Connection closed`.
+  The client keeps the reason the connection ended: a later `send()`
+  rejects at once with it, and `quit()` resolves at once. It does
+  not retry or reconnect.
 - **The client owns no socket lifetime guarantees.** `client.quit()`
   is a graceful protocol close; it does not promise the underlying
   transport is closed when it returns.

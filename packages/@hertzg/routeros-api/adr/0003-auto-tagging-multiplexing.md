@@ -31,10 +31,12 @@ The high-level client manages tagging automatically:
   overwriting any tag the caller may have set.
 - A background read loop reads replies, looks up the pending request
   by tag, and routes the reply into that request's buffer.
-- A request resolves on the matching `!done`, rejects on `!fatal`,
-  and accumulates `!re` and `!trap` replies into the buffered result.
-  `!empty` is left out, so a command with no rows resolves with `[]`.
-- A `!fatal` rejects all pending requests and stops the read loop.
+- A request resolves on the matching `!done` and accumulates `!re`
+  and `!trap` replies into the buffered result. `!empty` is left
+  out, so a command with no rows resolves with `[]`.
+- A `!fatal` has no tag: the router sends it to end the session, also
+  as its answer to `/quit`. Any `!fatal` rejects all pending requests
+  with its message and stops the read loop.
 
 Multiple `client.send()` calls can be in flight simultaneously and
 finish in any order. The lower layers stay tag-agnostic.
@@ -59,7 +61,8 @@ be an error.
   call; the pool is effectively infinite.
 - **`!fatal` is fail-loud and global.** A single fatal reply
   rejects every pending request and tears down the read loop;
-  there is no per-request recovery.
+  there is no per-request recovery. A `send()` after it rejects at
+  once with the same reason.
 - **Order of replies in a `Reply[]` matches the wire order** within
   a single command. Across commands, ordering is independent.
 - **A reply word from a newer RouterOS fails one request, not the

@@ -119,9 +119,12 @@ export function createClient(options: ClientOptions): Client {
   // Track pending requests by tag
   const pendingRequests = new Map<string, PendingRequest>();
   let readLoopRunning = true;
-  let closed = false;
+  // Why the connection ended, set once by quit() or by the first failure. A
+  // send after that rejects with it, since no reply can arrive any more.
+  let closed: Error | undefined;
 
   const rejectPending = (error: Error) => {
+    closed ??= error;
     for (const pending of pendingRequests.values()) {
       pending.resolvers.reject(error);
     }
@@ -141,6 +144,16 @@ export function createClient(options: ClientOptions): Client {
       while (readLoopRunning) {
         const { value, done } = await reader.read();
         if (done) {
+          rejectPending(new Error("Connection closed"));
+          break;
+        }
+
+        // `!fatal` ends the session and carries no tag, so it fails every
+        // pending request
+        if (isFatal(value)) {
+          rejectPending(
+            new Error(`Connection closed due to fatal error: ${value.message}`),
+          );
           break;
         }
 
@@ -167,21 +180,6 @@ export function createClient(options: ClientOptions): Client {
           if (isDone(value)) {
             pendingRequests.delete(tag);
             pending.resolvers.resolve(pending.buffer);
-          } else if (isFatal(value)) {
-            // Fatal error - close connection and reject all pending
-            readLoopRunning = false;
-            pendingRequests.delete(tag);
-            pending.resolvers.reject(
-              new Error(`Fatal error: ${value.message}`),
-            );
-
-            // Reject all other pending requests
-            rejectPending(
-              new Error(
-                `Connection closed due to fatal error: ${value.message}`,
-              ),
-            );
-            break;
           } else if (!isEmpty(value)) {
             // `!empty` only says there are no rows; the `!done` after it
             // ends the request
@@ -203,7 +201,7 @@ export function createClient(options: ClientOptions): Client {
    */
   const send = async (command: Command): Promise<Reply[]> => {
     if (closed) {
-      throw new Error("Client is closed");
+      throw closed;
     }
 
     // Generate unique tag
@@ -243,7 +241,7 @@ export function createClient(options: ClientOptions): Client {
       return;
     }
 
-    closed = true;
+    closed = new Error("Client is closed");
     readLoopRunning = false;
 
     try {
