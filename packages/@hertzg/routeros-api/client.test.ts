@@ -1,51 +1,45 @@
 import { test } from "node:test";
 import { assertEquals, assertRejects } from "@std/assert";
 import { createClient } from "./client.ts";
-import { decodeSentence, encodeSentence } from "./encoding/sentence.ts";
-import { getTag, withTag } from "./utils/tag.ts";
+import { encodeSentence } from "./encoding/sentence.ts";
 
-test("createClient - send resolves with no replies when the router answers !empty", async () => {
-  const toRouter = new TransformStream<Uint8Array, Uint8Array>();
+test("createClient - send resolves with no rows when the router answers !empty", async (t) => {
+  const inboxTag = "inbox-print-0000-0000-0001";
+  t.mock.method(crypto, "randomUUID", () => inboxTag);
   const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
+  const router = fromRouter.writable.getWriter();
   const client = createClient({
     readable: fromRouter.readable,
-    writable: toRouter.writable,
+    writable: new WritableStream(),
   });
 
-  const replies = client.send({ command: "/tool/sms/inbox/print" });
+  const inbox = client.send({ command: "/tool/sms/inbox/print" });
+  router.write(encodeSentence(["!empty", `.tag=${inboxTag}`]));
+  router.write(encodeSentence(["!done", `.tag=${inboxTag}`]));
 
-  const { value: command } = await toRouter.readable.getReader().read();
-  const tag = getTag(decodeSentence(command!).words)!;
-  const router = fromRouter.writable.getWriter();
-  await router.write(encodeSentence(withTag(["!empty"], tag)));
-  await router.write(encodeSentence(withTag(["!done"], tag)));
-
-  assertEquals(await replies, []);
+  assertEquals(await inbox, []);
 });
 
-test("createClient - an unknown reply word rejects only the send it is tagged for", async () => {
-  const toRouter = new TransformStream<Uint8Array, Uint8Array>();
+test("createClient - an unknown reply word fails only the send it belongs to", async (t) => {
+  const interfacesTag = "interfaces-print-0000-0000-0001";
+  const addressesTag = "addresses-print-0000-0000-0002";
+  const tags = [interfacesTag, addressesTag].values();
+  t.mock.method(crypto, "randomUUID", () => tags.next().value);
   const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
+  const router = fromRouter.writable.getWriter();
   const client = createClient({
     readable: fromRouter.readable,
-    writable: toRouter.writable,
+    writable: new WritableStream(),
   });
 
   const interfaces = client.send({ command: "/interface/print" });
   const addresses = client.send({ command: "/ip/address/print" });
-
-  const commands = toRouter.readable.getReader();
-  const { value: interfacesCommand } = await commands.read();
-  const { value: addressesCommand } = await commands.read();
-  const interfacesTag = getTag(decodeSentence(interfacesCommand!).words)!;
-  const addressesTag = getTag(decodeSentence(addressesCommand!).words)!;
-  const router = fromRouter.writable.getWriter();
-  router.write(encodeSentence(withTag(["!future"], interfacesTag)));
+  router.write(encodeSentence(["!future", `.tag=${interfacesTag}`]));
   router.write(
-    encodeSentence(withTag(["!re", "=address=10.0.0.1/24"], addressesTag)),
+    encodeSentence(["!re", "=address=10.0.0.1/24", `.tag=${addressesTag}`]),
   );
-  router.write(encodeSentence(withTag(["!done"], addressesTag)));
-  router.write(encodeSentence(withTag(["!done"], interfacesTag)));
+  router.write(encodeSentence(["!done", `.tag=${addressesTag}`]));
+  router.write(encodeSentence(["!done", `.tag=${interfacesTag}`]));
 
   await assertRejects(() => interfaces, Error, "Unsupported reply: !future");
   assertEquals(await addresses, [
@@ -56,170 +50,165 @@ test("createClient - an unknown reply word rejects only the send it is tagged fo
   ]);
 });
 
-test("createClient - a send still resolves after an unknown reply word arrives twice for a rejected send", async () => {
-  const toRouter = new TransformStream<Uint8Array, Uint8Array>();
+test("createClient - a send still resolves after a failed send gets another unknown reply word", async (t) => {
+  const interfacesTag = "interfaces-print-0000-0000-0001";
+  const identityTag = "identity-print-0000-0000-0002";
+  const tags = [interfacesTag, identityTag].values();
+  t.mock.method(crypto, "randomUUID", () => tags.next().value);
   const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
+  const router = fromRouter.writable.getWriter();
   const client = createClient({
     readable: fromRouter.readable,
-    writable: toRouter.writable,
+    writable: new WritableStream(),
   });
-  const commands = toRouter.readable.getReader();
-  const router = fromRouter.writable.getWriter();
 
   const interfaces = client.send({ command: "/interface/print" });
-  const { value: interfacesCommand } = await commands.read();
-  const interfacesTag = getTag(decodeSentence(interfacesCommand!).words)!;
-  router.write(encodeSentence(withTag(["!future"], interfacesTag)));
+  router.write(encodeSentence(["!future", `.tag=${interfacesTag}`]));
   await assertRejects(() => interfaces, Error, "Unsupported reply: !future");
-  router.write(encodeSentence(withTag(["!future"], interfacesTag)));
 
+  router.write(encodeSentence(["!future", `.tag=${interfacesTag}`]));
   const identity = client.send({ command: "/system/identity/print" });
-  const { value: identityCommand } = await commands.read();
-  const identityTag = getTag(decodeSentence(identityCommand!).words)!;
-  router.write(encodeSentence(withTag(["!re", "=name=router"], identityTag)));
-  router.write(encodeSentence(withTag(["!done"], identityTag)));
+  router.write(encodeSentence(["!re", "=name=router", `.tag=${identityTag}`]));
+  router.write(encodeSentence(["!done", `.tag=${identityTag}`]));
 
   assertEquals(await identity, [
     { type: "re", attributes: { name: "router", ".tag": identityTag } },
   ]);
 });
 
-test("createClient - a reset connection rejects the pending send and nothing else", async () => {
-  const reset = Promise.withResolvers<never>();
+test("createClient - a connection reset fails the pending send and nothing else", async () => {
+  const connectionReset = new Error("read ECONNRESET");
+  const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
+  const router = fromRouter.writable.getWriter();
   const client = createClient({
-    readable: new ReadableStream({ pull: () => reset.promise }),
-    writable: new WritableStream({ write: () => reset.promise }),
-  });
-
-  const replies = client.send({ command: "/interface/print" });
-  reset.reject(new Error("read ECONNRESET"));
-
-  await assertRejects(() => replies, Error, "read ECONNRESET");
-});
-
-test("createClient - a send stuck behind a full socket rejects when the connection resets", async () => {
-  const reset = Promise.withResolvers<never>();
-  const client = createClient({
-    readable: new ReadableStream({ pull: () => reset.promise }),
-    writable: new WritableStream({}, { highWaterMark: 0 }),
-  });
-
-  const replies = client.send({ command: "/interface/print" });
-  reset.reject(new Error("read ECONNRESET"));
-
-  await assertRejects(() => replies, Error, "read ECONNRESET");
-});
-
-test("createClient - quit leaves nothing unhandled when the socket resets on close", async () => {
-  const client = createClient({
-    readable: new ReadableStream({ start: (router) => router.close() }),
+    readable: fromRouter.readable,
     writable: new WritableStream({
-      close: () => Promise.reject(new Error("read ECONNRESET")),
+      write: () => {
+        throw connectionReset;
+      },
     }),
   });
 
-  await client.quit();
+  const interfaces = client.send({ command: "/interface/print" });
+  router.abort(connectionReset);
+
+  await assertRejects(() => interfaces, Error, "read ECONNRESET");
 });
 
-test(
-  "createClient - a pending send rejects when the router closes the connection",
-  async () => {
-    const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
-    const client = createClient({
-      readable: fromRouter.readable,
-      writable: new WritableStream(),
-    });
+test("createClient - a send stuck behind a full socket fails when the connection resets", async () => {
+  const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
+  const router = fromRouter.writable.getWriter();
+  const fullSocket = new WritableStream<Uint8Array>({}, { highWaterMark: 0 });
+  const client = createClient({
+    readable: fromRouter.readable,
+    writable: fullSocket,
+  });
 
-    const replies = client.send({ command: "/interface/print" });
-    await fromRouter.writable.close();
+  const interfaces = client.send({ command: "/interface/print" });
+  router.abort(new Error("read ECONNRESET"));
 
-    await assertRejects(() => replies, Error, "Connection closed");
-  },
-);
+  await assertRejects(() => interfaces, Error, "read ECONNRESET");
+});
 
-test(
-  "createClient - a send after the router closed the connection rejects",
-  async () => {
-    const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
-    const client = createClient({
-      readable: fromRouter.readable,
-      writable: new WritableStream(),
-    });
-    const pending = client.send({ command: "/interface/print" });
-    await fromRouter.writable.close();
-    await assertRejects(() => pending);
+test("createClient - quit resolves when closing the socket fails with a reset", async () => {
+  const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
+  const router = fromRouter.writable.getWriter();
+  const client = createClient({
+    readable: fromRouter.readable,
+    writable: new WritableStream({
+      close: () => {
+        throw new Error("read ECONNRESET");
+      },
+    }),
+  });
 
-    await assertRejects(
-      () => client.send({ command: "/ip/address/print" }),
-      Error,
-      "Connection closed",
-    );
-  },
-);
+  const quitting = client.quit();
+  router.close();
 
-test(
-  "createClient - an untagged !fatal rejects every pending send with its message",
-  async () => {
-    const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
-    const client = createClient({
-      readable: fromRouter.readable,
-      writable: new WritableStream(),
-    });
+  await quitting;
+});
 
-    const interfaces = client.send({ command: "/interface/print" });
-    const addresses = client.send({ command: "/ip/address/print" });
-    await fromRouter.writable.getWriter().write(
-      encodeSentence(["!fatal", "=message=session terminated on request"]),
-    );
+test("createClient - when the router closes the connection, the pending send and later sends fail", async () => {
+  const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
+  const router = fromRouter.writable.getWriter();
+  const client = createClient({
+    readable: fromRouter.readable,
+    writable: new WritableStream(),
+  });
 
-    await assertRejects(
-      () => interfaces,
-      Error,
-      "session terminated on request",
-    );
-    await assertRejects(
-      () => addresses,
-      Error,
-      "session terminated on request",
-    );
-  },
-);
+  const interfaces = client.send({ command: "/interface/print" });
+  router.close();
+  await assertRejects(() => interfaces, Error, "Connection closed");
 
-test(
-  "createClient - quit resolves when the router answers /quit with !fatal and closes",
-  async () => {
-    const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
-    const client = createClient({
-      readable: fromRouter.readable,
-      writable: new WritableStream(),
-    });
+  await assertRejects(
+    () => client.send({ command: "/ip/address/print" }),
+    Error,
+    "Connection closed",
+  );
+});
 
-    const quit = client.quit();
-    const router = fromRouter.writable.getWriter();
-    await router.write(
-      encodeSentence(["!fatal", "=message=session terminated on request"]),
-    );
-    await router.close();
+test("createClient - an untagged !fatal fails every pending send with its message", async () => {
+  const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
+  const router = fromRouter.writable.getWriter();
+  const client = createClient({
+    readable: fromRouter.readable,
+    writable: new WritableStream(),
+  });
 
-    await quit;
-  },
-);
+  const interfaces = client.send({ command: "/interface/print" });
+  const addresses = client.send({ command: "/ip/address/print" });
+  router.write(
+    encodeSentence(["!fatal", "=message=session terminated on request"]),
+  );
 
-test(
-  "createClient - a send after the write pipe failed rejects",
-  async () => {
-    const client = createClient({
-      readable: new ReadableStream(),
-      writable: new WritableStream({
-        write: () => Promise.reject(new Error("write EPIPE")),
-      }),
-    });
-    await assertRejects(() => client.send({ command: "/interface/print" }));
+  await assertRejects(
+    () => interfaces,
+    Error,
+    "session terminated on request",
+  );
+  await assertRejects(
+    () => addresses,
+    Error,
+    "session terminated on request",
+  );
+});
 
-    await assertRejects(
-      () => client.send({ command: "/ip/address/print" }),
-      Error,
-      "write EPIPE",
-    );
-  },
-);
+test("createClient - quit resolves when the router answers /quit with !fatal and closes", async () => {
+  const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
+  const router = fromRouter.writable.getWriter();
+  const client = createClient({
+    readable: fromRouter.readable,
+    writable: new WritableStream(),
+  });
+
+  const quitting = client.quit();
+  router.write(
+    encodeSentence(["!fatal", "=message=session terminated on request"]),
+  );
+  router.close();
+
+  await quitting;
+});
+
+test("createClient - when the write side fails, the send and later sends fail", async () => {
+  const client = createClient({
+    readable: new ReadableStream(),
+    writable: new WritableStream({
+      write: () => {
+        throw new Error("write EPIPE");
+      },
+    }),
+  });
+
+  await assertRejects(
+    () => client.send({ command: "/interface/print" }),
+    Error,
+    "write EPIPE",
+  );
+
+  await assertRejects(
+    () => client.send({ command: "/ip/address/print" }),
+    Error,
+    "write EPIPE",
+  );
+});
