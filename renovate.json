@@ -23,6 +23,18 @@
       "matchPackagePatterns": ["*"],
       "matchUpdateTypes": ["major"],
       "labels": ["dependencies", "breaking"]
+    },
+    {
+      "description": "Other IP libraries, used only by the @hertzg/ip comparison benchmarks",
+      "matchPackageNames": [
+        "cidr-tools",
+        "ip-address",
+        "ip-num",
+        "ip-regex",
+        "ipaddr.js",
+        "netmask"
+      ],
+      "enabled": false
     }
   ]
 }
