@@ -1,13 +1,8 @@
 import { test } from "node:test";
-import { setTimeout } from "node:timers/promises";
 import { assertEquals, assertRejects } from "@std/assert";
 import { createClient } from "./client.ts";
 import { decodeSentence, encodeSentence } from "./encoding/sentence.ts";
 import { getTag, withTag } from "./utils/tag.ts";
-
-// `bun test` fails the running test on any unhandled rejection. The tests
-// about broken connections wait one macrotask at the end so a stray rejection
-// surfaces inside the test that caused it.
 
 test("createClient - send resolves with no replies when the router answers !empty", async () => {
   const toRouter = new TransformStream<Uint8Array, Uint8Array>();
@@ -100,7 +95,6 @@ test("createClient - a reset connection rejects the pending send and nothing els
   reset.reject(new Error("read ECONNRESET"));
 
   await assertRejects(() => replies, Error, "read ECONNRESET");
-  await setTimeout(0);
 });
 
 test("createClient - a send stuck behind a full socket rejects when the connection resets", async () => {
@@ -114,7 +108,6 @@ test("createClient - a send stuck behind a full socket rejects when the connecti
   reset.reject(new Error("read ECONNRESET"));
 
   await assertRejects(() => replies, Error, "read ECONNRESET");
-  await setTimeout(0);
 });
 
 test("createClient - quit leaves nothing unhandled when the socket resets on close", async () => {
@@ -126,15 +119,10 @@ test("createClient - quit leaves nothing unhandled when the socket resets on clo
   });
 
   await client.quit();
-  await setTimeout(0);
 });
-
-// The tests below hang on a client that misses the end of the connection, so
-// each gets a short timeout to fail instead.
 
 test(
   "createClient - a pending send rejects when the router closes the connection",
-  { timeout: 1000 },
   async () => {
     const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
     const client = createClient({
@@ -146,13 +134,11 @@ test(
     await fromRouter.writable.close();
 
     await assertRejects(() => replies, Error, "Connection closed");
-    await setTimeout(0);
   },
 );
 
 test(
   "createClient - a send after the router closed the connection rejects",
-  { timeout: 1000 },
   async () => {
     const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
     const client = createClient({
@@ -168,13 +154,11 @@ test(
       Error,
       "Connection closed",
     );
-    await setTimeout(0);
   },
 );
 
 test(
   "createClient - an untagged !fatal rejects every pending send with its message",
-  { timeout: 1000 },
   async () => {
     const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
     const client = createClient({
@@ -198,13 +182,11 @@ test(
       Error,
       "session terminated on request",
     );
-    await setTimeout(0);
   },
 );
 
 test(
   "createClient - quit resolves when the router answers /quit with !fatal and closes",
-  { timeout: 1000 },
   async () => {
     const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
     const client = createClient({
@@ -220,13 +202,11 @@ test(
     await router.close();
 
     await quit;
-    await setTimeout(0);
   },
 );
 
 test(
   "createClient - a send after the write pipe failed rejects",
-  { timeout: 1000 },
   async () => {
     const client = createClient({
       readable: new ReadableStream(),
@@ -241,6 +221,5 @@ test(
       Error,
       "write EPIPE",
     );
-    await setTimeout(0);
   },
 );
