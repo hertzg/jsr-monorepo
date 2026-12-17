@@ -31,6 +31,19 @@ export type DataReply = {
 };
 
 /**
+ * Empty reply (!empty)
+ *
+ * Sent by RouterOS 7.18 and later when a command has no data to reply with,
+ * for example a print on an empty menu. A done reply follows it.
+ */
+export type EmptyReply = {
+  /** Reply type discriminator */
+  type: "empty";
+  /** Attributes sent with the empty reply, such as `.tag` */
+  attributes: Record<string, string>;
+};
+
+/**
  * Trap reply (!trap)
  *
  * Indicates a non-fatal error occurred during command execution.
@@ -61,17 +74,43 @@ export type FatalReply = {
 };
 
 /**
+ * Unknown reply (any other word that starts with `!`)
+ *
+ * A reply word this parser does not know, such as a reply type added in a
+ * newer RouterOS. Nothing is known about what it means: it may report an
+ * error.
+ */
+export type UnknownReply = {
+  /** Reply type discriminator */
+  type: "unknown";
+  /** The reply word as the router sent it, such as `!future` */
+  word: string;
+  /** Attributes sent with the reply, such as `.tag` */
+  attributes: Record<string, string>;
+};
+
+/**
  * Union of all possible reply types
  *
- * Use type guards (isDone, isData, isTrap, isFatal) to narrow the type.
+ * Use type guards (isDone, isData, isEmpty, isTrap, isFatal, isUnknown) to
+ * narrow the type.
  */
-export type Reply = DoneReply | DataReply | TrapReply | FatalReply;
+export type Reply =
+  | DoneReply
+  | DataReply
+  | EmptyReply
+  | TrapReply
+  | FatalReply
+  | UnknownReply;
 
 /**
  * Parses a reply sentence into a structured Reply object
  *
  * Converts an array of words from a sentence into a typed Reply object.
- * The first word determines the reply type (!done, !re, !trap, !fatal).
+ * The first word determines the reply type (!done, !re, !empty, !trap,
+ * !fatal). Any other first word that starts with `!` parses into an
+ * UnknownReply. A first word without the `!`, or a bare `!`, is not a reply
+ * and throws.
  *
  * @param words - Array of words from the decoded sentence
  * @returns Parsed reply object with appropriate type
@@ -101,6 +140,15 @@ export type Reply = DoneReply | DataReply | TrapReply | FatalReply;
  * }
  * ```
  *
+ * @example Parse an empty reply
+ * ```ts
+ * import { assertEquals } from "@std/assert";
+ * import { parseReply } from "@hertzg/routeros-api/protocol/reply";
+ *
+ * const reply = parseReply(["!empty", ".tag=abc123"]);
+ * assertEquals(reply, { type: "empty", attributes: { ".tag": "abc123" } });
+ * ```
+ *
  * @example Parse a trap (error) reply
  * ```ts
  * import { assertEquals } from "@std/assert";
@@ -111,6 +159,31 @@ export type Reply = DoneReply | DataReply | TrapReply | FatalReply;
  * if (isTrap(reply)) {
  *   assertEquals(reply.message, "no such item");
  * }
+ * ```
+ *
+ * @example Parse a reply word this parser does not know
+ * ```ts
+ * import { assertEquals } from "@std/assert";
+ * import { parseReply } from "@hertzg/routeros-api/protocol/reply";
+ *
+ * const reply = parseReply(["!future", "=detail=new", ".tag=abc123"]);
+ * assertEquals(reply, {
+ *   type: "unknown",
+ *   word: "!future",
+ *   attributes: { detail: "new", ".tag": "abc123" },
+ * });
+ * ```
+ *
+ * @example A sentence that is not a reply throws
+ * ```ts
+ * import { assertThrows } from "@std/assert";
+ * import { parseReply } from "@hertzg/routeros-api/protocol/reply";
+ *
+ * assertThrows(
+ *   () => parseReply(["/login", "=name=admin"]),
+ *   Error,
+ *   "Not a reply word: /login",
+ * );
  * ```
  */
 export function parseReply(words: string[]): Reply {
@@ -144,6 +217,9 @@ export function parseReply(words: string[]): Reply {
     case "!re":
       return { type: "re", attributes };
 
+    case "!empty":
+      return { type: "empty", attributes };
+
     case "!trap": {
       const message = attributes["message"] ?? "Unknown error";
       const category = attributes["category"]
@@ -162,10 +238,13 @@ export function parseReply(words: string[]): Reply {
       const message = attributes["message"] ?? "Fatal error";
       return { type: "fatal", message };
     }
-
-    default:
-      throw new Error(`Unknown reply type: ${replyType}`);
   }
+
+  if (replyType.length > 1 && replyType.startsWith("!")) {
+    return { type: "unknown", word: replyType, attributes };
+  }
+
+  throw new Error(`Not a reply word: ${replyType}`);
 }
 
 /**
@@ -217,6 +296,27 @@ export function isData(reply: Reply): reply is DataReply {
 }
 
 /**
+ * Checks if a reply is an empty reply
+ *
+ * Type guard function that narrows the Reply type to EmptyReply.
+ *
+ * @param reply - The reply to check
+ * @returns True if the reply is an EmptyReply
+ *
+ * @example Recognize a command that returned no data
+ * ```ts
+ * import { assertEquals } from "@std/assert";
+ * import { parseReply, isEmpty } from "@hertzg/routeros-api/protocol/reply";
+ *
+ * assertEquals(isEmpty(parseReply(["!empty"])), true);
+ * assertEquals(isEmpty(parseReply(["!re", "=name=ether1"])), false);
+ * ```
+ */
+export function isEmpty(reply: Reply): reply is EmptyReply {
+  return reply.type === "empty";
+}
+
+/**
  * Checks if a reply is a trap (error) reply
  *
  * Type guard function that narrows the Reply type to TrapReply.
@@ -262,4 +362,25 @@ export function isTrap(reply: Reply): reply is TrapReply {
  */
 export function isFatal(reply: Reply): reply is FatalReply {
   return reply.type === "fatal";
+}
+
+/**
+ * Checks if a reply is an unknown reply
+ *
+ * Type guard function that narrows the Reply type to UnknownReply.
+ *
+ * @param reply - The reply to check
+ * @returns True if the reply is an UnknownReply
+ *
+ * @example Recognize a reply word this parser does not know
+ * ```ts
+ * import { assertEquals } from "@std/assert";
+ * import { parseReply, isUnknown } from "@hertzg/routeros-api/protocol/reply";
+ *
+ * assertEquals(isUnknown(parseReply(["!future", ".tag=abc123"])), true);
+ * assertEquals(isUnknown(parseReply(["!re", "=name=ether1"])), false);
+ * ```
+ */
+export function isUnknown(reply: Reply): reply is UnknownReply {
+  return reply.type === "unknown";
 }

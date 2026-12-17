@@ -4,12 +4,17 @@
 
 ## Context
 
-The MikroTik API has four reply categories with distinct shapes:
+The MikroTik API has five reply categories with distinct shapes:
 
 - `!done` — successful command completion, optional attributes.
 - `!re` — a data row in a multi-row response, always with attributes.
+- `!empty` — the command has no data to return (RouterOS 7.18+); a
+  `!done` follows.
 - `!trap` — a non-fatal error with a message and optional category.
 - `!fatal` — connection-terminating error with a message.
+
+RouterOS adds reply words over time (`!empty` arrived in 7.18), so a
+client also meets `!` words it has no model for.
 
 Modeling these as a single `Reply` type with optional fields would
 push every consumer through `if (reply.message)` checks and lose
@@ -29,13 +34,25 @@ TCP reads naturally.
 **Replies** are a discriminated union over a `type` literal:
 
 ```ts ignore
-type Reply = DoneReply | DataReply | TrapReply | FatalReply;
-// type: "done" | "re" | "trap" | "fatal"
+type Reply =
+  | DoneReply
+  | DataReply
+  | EmptyReply
+  | TrapReply
+  | FatalReply
+  | UnknownReply;
+// type: "done" | "re" | "empty" | "trap" | "fatal" | "unknown"
 ```
 
 Each variant carries only the fields meaningful for its kind.
-Type-guard predicates `isDone`, `isData`, `isTrap`, `isFatal`
-narrow `Reply` for callers who prefer guards over `switch (type)`.
+Type-guard predicates `isDone`, `isData`, `isEmpty`, `isTrap`, `isFatal`,
+`isUnknown` narrow `Reply` for callers who prefer guards over
+`switch (type)`.
+
+A first word that starts with `!` but is none of the five parses into
+`UnknownReply`, which keeps the word as sent and its attributes. Any
+other first word (`/login`, `=name=x`, a bare `!`) is a malformed
+sentence, not a new reply type, and `parseReply` throws.
 
 **Codecs** are pure functions returning `{ value-field, bytesRead }`
 plus an optional `offset` argument:
@@ -59,10 +76,13 @@ This mirrors the cursor convention from `@hertzg/binstruct`
 ## Consequences
 
 - **Exhaustive `switch` on `reply.type` is the canonical pattern.**
-  TypeScript checks that all four cases are handled.
+  TypeScript checks that all six cases are handled.
 - **Adding a new reply type is a breaking change** that ripples
   through every exhaustive switch — that's the price of the
   discriminated union, and it's the right price.
+- **A reply word from a newer RouterOS does not break decoding.** It
+  arrives as `UnknownReply` until the parser models it. Only a
+  malformed sentence errors the decode stream.
 - **Codec functions are unit-testable as plain values in/out.**
   No streams, no buffers required for testing the wire format.
 - **Composition is by addition, not by mutation.** Any layer that
@@ -77,8 +97,8 @@ This mirrors the cursor convention from `@hertzg/binstruct`
 ## References
 
 - `protocol/reply.ts` — `Reply`, `DoneReply`, `DataReply`,
-  `TrapReply`, `FatalReply`, `isDone`, `isData`, `isTrap`,
-  `isFatal`, `parseReply`
+  `EmptyReply`, `TrapReply`, `FatalReply`, `UnknownReply`, `isDone`,
+  `isData`, `isEmpty`, `isTrap`, `isFatal`, `isUnknown`, `parseReply`
 - `encoding/length.ts`, `encoding/word.ts`, `encoding/sentence.ts`
 - `streams/decode.ts` — `createApiDecodeStream`
 - `@hertzg/binstruct` ADR 0001 — Coder protocol with `[value, bytesRead]`

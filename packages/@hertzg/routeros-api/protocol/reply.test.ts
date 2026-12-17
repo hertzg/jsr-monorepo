@@ -1,6 +1,14 @@
 import { test } from "node:test";
 import { assertEquals, assertThrows } from "@std/assert";
-import { isData, isDone, isFatal, isTrap, parseReply } from "./reply.ts";
+import {
+  isData,
+  isDone,
+  isEmpty,
+  isFatal,
+  isTrap,
+  isUnknown,
+  parseReply,
+} from "./reply.ts";
 
 test("parseReply - !done without attributes", () => {
   const result = parseReply(["!done"]);
@@ -34,6 +42,17 @@ test("parseReply - !re data reply", () => {
 test("parseReply - !re without attributes", () => {
   const result = parseReply(["!re"]);
   assertEquals(result, { type: "re", attributes: {} });
+});
+
+test("parseReply - !empty", () => {
+  const result = parseReply(["!empty"]);
+  assertEquals(result, { type: "empty", attributes: {} });
+  assertEquals(isEmpty(result), true);
+});
+
+test("parseReply - !empty keeps its tag", () => {
+  const result = parseReply(["!empty", ".tag=req-1"]);
+  assertEquals(result, { type: "empty", attributes: { ".tag": "req-1" } });
 });
 
 test("parseReply - !trap with message", () => {
@@ -105,11 +124,29 @@ test("parseReply - empty words throws", () => {
   );
 });
 
-test("parseReply - unknown reply type throws", () => {
+test("parseReply - a reply word it does not know", () => {
+  const result = parseReply(["!future", "=detail=new", ".tag=req-1"]);
+  assertEquals(result, {
+    type: "unknown",
+    word: "!future",
+    attributes: { detail: "new", ".tag": "req-1" },
+  });
+  assertEquals(isUnknown(result), true);
+});
+
+test("parseReply - a first word without ! throws", () => {
   assertThrows(
-    () => parseReply(["!unknown"]),
+    () => parseReply(["/login", "=name=admin"]),
     Error,
-    "Unknown reply type",
+    "Not a reply word: /login",
+  );
+});
+
+test("parseReply - a bare ! throws", () => {
+  assertThrows(
+    () => parseReply(["!"]),
+    Error,
+    "Not a reply word: !",
   );
 });
 
