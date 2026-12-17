@@ -11,12 +11,13 @@
 <li><a href="../modules/protocol_reply.html">protocol/reply</a></li>
 <li><a href="" aria-current="page">Reply</a></li></ul>
 <h1>Type Alias Reply</h1></div>
-<div class="tsd-signature"><span class="tsd-kind-type-alias">Reply</span><span class="tsd-signature-symbol">:</span> <a href="protocol_reply.DoneReply.html" class="tsd-signature-type tsd-kind-type-alias">DoneReply</a> <span class="tsd-signature-symbol">|</span> <a href="protocol_reply.DataReply.html" class="tsd-signature-type tsd-kind-type-alias">DataReply</a> <span class="tsd-signature-symbol">|</span> <a href="protocol_reply.TrapReply.html" class="tsd-signature-type tsd-kind-type-alias">TrapReply</a> <span class="tsd-signature-symbol">|</span> <a href="protocol_reply.FatalReply.html" class="tsd-signature-type tsd-kind-type-alias">FatalReply</a></div>
+<div class="tsd-signature"><span class="tsd-kind-type-alias">Reply</span><span class="tsd-signature-symbol">:</span><br/>    <span class="tsd-signature-symbol">|</span> <a href="protocol_reply.DoneReply.html" class="tsd-signature-type tsd-kind-type-alias">DoneReply</a><br/>    <span class="tsd-signature-symbol">|</span> <a href="protocol_reply.DataReply.html" class="tsd-signature-type tsd-kind-type-alias">DataReply</a><br/>    <span class="tsd-signature-symbol">|</span> <a href="protocol_reply.EmptyReply.html" class="tsd-signature-type tsd-kind-type-alias">EmptyReply</a><br/>    <span class="tsd-signature-symbol">|</span> <a href="protocol_reply.TrapReply.html" class="tsd-signature-type tsd-kind-type-alias">TrapReply</a><br/>    <span class="tsd-signature-symbol">|</span> <a href="protocol_reply.FatalReply.html" class="tsd-signature-type tsd-kind-type-alias">FatalReply</a><br/>    <span class="tsd-signature-symbol">|</span> <a href="protocol_reply.UnknownReply.html" class="tsd-signature-type tsd-kind-type-alias">UnknownReply</a></div>
 <div class="tsd-comment tsd-typography"><p>Union of all possible reply types</p>
-<p>Use type guards (isDone, isData, isTrap, isFatal) to narrow the type.</p>
+<p>Use type guards (isDone, isData, isEmpty, isTrap, isFatal, isUnknown) to
+narrow the type.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/3ecf819f3d5647cd4839c5ce066b26a42780398f/packages/@hertzg/routeros-api/protocol/reply.ts#L68">protocol/reply.ts:68</a></li></ul></aside></div>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/26549b862c52ae6bb93ac2921bb35a726e3c54c4/packages/@hertzg/routeros-api/protocol/reply.ts#L98">protocol/reply.ts:98</a></li></ul></aside></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
