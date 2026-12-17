@@ -38,7 +38,6 @@ Source layout mirrors the JSR scope: `packages/<scope>/<name>/`.
 | [@binstruct/au](https://jsr.io/@binstruct/au)             | [![JSR](https://jsr.io/badges/@binstruct/au)](https://jsr.io/@binstruct/au)             |
 | [@binstruct/bfd](https://jsr.io/@binstruct/bfd)           | [![JSR](https://jsr.io/badges/@binstruct/bfd)](https://jsr.io/@binstruct/bfd)           |
 | [@binstruct/bmp](https://jsr.io/@binstruct/bmp)           | [![JSR](https://jsr.io/badges/@binstruct/bmp)](https://jsr.io/@binstruct/bmp)           |
-| [@binstruct/cli](https://jsr.io/@binstruct/cli)           | [![JSR](https://jsr.io/badges/@binstruct/cli)](https://jsr.io/@binstruct/cli)           |
 | [@binstruct/dos-mz](https://jsr.io/@binstruct/dos-mz)     | [![JSR](https://jsr.io/badges/@binstruct/dos-mz)](https://jsr.io/@binstruct/dos-mz)     |
 | [@binstruct/esp](https://jsr.io/@binstruct/esp)           | [![JSR](https://jsr.io/badges/@binstruct/esp)](https://jsr.io/@binstruct/esp)           |
 | [@binstruct/ethernet](https://jsr.io/@binstruct/ethernet) | [![JSR](https://jsr.io/badges/@binstruct/ethernet)](https://jsr.io/@binstruct/ethernet) |
@@ -75,19 +74,25 @@ All packages are published to JSR. Install using your preferred package manager:
 
 ### Prerequisites
 
-- [Deno](https://deno.land/) 2.1.4 or later
+- [Bun](https://bun.sh/), latest release (CI runs `latest`)
 
 ### Commands
 
 ```bash
-# Run tests
-deno task test
+# Install dependencies
+bun install
 
-# Run linter
-deno task lint
+# Run tests (unit tests and JSDoc examples)
+bun run test
+
+# Run linter (type check, oxlint, format check, repo checks)
+bun run lint
+
+# Fix formatting
+bun run fmt
 
 # View coverage
-deno task cov
+bun run cov
 ```
 
 ## Releasing
@@ -97,7 +102,7 @@ Releases are automated via
 following [Conventional Commits](https://www.conventionalcommits.org/) are
 analyzed automatically, and a release PR is maintained with version bumps and
 changelogs. Merging the release PR creates GitHub Releases and publishes all
-packages to JSR.
+packages to JSR and npm. See [RELEASE.md](./RELEASE.md).
 
 ## License
 

@@ -2,6 +2,8 @@
  * BigInt utilities for RSA
  */
 
+import { decodeHex, encodeHex } from "@std/encoding/hex";
+
 /**
  * Convert Uint8Array to BigInt (big-endian).
  *
@@ -14,7 +16,7 @@ export function bytesToBigInt(bytes: Uint8Array): bigint {
   if (bytes.length === 0) {
     return 0n;
   }
-  return BigInt("0x" + bytes.toHex());
+  return BigInt("0x" + encodeHex(bytes));
 }
 
 /**
@@ -31,5 +33,5 @@ export function bigIntToBytes(n: bigint, length: number): Uint8Array {
     return new Uint8Array(0);
   }
   const hex = n.toString(16).padStart(length * 2, "0");
-  return Uint8Array.fromHex(hex);
+  return decodeHex(hex);
 }
