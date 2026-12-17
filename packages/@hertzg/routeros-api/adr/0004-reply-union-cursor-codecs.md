@@ -4,10 +4,12 @@
 
 ## Context
 
-The MikroTik API has four reply categories with distinct shapes:
+The MikroTik API has five reply categories with distinct shapes:
 
 - `!done` — successful command completion, optional attributes.
 - `!re` — a data row in a multi-row response, always with attributes.
+- `!empty` — the command has no data to return (RouterOS 7.18+); a
+  `!done` follows.
 - `!trap` — a non-fatal error with a message and optional category.
 - `!fatal` — connection-terminating error with a message.
 
@@ -29,12 +31,12 @@ TCP reads naturally.
 **Replies** are a discriminated union over a `type` literal:
 
 ```ts ignore
-type Reply = DoneReply | DataReply | TrapReply | FatalReply;
-// type: "done" | "re" | "trap" | "fatal"
+type Reply = DoneReply | DataReply | EmptyReply | TrapReply | FatalReply;
+// type: "done" | "re" | "empty" | "trap" | "fatal"
 ```
 
 Each variant carries only the fields meaningful for its kind.
-Type-guard predicates `isDone`, `isData`, `isTrap`, `isFatal`
+Type-guard predicates `isDone`, `isData`, `isEmpty`, `isTrap`, `isFatal`
 narrow `Reply` for callers who prefer guards over `switch (type)`.
 
 **Codecs** are pure functions returning `{ value-field, bytesRead }`
@@ -59,7 +61,7 @@ This mirrors the cursor convention from `@hertzg/binstruct`
 ## Consequences
 
 - **Exhaustive `switch` on `reply.type` is the canonical pattern.**
-  TypeScript checks that all four cases are handled.
+  TypeScript checks that all five cases are handled.
 - **Adding a new reply type is a breaking change** that ripples
   through every exhaustive switch — that's the price of the
   discriminated union, and it's the right price.
@@ -77,8 +79,8 @@ This mirrors the cursor convention from `@hertzg/binstruct`
 ## References
 
 - `protocol/reply.ts` — `Reply`, `DoneReply`, `DataReply`,
-  `TrapReply`, `FatalReply`, `isDone`, `isData`, `isTrap`,
-  `isFatal`, `parseReply`
+  `EmptyReply`, `TrapReply`, `FatalReply`, `isDone`, `isData`,
+  `isEmpty`, `isTrap`, `isFatal`, `parseReply`
 - `encoding/length.ts`, `encoding/word.ts`, `encoding/sentence.ts`
 - `streams/decode.ts` — `createApiDecodeStream`
 - `@hertzg/binstruct` ADR 0001 — Coder protocol with `[value, bytesRead]`

@@ -9,7 +9,7 @@ A MikroTik API client touches several distinct concerns:
 - The wire-format primitives (variable-length integers, length-prefixed
   UTF-8 words, zero-terminated sentences).
 - The semantic protocol on top (typed `Command` requests, typed `Reply`
-  responses split into `done` / `re` / `trap` / `fatal`).
+  responses split into `done` / `re` / `empty` / `trap` / `fatal`).
 - I/O integration (turning a TCP byte stream into a stream of replies
   and vice versa).
 - Application ergonomics (auto-tagging, request/reply correlation,

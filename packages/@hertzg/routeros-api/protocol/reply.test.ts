@@ -1,6 +1,13 @@
 import { test } from "node:test";
 import { assertEquals, assertThrows } from "@std/assert";
-import { isData, isDone, isFatal, isTrap, parseReply } from "./reply.ts";
+import {
+  isData,
+  isDone,
+  isEmpty,
+  isFatal,
+  isTrap,
+  parseReply,
+} from "./reply.ts";
 
 test("parseReply - !done without attributes", () => {
   const result = parseReply(["!done"]);
@@ -34,6 +41,17 @@ test("parseReply - !re data reply", () => {
 test("parseReply - !re without attributes", () => {
   const result = parseReply(["!re"]);
   assertEquals(result, { type: "re", attributes: {} });
+});
+
+test("parseReply - !empty", () => {
+  const result = parseReply(["!empty"]);
+  assertEquals(result, { type: "empty", attributes: {} });
+  assertEquals(isEmpty(result), true);
+});
+
+test("parseReply - !empty keeps its tag", () => {
+  const result = parseReply(["!empty", ".tag=req-1"]);
+  assertEquals(result, { type: "empty", attributes: { ".tag": "req-1" } });
 });
 
 test("parseReply - !trap with message", () => {

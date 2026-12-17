@@ -32,7 +32,8 @@ The high-level client manages tagging automatically:
 - A background read loop reads replies, looks up the pending request
   by tag, and routes the reply into that request's buffer.
 - A request resolves on the matching `!done`, rejects on `!fatal`,
-  and accumulates `!re` data replies into the buffered result.
+  and accumulates `!re` and `!trap` replies into the buffered result.
+  `!empty` is left out, so a command with no rows resolves with `[]`.
 - A `!fatal` rejects all pending requests and stops the read loop.
 
 Multiple `client.send()` calls can be in flight simultaneously and

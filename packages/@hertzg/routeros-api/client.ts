@@ -8,7 +8,7 @@ import { createApiDecodeStream } from "./streams/decode.ts";
 import { createApiEncodeStream } from "./streams/encode.ts";
 import type { Command } from "./protocol/command.ts";
 import type { Reply } from "./protocol/reply.ts";
-import { isDone, isFatal } from "./protocol/reply.ts";
+import { isDone, isEmpty, isFatal } from "./protocol/reply.ts";
 
 /**
  * Client connection options
@@ -152,7 +152,9 @@ export function createClient(options: ClientOptions): Client {
             }
             pendingRequests.clear();
             break;
-          } else {
+          } else if (!isEmpty(value)) {
+            // `!empty` only says there are no rows; the `!done` after it
+            // ends the request
             pending.buffer.push(value);
           }
         }

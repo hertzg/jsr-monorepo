@@ -31,6 +31,19 @@ export type DataReply = {
 };
 
 /**
+ * Empty reply (!empty)
+ *
+ * Sent by RouterOS 7.18 and later when a command has no data to reply with,
+ * for example a print on an empty menu. A done reply follows it.
+ */
+export type EmptyReply = {
+  /** Reply type discriminator */
+  type: "empty";
+  /** Attributes sent with the empty reply, such as `.tag` */
+  attributes: Record<string, string>;
+};
+
+/**
  * Trap reply (!trap)
  *
  * Indicates a non-fatal error occurred during command execution.
@@ -63,15 +76,22 @@ export type FatalReply = {
 /**
  * Union of all possible reply types
  *
- * Use type guards (isDone, isData, isTrap, isFatal) to narrow the type.
+ * Use type guards (isDone, isData, isEmpty, isTrap, isFatal) to narrow the
+ * type.
  */
-export type Reply = DoneReply | DataReply | TrapReply | FatalReply;
+export type Reply =
+  | DoneReply
+  | DataReply
+  | EmptyReply
+  | TrapReply
+  | FatalReply;
 
 /**
  * Parses a reply sentence into a structured Reply object
  *
  * Converts an array of words from a sentence into a typed Reply object.
- * The first word determines the reply type (!done, !re, !trap, !fatal).
+ * The first word determines the reply type (!done, !re, !empty, !trap,
+ * !fatal).
  *
  * @param words - Array of words from the decoded sentence
  * @returns Parsed reply object with appropriate type
@@ -99,6 +119,15 @@ export type Reply = DoneReply | DataReply | TrapReply | FatalReply;
  *   assertEquals(reply.attributes.name, "ether1");
  *   assertEquals(reply.attributes.type, "ether");
  * }
+ * ```
+ *
+ * @example Parse an empty reply
+ * ```ts
+ * import { assertEquals } from "@std/assert";
+ * import { parseReply } from "@hertzg/routeros-api/protocol/reply";
+ *
+ * const reply = parseReply(["!empty", ".tag=abc123"]);
+ * assertEquals(reply, { type: "empty", attributes: { ".tag": "abc123" } });
  * ```
  *
  * @example Parse a trap (error) reply
@@ -143,6 +172,9 @@ export function parseReply(words: string[]): Reply {
 
     case "!re":
       return { type: "re", attributes };
+
+    case "!empty":
+      return { type: "empty", attributes };
 
     case "!trap": {
       const message = attributes["message"] ?? "Unknown error";
@@ -214,6 +246,27 @@ export function isDone(reply: Reply): reply is DoneReply {
  */
 export function isData(reply: Reply): reply is DataReply {
   return reply.type === "re";
+}
+
+/**
+ * Checks if a reply is an empty reply
+ *
+ * Type guard function that narrows the Reply type to EmptyReply.
+ *
+ * @param reply - The reply to check
+ * @returns True if the reply is an EmptyReply
+ *
+ * @example Recognize a command that returned no data
+ * ```ts
+ * import { assertEquals } from "@std/assert";
+ * import { parseReply, isEmpty } from "@hertzg/routeros-api/protocol/reply";
+ *
+ * assertEquals(isEmpty(parseReply(["!empty"])), true);
+ * assertEquals(isEmpty(parseReply(["!re", "=name=ether1"])), false);
+ * ```
+ */
+export function isEmpty(reply: Reply): reply is EmptyReply {
+  return reply.type === "empty";
 }
 
 /**
