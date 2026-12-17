@@ -15,7 +15,7 @@
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">SllHeader</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#arphrdtype">arphrdType</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#linklayeraddress">linkLayerAddress</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Uint8Array</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#linklayeraddresslength">linkLayerAddressLength</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#packettype">packetType</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#payload">payload</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Uint8Array</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#protocol">protocol</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d3182fa9f942db3434e3441aa55371f46daf427a/packages/@binstruct/sll/mod.ts#L116">mod.ts:116</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d8023b437ff8475002e48d1fdd410f5c5df7db06/packages/@binstruct/sll/mod.ts#L116">mod.ts:116</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -39,42 +39,42 @@
 <div class="tsd-comment tsd-typography"><p>Linux <code>ARPHRD_*</code> constant identifying the real link layer of the captured interface.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d3182fa9f942db3434e3441aa55371f46daf427a/packages/@binstruct/sll/mod.ts#L118">mod.ts:118</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d8023b437ff8475002e48d1fdd410f5c5df7db06/packages/@binstruct/sll/mod.ts#L118">mod.ts:118</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="linklayeraddress"><span>link<wbr/>Layer<wbr/>Address</span><a href="#linklayeraddress" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">linkLayerAddress</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Uint8Array</span></div>
 <div class="tsd-comment tsd-typography"><p>Link-layer address slot, always 8 bytes on the wire; only the first <code>linkLayerAddressLength</code> bytes are meaningful.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d3182fa9f942db3434e3441aa55371f46daf427a/packages/@binstruct/sll/mod.ts#L120">mod.ts:120</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d8023b437ff8475002e48d1fdd410f5c5df7db06/packages/@binstruct/sll/mod.ts#L120">mod.ts:120</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="linklayeraddresslength"><span>link<wbr/>Layer<wbr/>Address<wbr/>Length</span><a href="#linklayeraddresslength" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">linkLayerAddressLength</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>Number of meaningful bytes at the start of <code>linkLayerAddress</code> (0–8).</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d3182fa9f942db3434e3441aa55371f46daf427a/packages/@binstruct/sll/mod.ts#L119">mod.ts:119</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d8023b437ff8475002e48d1fdd410f5c5df7db06/packages/@binstruct/sll/mod.ts#L119">mod.ts:119</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="packettype"><span>packet<wbr/>Type</span><a href="#packettype" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">packetType</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>How the packet relates to the capturing host. See <a href="../variables/SLL_PACKET_TYPE.html" class="tsd-kind-variable"><code>SLL_PACKET_TYPE</code></a>.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d3182fa9f942db3434e3441aa55371f46daf427a/packages/@binstruct/sll/mod.ts#L117">mod.ts:117</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d8023b437ff8475002e48d1fdd410f5c5df7db06/packages/@binstruct/sll/mod.ts#L117">mod.ts:117</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="payload"><span>payload</span><a href="#payload" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">payload</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Uint8Array</span></div>
 <div class="tsd-comment tsd-typography"><p>Everything after the 16-byte header.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d3182fa9f942db3434e3441aa55371f46daf427a/packages/@binstruct/sll/mod.ts#L122">mod.ts:122</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d8023b437ff8475002e48d1fdd410f5c5df7db06/packages/@binstruct/sll/mod.ts#L122">mod.ts:122</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="protocol"><span>protocol</span><a href="#protocol" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">protocol</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>EtherType-space value identifying the payload, e.g. <code>0x0800</code> for IPv4.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d3182fa9f942db3434e3441aa55371f46daf427a/packages/@binstruct/sll/mod.ts#L121">mod.ts:121</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d8023b437ff8475002e48d1fdd410f5c5df7db06/packages/@binstruct/sll/mod.ts#L121">mod.ts:121</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
