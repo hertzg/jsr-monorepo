@@ -8,7 +8,7 @@ import { createApiDecodeStream } from "./streams/decode.ts";
 import { createApiEncodeStream } from "./streams/encode.ts";
 import type { Command } from "./protocol/command.ts";
 import type { Reply } from "./protocol/reply.ts";
-import { isDone, isEmpty, isFatal } from "./protocol/reply.ts";
+import { isDone, isEmpty, isFatal, isUnknown } from "./protocol/reply.ts";
 
 /**
  * Client connection options
@@ -30,7 +30,13 @@ export type ClientOptions = {
  * Handles automatic request multiplexing via tags.
  */
 export type Client = {
-  /** Execute a command and await all replies */
+  /**
+   * Execute a command and await all replies. Rejects with
+   * `Unsupported reply: <word>` when the router answers the command with a
+   * reply word this client does not know, such as one added in a newer
+   * RouterOS. That rejection does not mean the router undid the command: it
+   * may have run.
+   */
   send: (command: Command) => Promise<Reply[]>;
   /**
    * Send `/quit` and close the client's side of the streams. The socket stays
@@ -145,6 +151,17 @@ export function createClient(options: ClientOptions): Client {
 
         if (tag && pendingRequests.has(tag)) {
           const pending = pendingRequests.get(tag)!;
+
+          // Nobody knows what an unknown word means, and it may be an error,
+          // so its send fails instead of resolving without it. The send is
+          // dropped: its later replies find no pending request.
+          if (isUnknown(value)) {
+            pendingRequests.delete(tag);
+            pending.resolvers.reject(
+              new Error(`Unsupported reply: ${value.word}`),
+            );
+            continue;
+          }
 
           // Check if command is complete
           if (isDone(value)) {

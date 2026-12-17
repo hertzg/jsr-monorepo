@@ -6,6 +6,7 @@ import {
   isEmpty,
   isFatal,
   isTrap,
+  isUnknown,
   parseReply,
 } from "./reply.ts";
 
@@ -123,11 +124,29 @@ test("parseReply - empty words throws", () => {
   );
 });
 
-test("parseReply - unknown reply type throws", () => {
+test("parseReply - a reply word it does not know", () => {
+  const result = parseReply(["!future", "=detail=new", ".tag=req-1"]);
+  assertEquals(result, {
+    type: "unknown",
+    word: "!future",
+    attributes: { detail: "new", ".tag": "req-1" },
+  });
+  assertEquals(isUnknown(result), true);
+});
+
+test("parseReply - a first word without ! throws", () => {
   assertThrows(
-    () => parseReply(["!unknown"]),
+    () => parseReply(["/login", "=name=admin"]),
     Error,
-    "Unknown reply type",
+    "Not a reply word: /login",
+  );
+});
+
+test("parseReply - a bare ! throws", () => {
+  assertThrows(
+    () => parseReply(["!"]),
+    Error,
+    "Not a reply word: !",
   );
 });
 

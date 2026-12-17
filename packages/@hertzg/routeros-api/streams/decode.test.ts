@@ -47,6 +47,17 @@ test("createApiDecodeStream - !empty reply", async () => {
   assertEquals(result, { type: "empty", attributes: { ".tag": "req-1" } });
 });
 
+test("createApiDecodeStream - a reply word it does not know", async () => {
+  const bytes = encodeSentence(["!future", ".tag=req-1"]);
+  const result = await decodeBytes(bytes);
+
+  assertEquals(result, {
+    type: "unknown",
+    word: "!future",
+    attributes: { ".tag": "req-1" },
+  });
+});
+
 test("createApiDecodeStream - !trap reply", async () => {
   const bytes = encodeSentence([
     "!trap",

@@ -28,6 +28,67 @@ test("createClient - send resolves with no replies when the router answers !empt
   assertEquals(await replies, []);
 });
 
+test("createClient - an unknown reply word rejects only the send it is tagged for", async () => {
+  const toRouter = new TransformStream<Uint8Array, Uint8Array>();
+  const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
+  const client = createClient({
+    readable: fromRouter.readable,
+    writable: toRouter.writable,
+  });
+
+  const interfaces = client.send({ command: "/interface/print" });
+  const addresses = client.send({ command: "/ip/address/print" });
+
+  const commands = toRouter.readable.getReader();
+  const { value: interfacesCommand } = await commands.read();
+  const { value: addressesCommand } = await commands.read();
+  const interfacesTag = getTag(decodeSentence(interfacesCommand!).words)!;
+  const addressesTag = getTag(decodeSentence(addressesCommand!).words)!;
+  const router = fromRouter.writable.getWriter();
+  router.write(encodeSentence(withTag(["!future"], interfacesTag)));
+  router.write(
+    encodeSentence(withTag(["!re", "=address=10.0.0.1/24"], addressesTag)),
+  );
+  router.write(encodeSentence(withTag(["!done"], addressesTag)));
+  router.write(encodeSentence(withTag(["!done"], interfacesTag)));
+
+  await assertRejects(() => interfaces, Error, "Unsupported reply: !future");
+  assertEquals(await addresses, [
+    {
+      type: "re",
+      attributes: { address: "10.0.0.1/24", ".tag": addressesTag },
+    },
+  ]);
+});
+
+test("createClient - a send still resolves after an unknown reply word arrives twice for a rejected send", async () => {
+  const toRouter = new TransformStream<Uint8Array, Uint8Array>();
+  const fromRouter = new TransformStream<Uint8Array, Uint8Array>();
+  const client = createClient({
+    readable: fromRouter.readable,
+    writable: toRouter.writable,
+  });
+  const commands = toRouter.readable.getReader();
+  const router = fromRouter.writable.getWriter();
+
+  const interfaces = client.send({ command: "/interface/print" });
+  const { value: interfacesCommand } = await commands.read();
+  const interfacesTag = getTag(decodeSentence(interfacesCommand!).words)!;
+  router.write(encodeSentence(withTag(["!future"], interfacesTag)));
+  await assertRejects(() => interfaces, Error, "Unsupported reply: !future");
+  router.write(encodeSentence(withTag(["!future"], interfacesTag)));
+
+  const identity = client.send({ command: "/system/identity/print" });
+  const { value: identityCommand } = await commands.read();
+  const identityTag = getTag(decodeSentence(identityCommand!).words)!;
+  router.write(encodeSentence(withTag(["!re", "=name=router"], identityTag)));
+  router.write(encodeSentence(withTag(["!done"], identityTag)));
+
+  assertEquals(await identity, [
+    { type: "re", attributes: { name: "router", ".tag": identityTag } },
+  ]);
+});
+
 test("createClient - a reset connection rejects the pending send and nothing else", async () => {
   const reset = Promise.withResolvers<never>();
   const client = createClient({

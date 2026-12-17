@@ -39,6 +39,14 @@ The high-level client manages tagging automatically:
 Multiple `client.send()` calls can be in flight simultaneously and
 finish in any order. The lower layers stay tag-agnostic.
 
+An unknown reply word (`UnknownReply`) rejects only the request it is
+tagged for, with `Unsupported reply: <word>`, and drops that request.
+Its later replies (its `!done`, more unknown words) are ignored like
+any reply whose tag has no pending request, as is an unknown reply with
+no tag. Other requests and the connection carry on. An unknown reply is
+never part of a resolved result: nobody knows what it means, and it may
+be an error.
+
 ## Consequences
 
 - **`Promise.all([client.send(a), client.send(b), client.send(c)])`
@@ -54,6 +62,9 @@ finish in any order. The lower layers stay tag-agnostic.
   there is no per-request recovery.
 - **Order of replies in a `Reply[]` matches the wire order** within
   a single command. Across commands, ordering is independent.
+- **A reply word from a newer RouterOS fails one request, not the
+  connection.** The rejection does not mean the router undid the
+  command: it may have run.
 
 ## References
 
