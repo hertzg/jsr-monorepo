@@ -2,6 +2,14 @@
   "name": "@binstruct/ipv4",
   "version": "1.0.0",
   "description": "IPv4 packet header parsing",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "ipv4",
+    "ip",
+    "network",
+    "packet"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

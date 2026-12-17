@@ -62,6 +62,9 @@ package's `package.json` selects.
   `npm:@jsr/...` (every `@std/*` package) is copied into the tarball as a
   bundled dependency, because a consumer installing from the npm registry
   cannot reach npm.jsr.io.
+- `_tools/build_npm.ts` also writes the `README.md` npm shows: the name, the
+  `description`, the install command and a link to `homepage`, the JSR page
+  with the examples and API docs. An npm page only changes with a new version.
 - Never run `bun publish` or `npm publish` inside `packages/`. That would ship
   TypeScript source with unresolvable dependencies. Only `dist/` is publishable.
 - Both publishes skip versions that already exist (`jsr publish` prints

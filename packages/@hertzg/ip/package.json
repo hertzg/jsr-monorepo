@@ -2,6 +2,13 @@
   "name": "@hertzg/ip",
   "version": "5.0.1",
   "description": "IPv4/IPv6/CIDR utilities",
+  "keywords": [
+    "ip",
+    "ipv4",
+    "ipv6",
+    "cidr",
+    "subnet"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

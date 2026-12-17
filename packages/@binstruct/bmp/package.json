@@ -2,6 +2,14 @@
   "name": "@binstruct/bmp",
   "version": "1.0.0",
   "description": "BMP/DIB image file format support",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "bmp",
+    "dib",
+    "bitmap",
+    "image"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

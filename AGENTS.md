@@ -514,7 +514,7 @@ both tiresome and error-prone.
 
 Place the new package at `packages/<scope>/<name>/` matching its JSR coordinate
 (e.g. `packages/@hertzg/foo/` for `@hertzg/foo`), with a `package.json` that
-has `name`, `version`, `description`, `license`, `repository`, `type: "module"`,
+has `name`, `version`, `description`, `keywords`, `license`, `repository`, `type: "module"`,
 `exports` (pointing at the `.ts` sources), `files` and `dependencies`. Copy a
 sibling's `package.json` as the template. Then update:
 

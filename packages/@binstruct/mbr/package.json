@@ -2,6 +2,13 @@
   "name": "@binstruct/mbr",
   "version": "0.1.0",
   "description": "Master Boot Record (MBR) partition table parsing",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "mbr",
+    "partition-table",
+    "disk"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

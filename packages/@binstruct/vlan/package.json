@@ -2,6 +2,14 @@
   "name": "@binstruct/vlan",
   "version": "0.1.0",
   "description": "IEEE 802.1Q VLAN tag encoding/decoding",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "vlan",
+    "802.1q",
+    "network",
+    "packet"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

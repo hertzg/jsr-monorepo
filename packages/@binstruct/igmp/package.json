@@ -2,6 +2,14 @@
   "name": "@binstruct/igmp",
   "version": "1.0.0",
   "description": "IGMPv2 message parsing (RFC 2236)",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "igmp",
+    "multicast",
+    "network",
+    "packet"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

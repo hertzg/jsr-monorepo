@@ -2,6 +2,13 @@
   "name": "@hertzg/tplink-api",
   "version": "1.5.1",
   "description": "TP-Link Router API client",
+  "keywords": [
+    "tp-link",
+    "tplink",
+    "router",
+    "lte",
+    "sms"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

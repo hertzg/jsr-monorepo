@@ -2,6 +2,13 @@
   "name": "@binstruct/wav",
   "version": "1.0.0",
   "description": "WAV audio file format support",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "wav",
+    "riff",
+    "audio"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

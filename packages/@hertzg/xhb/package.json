@@ -2,6 +2,12 @@
   "name": "@hertzg/xhb",
   "version": "4.0.0",
   "description": "HomeBank XHB file parse/serialize",
+  "keywords": [
+    "homebank",
+    "xhb",
+    "finance",
+    "parser"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

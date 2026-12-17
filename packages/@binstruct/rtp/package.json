@@ -2,6 +2,14 @@
   "name": "@binstruct/rtp",
   "version": "0.1.0",
   "description": "RTP fixed header parsing (RFC 3550)",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "rtp",
+    "streaming",
+    "network",
+    "packet"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

@@ -2,6 +2,12 @@
   "name": "@binstruct/sqlite",
   "version": "0.1.0",
   "description": "SQLite database file header parsing",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "sqlite",
+    "database"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

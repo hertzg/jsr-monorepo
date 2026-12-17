@@ -2,6 +2,14 @@
   "name": "@binstruct/ntp",
   "version": "0.1.0",
   "description": "NTPv4 packet header parsing (RFC 5905)",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "ntp",
+    "time",
+    "network",
+    "packet"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

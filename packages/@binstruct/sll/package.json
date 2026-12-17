@@ -2,6 +2,15 @@
   "name": "@binstruct/sll",
   "version": "0.1.0",
   "description": "Linux cooked capture (DLT_LINUX_SLL) header parsing",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "sll",
+    "linux-cooked",
+    "pcap",
+    "network",
+    "packet"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

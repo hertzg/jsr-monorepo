@@ -2,6 +2,11 @@
   "name": "@hertzg/rtsp",
   "version": "0.2.0",
   "description": "RTSP connection over a byte stream pair (messages, interleaved binary data, request/response by CSeq)",
+  "keywords": [
+    "rtsp",
+    "streaming",
+    "camera"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

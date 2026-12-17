@@ -2,6 +2,11 @@
   "name": "@hertzg/wg-ini",
   "version": "0.2.4",
   "description": "INI file parsing",
+  "keywords": [
+    "wireguard",
+    "ini",
+    "parser"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

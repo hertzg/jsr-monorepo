@@ -2,6 +2,12 @@
   "name": "@hertzg/routeros-api",
   "version": "0.1.2",
   "description": "MikroTik RouterOS API client",
+  "keywords": [
+    "mikrotik",
+    "routeros",
+    "router",
+    "api-client"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

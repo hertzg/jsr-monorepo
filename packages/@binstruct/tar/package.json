@@ -2,6 +2,13 @@
   "name": "@binstruct/tar",
   "version": "0.1.0",
   "description": "POSIX ustar tar archive header",
+  "keywords": [
+    "binary",
+    "binstruct",
+    "tar",
+    "ustar",
+    "archive"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",

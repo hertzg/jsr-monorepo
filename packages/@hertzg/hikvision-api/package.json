@@ -2,6 +2,12 @@
   "name": "@hertzg/hikvision-api",
   "version": "0.1.2",
   "description": "Hikvision ISAPI client (alert stream, device info, channels, motion grid, smart rules)",
+  "keywords": [
+    "hikvision",
+    "isapi",
+    "camera",
+    "nvr"
+  ],
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",
