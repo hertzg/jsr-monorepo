@@ -73,17 +73,28 @@ package's `package.json` selects.
   sibling dependency is missing.
 
 Both registries authenticate the workflow through OIDC. No publish token is
-stored, apart from `NPM_TOKEN` while a package is published for the first time
-(npm only lets a trusted publisher be configured on a package that exists).
-The npm CLI tries OIDC first on every publish and uses the token only if that
-fails. The workflow sets `NODE_AUTH_TOKEN` only when the secret exists, so with
-no secret the publish runs on OIDC alone. Delete `NPM_TOKEN` once every package
-has a trusted publisher.
+stored anywhere, and none should be added: npm is ending direct publishing with
+tokens that bypass 2FA.
 
 Permissions are per job. `release-please` gets `contents: write` and
 `pull-requests: write`. The two publish jobs get `contents: read` and
 `id-token: write`. The workflow runs only on `push` to `main` and on manual
 dispatch from `main`, never on `pull_request`.
+
+## Adding a Package to npm
+
+npm only lets a trusted publisher be set on a package that already exists, so a
+new package needs one manual step before its first release. It needs npm 11.15
+or newer, `npm login`, and 2FA on the account.
+
+1. Publish an empty placeholder, version `0.0.0`, from a scratch folder that
+   holds nothing but a `package.json` with the name and version:
+   `npm publish --access public`
+2. Let the release workflow publish it from then on:
+   `npm trust github <name> --repo hertzg/jsr-monorepo --file release-please.yaml --allow-publish`
+3. Release the package within 2 days, by merging the release PR or by running
+   the workflow by hand. A trusted publisher that has not published by then
+   expires and has to be created again.
 
 ## Finishing a Half-Done Release
 

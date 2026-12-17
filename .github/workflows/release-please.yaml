@@ -108,20 +108,10 @@ jobs:
       - name: Build for npm
         run: bun _tools/build_npm.ts
 
-      # The npm CLI tries OIDC first on every publish and falls back to the
-      # configured token only when the exchange fails (npm/cli
-      # lib/utils/oidc.js). NODE_AUTH_TOKEN is therefore set only when the
-      # secret exists: it is needed for the first publish of a package, since
-      # npm lets a trusted publisher be configured on an existing package only.
-      # Delete the secret once every package has one. Without the secret
-      # setup-node's placeholder token stays and OIDC does the work.
+      # OIDC only, there is no npm token. A package needs a trusted publisher on
+      # npm before its first release (RELEASE.md, "Adding a Package to npm").
       - name: Publish to npm
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          if [ -n "$NPM_TOKEN" ]; then
-            export NODE_AUTH_TOKEN="$NPM_TOKEN"
-          fi
           # Dependencies first: a package comes after every workspace sibling
           # it lists in `dependencies` or `peerDependencies`.
           bun -e '
