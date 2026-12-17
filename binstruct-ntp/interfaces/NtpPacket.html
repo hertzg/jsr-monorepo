@@ -15,7 +15,7 @@
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">NtpPacket</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#leapversionmode">leapVersionMode</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span><br/>        <span class="tsd-kind-property">leapIndicator</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">mode</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">version</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#origintimestamp">originTimestamp</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">bigint</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#poll">poll</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#precision">precision</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#receivetimestamp">receiveTimestamp</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">bigint</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#referenceid">referenceId</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#referencetimestamp">referenceTimestamp</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">bigint</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#rootdelay">rootDelay</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#rootdispersion">rootDispersion</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#stratum">stratum</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#transmittimestamp">transmitTimestamp</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">bigint</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d8023b437ff8475002e48d1fdd410f5c5df7db06/packages/@binstruct/ntp/mod.ts#L187">mod.ts:187</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0a13fdb8e7414c5e4dec37217515f229af8fc2bb/packages/@binstruct/ntp/mod.ts#L187">mod.ts:187</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -44,77 +44,77 @@
 <div class="tsd-comment tsd-typography"><p>The shared first byte: leap second warning, protocol version, and association mode.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d8023b437ff8475002e48d1fdd410f5c5df7db06/packages/@binstruct/ntp/mod.ts#L188">mod.ts:188</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0a13fdb8e7414c5e4dec37217515f229af8fc2bb/packages/@binstruct/ntp/mod.ts#L188">mod.ts:188</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="origintimestamp"><span>origin<wbr/>Timestamp</span><a href="#origintimestamp" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">originTimestamp</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">bigint</span></div>
 <div class="tsd-comment tsd-typography"><p>Time the request departed the client. Raw 64-bit NTP timestamp; no epoch conversion applied.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d8023b437ff8475002e48d1fdd410f5c5df7db06/packages/@binstruct/ntp/mod.ts#L200">mod.ts:200</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0a13fdb8e7414c5e4dec37217515f229af8fc2bb/packages/@binstruct/ntp/mod.ts#L200">mod.ts:200</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="poll"><span>poll</span><a href="#poll" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">poll</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>Maximum polling interval, as a signed exponent of 2 in seconds.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d8023b437ff8475002e48d1fdd410f5c5df7db06/packages/@binstruct/ntp/mod.ts#L194">mod.ts:194</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0a13fdb8e7414c5e4dec37217515f229af8fc2bb/packages/@binstruct/ntp/mod.ts#L194">mod.ts:194</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="precision"><span>precision</span><a href="#precision" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">precision</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>Clock precision, as a signed exponent of 2 in seconds.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d8023b437ff8475002e48d1fdd410f5c5df7db06/packages/@binstruct/ntp/mod.ts#L195">mod.ts:195</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0a13fdb8e7414c5e4dec37217515f229af8fc2bb/packages/@binstruct/ntp/mod.ts#L195">mod.ts:195</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="receivetimestamp"><span>receive<wbr/>Timestamp</span><a href="#receivetimestamp" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">receiveTimestamp</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">bigint</span></div>
 <div class="tsd-comment tsd-typography"><p>Time the request arrived at the server. Raw 64-bit NTP timestamp; no epoch conversion applied.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d8023b437ff8475002e48d1fdd410f5c5df7db06/packages/@binstruct/ntp/mod.ts#L201">mod.ts:201</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0a13fdb8e7414c5e4dec37217515f229af8fc2bb/packages/@binstruct/ntp/mod.ts#L201">mod.ts:201</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="referenceid"><span>reference<wbr/>Id</span><a href="#referenceid" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">referenceId</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>Reference identifier: a 4-byte ASCII code (stratum 0/1) or the low 32 bits of the reference source's address (stratum ≥ 2).</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d8023b437ff8475002e48d1fdd410f5c5df7db06/packages/@binstruct/ntp/mod.ts#L198">mod.ts:198</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0a13fdb8e7414c5e4dec37217515f229af8fc2bb/packages/@binstruct/ntp/mod.ts#L198">mod.ts:198</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="referencetimestamp"><span>reference<wbr/>Timestamp</span><a href="#referencetimestamp" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">referenceTimestamp</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">bigint</span></div>
 <div class="tsd-comment tsd-typography"><p>Time the local clock was last set or corrected. Raw 64-bit NTP timestamp; no epoch conversion applied.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d8023b437ff8475002e48d1fdd410f5c5df7db06/packages/@binstruct/ntp/mod.ts#L199">mod.ts:199</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0a13fdb8e7414c5e4dec37217515f229af8fc2bb/packages/@binstruct/ntp/mod.ts#L199">mod.ts:199</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="rootdelay"><span>root<wbr/>Delay</span><a href="#rootdelay" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">rootDelay</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>Round-trip delay to the primary reference source. Raw 32-bit value; RFC 5905 defines it as a 16.16 fixed-point seconds count.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d8023b437ff8475002e48d1fdd410f5c5df7db06/packages/@binstruct/ntp/mod.ts#L196">mod.ts:196</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0a13fdb8e7414c5e4dec37217515f229af8fc2bb/packages/@binstruct/ntp/mod.ts#L196">mod.ts:196</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="rootdispersion"><span>root<wbr/>Dispersion</span><a href="#rootdispersion" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">rootDispersion</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>Nominal error relative to the primary reference source. Raw 32-bit value; RFC 5905 defines it as a 16.16 fixed-point seconds count.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d8023b437ff8475002e48d1fdd410f5c5df7db06/packages/@binstruct/ntp/mod.ts#L197">mod.ts:197</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0a13fdb8e7414c5e4dec37217515f229af8fc2bb/packages/@binstruct/ntp/mod.ts#L197">mod.ts:197</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="stratum"><span>stratum</span><a href="#stratum" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">stratum</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>Distance from the reference clock; <code>0</code> unspecified, <code>1</code> primary, <code>2</code>-<code>15</code> secondary.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d8023b437ff8475002e48d1fdd410f5c5df7db06/packages/@binstruct/ntp/mod.ts#L193">mod.ts:193</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0a13fdb8e7414c5e4dec37217515f229af8fc2bb/packages/@binstruct/ntp/mod.ts#L193">mod.ts:193</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="transmittimestamp"><span>transmit<wbr/>Timestamp</span><a href="#transmittimestamp" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">transmitTimestamp</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">bigint</span></div>
 <div class="tsd-comment tsd-typography"><p>Time the reply departed the server. Raw 64-bit NTP timestamp; no epoch conversion applied.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/d8023b437ff8475002e48d1fdd410f5c5df7db06/packages/@binstruct/ntp/mod.ts#L202">mod.ts:202</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0a13fdb8e7414c5e4dec37217515f229af8fc2bb/packages/@binstruct/ntp/mod.ts#L202">mod.ts:202</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
