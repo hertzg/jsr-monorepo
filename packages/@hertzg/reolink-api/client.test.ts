@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import { assertEquals, assertRejects, assertThrows } from "@std/assert";
+import { decodeHex } from "@std/encoding/hex";
 import { assertSpyCalls, spy } from "@std/testing/mock";
 import { FakeTime } from "@std/testing/time";
 import { createClient } from "./client.ts";
@@ -1267,4 +1268,238 @@ test("close ends the push stream", async () => {
   await client.close();
 
   assertEquals((await pushes.read()).done, true);
+});
+
+test("preview sends cmd 3 with the Preview body to the channel", async () => {
+  const { client, requests, camera } = await loggedIn();
+  const aesKey = new TextEncoder().encode("08822D7143979103");
+
+  const preview = client.preview({ channel: 1, stream: "sub" });
+  const { value: request } = await requests.read();
+  await camera.write({
+    header: {
+      cmdId: 3,
+      bodyLength: 0,
+      channelId: 2,
+      messageId: 3,
+      status: 200,
+      messageClass: 0x1464,
+      payloadOffset: 0,
+    },
+    body: new Uint8Array(0),
+    payload: new Uint8Array(0),
+  });
+  await preview;
+
+  assertEquals(request?.header.cmdId, 3);
+  assertEquals(request?.header.channelId, 2);
+  assertEquals(
+    new TextDecoder().decode(aesCfbDecrypt(aesKey, request!.body)),
+    extensionXml(1),
+  );
+  assertEquals(
+    new TextDecoder().decode(aesCfbDecrypt(aesKey, request!.payload)),
+    '<?xml version="1.0" encoding="UTF-8" ?>\n<body>' +
+      '<Preview version="1.1"><channelId>1</channelId><handle>0</handle>' +
+      "<streamType>subStream</streamType></Preview></body>\n",
+  );
+  await client.close();
+});
+
+test("preview yields records from the first reply and from every later cmd 3 message", async () => {
+  const { client, requests, camera } = await loggedIn();
+  const aesKey = new TextEncoder().encode("08822D7143979103");
+  const message = (xml: string, payload: Uint8Array) => {
+    const body = aesCfbEncrypt(
+      aesKey,
+      new TextEncoder().encode('<?xml version="1.0" ?>' + xml),
+    );
+    return camera.write({
+      header: {
+        cmdId: 3,
+        bodyLength: body.length + payload.length,
+        channelId: 1,
+        messageId: 3,
+        status: 200,
+        messageClass: 0x1464,
+        payloadOffset: body.length,
+      },
+      body,
+      payload,
+    });
+  };
+  const video = decodeHex(
+    "30316463" + "48323634" + "05000000" + "08000000" + "9251d5be" +
+      "04000000" + "1112131415161718" + "0000000141" + "000000",
+  );
+
+  const preview = client.preview();
+  await requests.read();
+  await message(
+    "<Extension><binaryData>1</binaryData></Extension>",
+    decodeHex(
+      "31303032" + "20000000" + "000a0000" + "80070000" +
+        "000102030405060708090a0b0c0d0e0f",
+    ),
+  );
+  const records = (await preview).getReader();
+  // The first 16 bytes are AES-encrypted, the rest of the chunk is plain.
+  await message(
+    "<Extension><encryptLen>16</encryptLen><binaryData>1</binaryData></Extension>",
+    new Uint8Array([
+      ...aesCfbEncrypt(aesKey, video.subarray(0, 16)),
+      ...video.subarray(16, 30),
+    ]),
+  );
+  // A message without binaryData continues the chunk before it.
+  await message(
+    "<Extension><checkPos>0</checkPos><checkValue>0</checkValue></Extension>",
+    video.subarray(30),
+  );
+
+  assertEquals((await records.read()).value, {
+    type: "info",
+    width: 2560,
+    height: 1920,
+    rest: decodeHex("000102030405060708090a0b0c0d0e0f"),
+  });
+  assertEquals((await records.read()).value, {
+    type: "video",
+    codec: "H264",
+    keyframe: false,
+    timestampMicros: 0xbed55192,
+    unknown: 4,
+    extraHeader: decodeHex("1112131415161718"),
+    data: decodeHex("0000000141"),
+  });
+  await client.close();
+});
+
+test("preview sends cmd 4 with the same Preview body when its stream is cancelled", async () => {
+  const { client, requests, camera } = await loggedIn();
+  const aesKey = new TextEncoder().encode("08822D7143979103");
+  const ack = (cmdId: number, messageId: number) =>
+    camera.write({
+      header: {
+        cmdId,
+        bodyLength: 0,
+        channelId: 1,
+        messageId,
+        status: 200,
+        messageClass: 0x1464,
+        payloadOffset: 0,
+      },
+      body: new Uint8Array(0),
+      payload: new Uint8Array(0),
+    });
+
+  const preview = client.preview();
+  const { value: start } = await requests.read();
+  await ack(3, 3);
+  const cancelled = (await preview).cancel();
+  const { value: stop } = await requests.read();
+  await ack(4, 4);
+  await cancelled;
+
+  assertEquals(stop?.header.cmdId, 4);
+  assertEquals(stop?.header.channelId, 1);
+  assertEquals(
+    aesCfbDecrypt(aesKey, stop!.payload),
+    aesCfbDecrypt(aesKey, start!.payload),
+  );
+  await client.close();
+});
+
+test("preview keeps frames that arrive after a cancel out of the push stream", async () => {
+  const { client, requests, camera } = await loggedIn();
+  const frame = (cmdId: number, messageId: number, payload: Uint8Array) => {
+    const body = aesCfbEncrypt(
+      new TextEncoder().encode("08822D7143979103"),
+      new TextEncoder().encode(
+        '<?xml version="1.0" ?><Extension><binaryData>1</binaryData></Extension>',
+      ),
+    );
+    return camera.write({
+      header: {
+        cmdId,
+        bodyLength: body.length + payload.length,
+        channelId: 1,
+        messageId,
+        status: 200,
+        messageClass: 0x1464,
+        payloadOffset: body.length,
+      },
+      body,
+      payload,
+    });
+  };
+  const pushes = client.pushes().getReader();
+
+  const preview = client.preview();
+  await requests.read();
+  await frame(3, 3, new Uint8Array(0));
+  const cancelled = (await preview).cancel();
+  await requests.read();
+  await frame(3, 3, decodeHex("3035776203000300aabbcc0000000000"));
+  await frame(4, 4, new Uint8Array(0));
+  await cancelled;
+  await frame(33, 9, new Uint8Array(0));
+
+  assertEquals((await pushes.read()).value?.id, 33);
+  await client.close();
+});
+
+test("preview rejects when the camera refuses the stream", async () => {
+  const { client, requests, camera } = await loggedIn();
+
+  const preview = client.preview();
+  await requests.read();
+  await camera.write({
+    header: {
+      cmdId: 3,
+      bodyLength: 0,
+      channelId: 1,
+      messageId: 3,
+      status: 400,
+      messageClass: 0x1464,
+      payloadOffset: 0,
+    },
+    body: new Uint8Array(0),
+    payload: new Uint8Array(0),
+  });
+
+  await assertRejects(() => preview, Error, "cmd 3 failed with status 400");
+  await client.close();
+});
+
+test("preview stream errors when the client is closed", async () => {
+  const { client, requests, camera } = await loggedIn();
+
+  const preview = client.preview();
+  await requests.read();
+  await camera.write({
+    header: {
+      cmdId: 3,
+      bodyLength: 0,
+      channelId: 1,
+      messageId: 3,
+      status: 200,
+      messageClass: 0x1464,
+      payloadOffset: 0,
+    },
+    body: new Uint8Array(0),
+    payload: new Uint8Array(0),
+  });
+  const records = (await preview).getReader();
+  await client.close();
+
+  await assertRejects(() => records.read(), Error, "client is closed");
+});
+
+test("preview needs a login", async () => {
+  const { connection } = cameraLink();
+  const client = createClient(connection);
+
+  await assertRejects(() => client.preview(), Error, "not logged in");
+  await client.close();
 });

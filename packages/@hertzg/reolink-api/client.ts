@@ -34,7 +34,7 @@ import {
   decodeCommandBody,
   encodeCommandBody,
 } from "./protocol/command.ts";
-import { PUSHES, type Pushes } from "./protocol/commands.ts";
+import { COMMANDS, PUSHES, type Pushes } from "./protocol/commands.ts";
 import { type AlarmEvent, parseAlarmEvents } from "./protocol/event.ts";
 import { loginCredentials, loginXml, parseNonce } from "./protocol/login.ts";
 import {
@@ -61,6 +61,7 @@ import { sirenXml } from "./protocol/siren.ts";
 import { parseSnapshotSize, snapshotXml } from "./protocol/snapshot.ts";
 import { createBaichuanDecodeStream } from "./streams/decode.ts";
 import { createBaichuanEncodeStream } from "./streams/encode.ts";
+import { createMediaDecodeStream, type MediaRecord } from "./streams/media.ts";
 
 /** The two halves of a connection to the camera's Baichuan port. */
 export type ClientOptions = {
@@ -211,6 +212,23 @@ export type Client = {
     options?: ChannelOptions & { stream?: "main" | "sub" },
   ) => Promise<Uint8Array>;
   /**
+   * Starts the live stream (cmd 3) of the `main` (default) or `sub` stream
+   * and returns its video and audio as media records. Needs a login.
+   *
+   * The first record is the stream info. Cancel the stream to stop the
+   * preview (cmd 4). The stream never ends on its own: it errors when the
+   * connection ends or the client is closed.
+   *
+   * On the main stream of a Video Doorbell PoE, a video record's
+   * `extraHeader` carries the AI boxes, see `parseExtraHeader` in
+   * `@hertzg/reolink-api/protocol/extra-header`.
+   *
+   * @throws {Error} When the camera rejects the request.
+   */
+  preview: (
+    options?: ChannelOptions & { stream?: "main" | "sub" },
+  ) => Promise<ReadableStream<MediaRecord>>;
+  /**
    * Starts a PTZ move or zoom, which keeps going until `PTZ_COMMAND.STOP`.
    * Needs a login.
    *
@@ -276,8 +294,9 @@ export type Client = {
  * Creates a Baichuan client over the given connection streams.
  *
  * Requests are matched to replies by command, channel and message id, so
- * calls may overlap. Messages that match no request are pushes: cmd 33 pushes
- * feed the event stream, all others are dropped.
+ * calls may overlap. Later messages with a preview's ids feed its stream.
+ * Messages that match no request are pushes: cmd 33 pushes feed the event
+ * stream.
  *
  * @param options The connection's readable and writable streams.
  * @returns A {@link Client}.
@@ -309,6 +328,7 @@ export function createClient(options: ClientOptions): Client {
   const writer = encoder.writable.getWriter();
   const pending = new Map<string, Pending>();
   const downloads = new Map<string, Download>();
+  const previews = new Map<string, Preview>();
   const sirenPlayingUntil = new Map<number, number>();
 
   let messageId = 0;
@@ -329,15 +349,20 @@ export function createClient(options: ClientOptions): Client {
 
   const shutdown = (reason: unknown, events: "close" | "error") => {
     ended ??= reason;
-    for (const { reply, download } of pending.values()) {
+    for (const { reply, download, preview } of pending.values()) {
       reply.reject(reason);
       download?.done.reject(reason);
+      preview?.bytes?.error(reason);
     }
     pending.clear();
     for (const download of downloads.values()) {
       download.done.reject(reason);
     }
     downloads.clear();
+    for (const preview of previews.values()) {
+      preview.bytes?.error(reason);
+    }
+    previews.clear();
     if (events === "error") {
       subscription?.events.error(reason);
       pushes?.error(reason);
@@ -351,6 +376,19 @@ export function createClient(options: ClientOptions): Client {
 
   const fail = (error: unknown) => shutdown(error, "error");
 
+  /** Feeds a preview message's payload to its stream, in arrival order. */
+  const onPreviewMessage = (preview: Preview, message: BaichuanMessage) => {
+    if (preview.bytes === undefined || message.payload.length === 0) {
+      return;
+    }
+    try {
+      preview.bytes.enqueue(decryptPayload(message, preview.aesKey));
+    } catch (error) {
+      preview.bytes.error(error);
+      preview.bytes = undefined;
+    }
+  };
+
   const onMessage = (message: BaichuanMessage) => {
     const { cmdId, channelId, messageId, status } = message.header;
     const key = keyOf(cmdId, channelId, messageId);
@@ -363,12 +401,22 @@ export function createClient(options: ClientOptions): Client {
         );
         request.reply.reject(error);
         request.download?.done.reject(error);
+        request.preview?.bytes?.error(error);
       } else {
         if (request.download !== undefined) {
           downloads.set(key, request.download);
         }
+        if (request.preview !== undefined) {
+          previews.set(key, request.preview);
+          onPreviewMessage(request.preview, message);
+        }
         request.reply.resolve(message);
       }
+      return;
+    }
+    const preview = previews.get(key);
+    if (preview !== undefined) {
+      onPreviewMessage(preview, message);
       return;
     }
     const download = downloads.get(key);
@@ -418,7 +466,7 @@ export function createClient(options: ClientOptions): Client {
 
   const send = async (
     request: Omit<CreateMessageOptions, "messageId">,
-    download?: Download,
+    follow: Pick<Pending, "download" | "preview"> = {},
   ): Promise<BaichuanMessage> => {
     if (ended !== undefined) {
       throw ended;
@@ -428,27 +476,29 @@ export function createClient(options: ClientOptions): Client {
     const reply = Promise.withResolvers<BaichuanMessage>();
     // shutdown() can reject this while the write below is still queued.
     reply.promise.catch(() => {});
-    pending.set(key, { reply, download });
+    pending.set(key, { reply, ...follow });
     try {
       await writer.write(createMessage({ ...request, messageId }));
     } catch (error) {
       pending.delete(key);
-      download?.done.reject(error);
+      follow.download?.done.reject(error);
       throw error;
     }
     return reply.promise;
   };
 
   /**
-   * Sends an AES-encrypted request about one channel. With `image`, the
-   * payload that follows the reply is collected into it.
+   * Sends an AES request to `channel`, or to the host when it is undefined.
+   * With `image`, the payload that follows the reply is collected into it.
+   * With `preview`, the payloads of the reply and of every later message
+   * with its ids go to that preview.
    */
-  /** Sends an AES request to `channel`, or to the host when it is undefined. */
   const request = async (
     cmdId: number,
     channel: number | undefined,
     xml?: string,
     image?: PromiseWithResolvers<Uint8Array>,
+    preview?: Omit<Preview, "aesKey">,
   ): Promise<BaichuanMessage> => {
     const key = aesKey;
     if (key === undefined) {
@@ -466,9 +516,14 @@ export function createClient(options: ClientOptions): Client {
           : encrypt(extensionXml(channel)),
         body: xml === undefined || xml === "" ? undefined : encrypt(xml),
       },
-      image === undefined
-        ? undefined
-        : { aesKey: key, chunks: [], done: image },
+      {
+        download: image === undefined
+          ? undefined
+          : { aesKey: key, chunks: [], done: image },
+        preview: preview === undefined
+          ? undefined
+          : Object.assign(preview, { aesKey: key }),
+      },
     );
   };
 
@@ -600,6 +655,42 @@ export function createClient(options: ClientOptions): Client {
       return bytes;
     },
 
+    preview: async ({ channel = 0, stream = "main" } = {}) => {
+      const xml = encodeCommandBody(COMMANDS.START_PREVIEW, {
+        Preview: {
+          channelId: channel,
+          handle: 0,
+          streamType: `${stream}Stream`,
+        },
+      });
+      const preview: Omit<Preview, "aesKey"> = {};
+      const bytes = new ReadableStream<Uint8Array>({
+        start: (controller) => {
+          preview.bytes = controller;
+        },
+        cancel: async () => {
+          // Frames still on their way are dropped, not read as pushes, until
+          // the camera has answered the stop.
+          preview.bytes = undefined;
+          await request(COMMANDS.STOP_PREVIEW.id, channel, xml)
+            .catch(() => {});
+          for (const [key, open] of previews) {
+            if (open === preview) {
+              previews.delete(key);
+            }
+          }
+        },
+      });
+      await request(
+        COMMANDS.START_PREVIEW.id,
+        channel,
+        xml,
+        undefined,
+        preview,
+      );
+      return bytes.pipeThrough(createMediaDecodeStream());
+    },
+
     ptz: async ({ channel = 0, command, speed }) => {
       await request(
         BAICHUAN_CMD.PTZ_CONTROL,
@@ -685,6 +776,15 @@ type Pending = {
   reply: PromiseWithResolvers<BaichuanMessage>;
   /** Set when the reply is followed by payload messages to collect. */
   download?: Download;
+  /** Set when the reply starts a live stream of payload messages. */
+  preview?: Preview;
+};
+
+/** A live stream: payloads arriving for as long as the preview runs. */
+type Preview = {
+  aesKey: Uint8Array;
+  /** Where the payload bytes go; unset once the stream is cancelled or errored. */
+  bytes?: ReadableStreamDefaultController<Uint8Array>;
 };
 
 /** Payload chunks arriving after a reply, such as a snapshot. */
