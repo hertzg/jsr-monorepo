@@ -16,7 +16,7 @@
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">AuthOptions</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#dialect">dialect</a><span class="tsd-signature-symbol">?:</span> <a href="mod.Dialect.html" class="tsd-signature-type tsd-kind-interface">Dialect</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#fetch">fetch</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">input</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Request</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">URL</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">init</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">RequestInit</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Response</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#forcelogin">forceLogin</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#password">password</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#username">username</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0be2d0e9f5af50b151f06731d1d85b0b30899cce/packages/@hertzg/tplink-api/authenticate.ts#L18">authenticate.ts:18</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/tplink-api/authenticate.ts#L18">authenticate.ts:18</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -39,35 +39,35 @@
 <div class="tsd-comment tsd-typography"><p>Firmware dialect to speak (defaults to <a href="../variables/mod.gdprText.html" class="tsd-kind-variable"><code>gdprText</code></a>)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0be2d0e9f5af50b151f06731d1d85b0b30899cce/packages/@hertzg/tplink-api/authenticate.ts#L26">authenticate.ts:26</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/tplink-api/authenticate.ts#L26">authenticate.ts:26</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="fetch"><code class="tsd-tag">Optional</code><span>fetch</span><a href="#fetch" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">fetch</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">input</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Request</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">URL</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">init</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">RequestInit</span><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Response</span><span class="tsd-signature-symbol">&gt;</span></div>
 <div class="tsd-comment tsd-typography"><p>Swappable <code>fetch</code>, for tests or non-standard HTTP stacks</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0be2d0e9f5af50b151f06731d1d85b0b30899cce/packages/@hertzg/tplink-api/authenticate.ts#L28">authenticate.ts:28</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/tplink-api/authenticate.ts#L28">authenticate.ts:28</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="forcelogin"><code class="tsd-tag">Optional</code><span>force<wbr/>Login</span><a href="#forcelogin" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">forceLogin</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
 <div class="tsd-comment tsd-typography"><p>Force re-authentication even if already logged in (defaults to true)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0be2d0e9f5af50b151f06731d1d85b0b30899cce/packages/@hertzg/tplink-api/authenticate.ts#L24">authenticate.ts:24</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/tplink-api/authenticate.ts#L24">authenticate.ts:24</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="password"><span>password</span><a href="#password" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">password</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>Password for authentication</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0be2d0e9f5af50b151f06731d1d85b0b30899cce/packages/@hertzg/tplink-api/authenticate.ts#L22">authenticate.ts:22</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/tplink-api/authenticate.ts#L22">authenticate.ts:22</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="username"><code class="tsd-tag">Optional</code><span>username</span><a href="#username" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">username</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>Username for authentication (defaults to the dialect's default username)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0be2d0e9f5af50b151f06731d1d85b0b30899cce/packages/@hertzg/tplink-api/authenticate.ts#L20">authenticate.ts:20</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/tplink-api/authenticate.ts#L20">authenticate.ts:20</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

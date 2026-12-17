@@ -18,7 +18,7 @@ be empty, the <code>&lt;TargetRect&gt;</code> of what was seen and the <code>&lt
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">type</span> <span class="tsd-kind-type-alias">AlertRegion</span> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#coordinates">coordinates</a><span class="tsd-signature-symbol">:</span> <a href="Point.html" class="tsd-signature-type tsd-kind-type-alias">Point</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#detectiontarget">detectionTarget</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#id">id</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#sensitivitylevel">sensitivityLevel</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#targetrect">targetRect</a><span class="tsd-signature-symbol">?:</span> <a href="TargetRect.html" class="tsd-signature-type tsd-kind-type-alias">TargetRect</a><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0be2d0e9f5af50b151f06731d1d85b0b30899cce/packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts#L87">packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts:87</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts#L87">packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts:87</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -41,28 +41,28 @@ be empty, the <code>&lt;TargetRect&gt;</code> of what was seen and the <code>&lt
 <div class="tsd-comment tsd-typography"><p>The region's corners, from <code>&lt;RegionCoordinatesList&gt;</code>; <code>[]</code> when the list is empty.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0be2d0e9f5af50b151f06731d1d85b0b30899cce/packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts#L93">packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts:93</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts#L93">packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts:93</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="detectiontarget"><span>detection<wbr/>Target</span><a href="#detectiontarget" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">detectionTarget</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></div>
 <div class="tsd-comment tsd-typography"><p><code>&lt;detectionTarget&gt;</code> split on commas, such as <code>[&quot;human&quot;]</code>.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0be2d0e9f5af50b151f06731d1d85b0b30899cce/packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts#L95">packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts:95</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts#L95">packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts:95</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="id"><code class="tsd-tag">Optional</code><span>id</span><a href="#id" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">id</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p><code>&lt;regionID&gt;</code>, when present. Rules count from 0 here, from 1 in <code>smart/rules.ts</code>.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0be2d0e9f5af50b151f06731d1d85b0b30899cce/packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts#L89">packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts:89</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts#L89">packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts:89</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="sensitivitylevel"><code class="tsd-tag">Optional</code><span>sensitivity<wbr/>Level</span><a href="#sensitivitylevel" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">sensitivityLevel</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p><code>&lt;sensitivityLevel&gt;</code>, when present.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0be2d0e9f5af50b151f06731d1d85b0b30899cce/packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts#L91">packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts:91</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts#L91">packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts:91</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="targetrect"><code class="tsd-tag">Optional</code><span>target<wbr/>Rect</span><a href="#targetrect" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">targetRect</span><span class="tsd-signature-symbol">?:</span> <a href="TargetRect.html" class="tsd-signature-type tsd-kind-type-alias">TargetRect</a></div>
@@ -70,7 +70,7 @@ be empty, the <code>&lt;TargetRect&gt;</code> of what was seen and the <code>&lt
 and whole: a <code>&lt;TargetRect&gt;</code> with an empty or unreadable number is no box.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/0be2d0e9f5af50b151f06731d1d85b0b30899cce/packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts#L100">packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts:100</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts#L100">packages/@hertzg/hikvision-api/isapi/event/decode-alert.ts:100</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
