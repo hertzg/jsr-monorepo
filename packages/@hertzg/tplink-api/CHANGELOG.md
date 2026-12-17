@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/hertzg/jsr-monorepo/compare/@hertzg/tplink-api-v1.5.0...@hertzg/tplink-api-v1.5.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **@hertzg/tplink-api:** encode hex and base64 with @std/encoding so it runs on node ([4c63a3b](https://github.com/hertzg/jsr-monorepo/commit/4c63a3bd377de581b30801ee862c6a1d76ad2495))
+
 ## [1.5.0](https://github.com/hertzg/jsr-monorepo/compare/@hertzg/tplink-api-v1.4.0...@hertzg/tplink-api-v1.5.0) (2026-08-19)
 
 

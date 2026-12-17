@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.1](https://github.com/hertzg/jsr-monorepo/compare/@hertzg/wg-keys-v2.2.0...@hertzg/wg-keys-v2.2.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **@hertzg/wg-keys:** write the pkcs8 private key header in the right byte order ([b41720c](https://github.com/hertzg/jsr-monorepo/commit/b41720ca7ad2feee00fa61739c8d9af1746a2f68))
+
 ## [2.2.0](https://github.com/hertzg/jsr-monorepo/compare/@hertzg/wg-keys-v2.1.0...@hertzg/wg-keys-v2.2.0) (2026-04-30)
 
 
