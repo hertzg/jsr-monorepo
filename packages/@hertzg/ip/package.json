@@ -44,7 +44,7 @@
     "bench": "bun ../../../_tools/bench.ts _bench"
   },
   "devDependencies": {
-    "cidr-tools": "^12.1.3",
+    "cidr-tools": "^13.0.0",
     "ip-address": "^10.5.0",
     "ip-num": "^1.6.2",
     "ip-regex": "^5.0.0",
