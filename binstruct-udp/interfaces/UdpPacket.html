@@ -15,7 +15,7 @@
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">UdpPacket</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#checksum">checksum</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#dstport">dstPort</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#length">length</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#payload">payload</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Uint8Array</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#srcport">srcPort</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/26549b862c52ae6bb93ac2921bb35a726e3c54c4/packages/@binstruct/udp/mod.ts#L88">mod.ts:88</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/2d6415128cc27897966925554a03f18a78cad53c/packages/@binstruct/udp/mod.ts#L88">mod.ts:88</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -38,35 +38,35 @@
 <div class="tsd-comment tsd-typography"><p>16-bit one's-complement checksum, or 0 to indicate &quot;not computed&quot; (IPv4 only).</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/26549b862c52ae6bb93ac2921bb35a726e3c54c4/packages/@binstruct/udp/mod.ts#L92">mod.ts:92</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/2d6415128cc27897966925554a03f18a78cad53c/packages/@binstruct/udp/mod.ts#L92">mod.ts:92</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="dstport"><span>dst<wbr/>Port</span><a href="#dstport" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">dstPort</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>Destination port (0–65535).</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/26549b862c52ae6bb93ac2921bb35a726e3c54c4/packages/@binstruct/udp/mod.ts#L90">mod.ts:90</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/2d6415128cc27897966925554a03f18a78cad53c/packages/@binstruct/udp/mod.ts#L90">mod.ts:90</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="length"><span>length</span><a href="#length" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">length</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>Total datagram length in octets, including the 8-byte header.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/26549b862c52ae6bb93ac2921bb35a726e3c54c4/packages/@binstruct/udp/mod.ts#L91">mod.ts:91</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/2d6415128cc27897966925554a03f18a78cad53c/packages/@binstruct/udp/mod.ts#L91">mod.ts:91</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="payload"><span>payload</span><a href="#payload" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">payload</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Uint8Array</span></div>
 <div class="tsd-comment tsd-typography"><p>Datagram payload; its length is always <code>length - 8</code> after decoding.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/26549b862c52ae6bb93ac2921bb35a726e3c54c4/packages/@binstruct/udp/mod.ts#L93">mod.ts:93</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/2d6415128cc27897966925554a03f18a78cad53c/packages/@binstruct/udp/mod.ts#L93">mod.ts:93</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="srcport"><span>src<wbr/>Port</span><a href="#srcport" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">srcPort</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>Source port (0–65535). Conventionally 0 means &quot;no reply expected&quot;.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/26549b862c52ae6bb93ac2921bb35a726e3c54c4/packages/@binstruct/udp/mod.ts#L89">mod.ts:89</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/2d6415128cc27897966925554a03f18a78cad53c/packages/@binstruct/udp/mod.ts#L89">mod.ts:89</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
