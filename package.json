@@ -86,7 +86,7 @@
     "@std/xml": "npm:@jsr/std__xml@^0.2.0",
     "@std/yaml": "npm:@jsr/std__yaml@^1.0.10",
     "@types/bun": "^1.4.4",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.0.0",
     "dprint": "^0.67.0",
     "fflate": "^0.8.2",
     "jsr": "^0.16.0",
