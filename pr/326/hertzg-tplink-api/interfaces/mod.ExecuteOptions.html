@@ -17,7 +17,7 @@ These values are obtained from <a href="../functions/mod.authenticate.html" clas
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">ExecuteOptions</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#authtimes">authTimes</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#dialect">dialect</a><span class="tsd-signature-symbol">?:</span> <a href="mod.Dialect.html" class="tsd-signature-type tsd-kind-interface">Dialect</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#encryption">encryption</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Encryption</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#fetch">fetch</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">input</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Request</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">URL</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">init</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">RequestInit</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Response</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#sequence">sequence</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#sessionid">sessionId</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#tokenid">tokenId</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/tplink-api/execute.ts#L18">execute.ts:18</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/fe106a2da27197b9f9f13446f15327a470276897/packages/@hertzg/tplink-api/execute.ts#L18">execute.ts:18</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -42,49 +42,49 @@ These values are obtained from <a href="../functions/mod.authenticate.html" clas
 <div class="tsd-comment tsd-typography"><p>Authentication times counter (defaults to 1)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/tplink-api/execute.ts#L28">execute.ts:28</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/fe106a2da27197b9f9f13446f15327a470276897/packages/@hertzg/tplink-api/execute.ts#L28">execute.ts:28</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="dialect"><code class="tsd-tag">Optional</code><span>dialect</span><a href="#dialect" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">dialect</span><span class="tsd-signature-symbol">?:</span> <a href="mod.Dialect.html" class="tsd-signature-type tsd-kind-interface">Dialect</a></div>
 <div class="tsd-comment tsd-typography"><p>Firmware dialect to speak (defaults to <a href="../variables/mod.gdprText.html" class="tsd-kind-variable"><code>gdprText</code></a>)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/tplink-api/execute.ts#L30">execute.ts:30</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/fe106a2da27197b9f9f13446f15327a470276897/packages/@hertzg/tplink-api/execute.ts#L30">execute.ts:30</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="encryption"><span>encryption</span><a href="#encryption" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">encryption</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Encryption</span></div>
 <div class="tsd-comment tsd-typography"><p>Encryption instance for payload encryption/decryption</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/tplink-api/execute.ts#L20">execute.ts:20</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/fe106a2da27197b9f9f13446f15327a470276897/packages/@hertzg/tplink-api/execute.ts#L20">execute.ts:20</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="fetch"><code class="tsd-tag">Optional</code><span>fetch</span><a href="#fetch" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">fetch</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">input</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Request</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">URL</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">init</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">RequestInit</span><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Response</span><span class="tsd-signature-symbol">&gt;</span></div>
 <div class="tsd-comment tsd-typography"><p>Swappable <code>fetch</code>, for tests or non-standard HTTP stacks</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/tplink-api/execute.ts#L32">execute.ts:32</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/fe106a2da27197b9f9f13446f15327a470276897/packages/@hertzg/tplink-api/execute.ts#L32">execute.ts:32</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="sequence"><span>sequence</span><a href="#sequence" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">sequence</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>Sequence number for request signing</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/tplink-api/execute.ts#L22">execute.ts:22</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/fe106a2da27197b9f9f13446f15327a470276897/packages/@hertzg/tplink-api/execute.ts#L22">execute.ts:22</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="sessionid"><span>session<wbr/>Id</span><a href="#sessionid" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">sessionId</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>Session ID from authentication</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/tplink-api/execute.ts#L24">execute.ts:24</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/fe106a2da27197b9f9f13446f15327a470276897/packages/@hertzg/tplink-api/execute.ts#L24">execute.ts:24</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="tokenid"><span>token<wbr/>Id</span><a href="#tokenid" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">tokenId</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>Security token from authentication</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/tplink-api/execute.ts#L26">execute.ts:26</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/fe106a2da27197b9f9f13446f15327a470276897/packages/@hertzg/tplink-api/execute.ts#L26">execute.ts:26</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

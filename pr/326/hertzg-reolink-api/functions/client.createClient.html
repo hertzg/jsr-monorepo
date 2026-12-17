@@ -18,8 +18,9 @@
 <div class="tsd-description">
 <div class="tsd-comment tsd-typography"><p>Creates a Baichuan client over the given connection streams.</p>
 <p>Requests are matched to replies by command, channel and message id, so
-calls may overlap. Messages that match no request are pushes: cmd 33 pushes
-feed the event stream, all others are dropped.</p>
+calls may overlap. Later messages with a preview's ids feed its stream.
+Messages that match no request are pushes: cmd 33 pushes feed the event
+stream.</p>
 </div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
@@ -36,7 +37,7 @@ feed the event stream, all others are dropped.</p>
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/b765262b206731732c38c4d93253408136e45615/packages/@hertzg/reolink-api/client.ts#L307">client.ts:307</a></li></ul></aside></div></li></ul></section></div>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/fe106a2da27197b9f9f13446f15327a470276897/packages/@hertzg/reolink-api/client.ts#L326">client.ts:326</a></li></ul></aside></div></li></ul></section></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
