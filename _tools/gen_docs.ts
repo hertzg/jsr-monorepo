@@ -25,6 +25,11 @@ async function generatePackageDocs(
 
   // `--skipErrorChecking`: `bun run typecheck` owns type errors. Without it
   // TypeDoc typechecks the whole repo once per package.
+  //
+  // TypeDoc has no TypeScript 7 support yet, so `overrides` in the root
+  // package.json gives it, and nothing else, TypeScript 6. Remove that override
+  // once a TypeDoc release accepts TypeScript 7 as its peer:
+  // https://github.com/TypeStrong/typedoc/issues/3098
   const child = Bun.spawn(
     [
       process.execPath,

@@ -105,7 +105,11 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
+      # The limit ends a build that hangs because the compiler process died
+      # (`runTool` in _tools/utils.ts). On this step only: a limit on the job
+      # could stop the publish step halfway.
       - name: Build for npm
+        timeout-minutes: 10
         run: bun _tools/build_npm.ts
 
       # OIDC only, there is no npm token. A package needs a trusted publisher on

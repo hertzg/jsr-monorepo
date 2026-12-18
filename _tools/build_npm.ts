@@ -22,8 +22,15 @@
 import { Glob } from "bun";
 import { cp, mkdir, realpath, rm } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
-import ts from "typescript";
-import { getPackages, ROOT_DIR } from "./utils.ts";
+import { isStringLiteral } from "typescript/ast/is";
+import {
+  API,
+  type Diagnostic,
+  formatDiagnostics,
+  type RawCompilerOptions,
+  ScriptTarget,
+} from "typescript/async";
+import { getPackages, ROOT_DIR, runTool } from "./utils.ts";
 
 const DIST_DIR = join(ROOT_DIR, "dist");
 const PACKAGES_DIR = join(ROOT_DIR, "packages");
@@ -100,29 +107,25 @@ async function readSourcePackage(dir: string): Promise<SourcePackage> {
  * Reads the root `tsconfig.json` and switches it from checking to emitting.
  * The checking rules stay whatever the repository uses.
  */
-function readCompilerOptions(): ts.CompilerOptions {
-  const configPath = join(ROOT_DIR, "tsconfig.json");
-  const { config, error } = ts.readConfigFile(configPath, ts.sys.readFile);
-  if (error) throw new Error(formatDiagnostic(error));
-  const parsed = ts.parseJsonConfigFileContent(config, ts.sys, ROOT_DIR);
+async function readCompilerOptions(api: API): Promise<RawCompilerOptions> {
+  const configFileName = join(ROOT_DIR, "tsconfig.json");
+  // Two steps, because `parseConfigFile` does not report JSON syntax errors.
+  const { config, error } = await api.readConfigFile(configFileName);
+  if (error) throw new Error(formatDiagnostics([error], api));
+  const { options, errors } = await api.parseJsonConfigFileContent(config, {
+    configFileName,
+  });
+  if (errors.length > 0) throw new Error(formatDiagnostics(errors, api));
   return {
-    ...parsed.options,
+    ...options,
     noEmit: false,
     declaration: true,
     sourceMap: false,
     rewriteRelativeImportExtensions: true,
-    target: ts.ScriptTarget.ES2022,
+    target: ScriptTarget.ES2022,
     rootDir: PACKAGES_DIR,
     outDir: DIST_DIR,
   };
-}
-
-function formatDiagnostic(diagnostic: ts.Diagnostic): string {
-  return ts.formatDiagnostic(diagnostic, {
-    getCanonicalFileName: (fileName) => fileName,
-    getCurrentDirectory: () => ROOT_DIR,
-    getNewLine: () => "\n",
-  }).trimEnd();
 }
 
 function findOwner(
@@ -132,66 +135,32 @@ function findOwner(
   return packages.find((pkg) => fileName.startsWith(pkg.dir + "/"));
 }
 
-function isRelativeTsSpecifier(node: ts.Node): node is ts.StringLiteral {
-  return ts.isStringLiteral(node) && /^\.\.?\/.*\.ts$/.test(node.text);
-}
-
 /**
- * Rewrites `./x.ts` to `./x.js` in emitted declaration files.
+ * Rewrites `./x.ts` to `./x.js` in an emitted declaration file.
  *
  * `rewriteRelativeImportExtensions` does this for `.js` output only, which
  * would leave every `.d.ts` pointing at source files the tarball does not
  * contain.
  */
-function rewriteDeclarationSpecifiers(
-  context: ts.TransformationContext,
-): ts.Transformer<ts.SourceFile | ts.Bundle> {
-  const { factory } = context;
-  const toJsSpecifier = (specifier: ts.StringLiteral) =>
-    factory.createStringLiteral(specifier.text.replace(/\.ts$/, ".js"));
-  const visit = (node: ts.Node): ts.Node => {
-    if (
-      ts.isImportDeclaration(node) &&
-      isRelativeTsSpecifier(node.moduleSpecifier)
-    ) {
-      return factory.updateImportDeclaration(
-        node,
-        node.modifiers,
-        node.importClause,
-        toJsSpecifier(node.moduleSpecifier),
-        node.attributes,
-      );
-    }
-    if (
-      ts.isExportDeclaration(node) && node.moduleSpecifier &&
-      isRelativeTsSpecifier(node.moduleSpecifier)
-    ) {
-      return factory.updateExportDeclaration(
-        node,
-        node.modifiers,
-        node.isTypeOnly,
-        node.exportClause,
-        toJsSpecifier(node.moduleSpecifier),
-        node.attributes,
-      );
-    }
-    if (
-      ts.isImportTypeNode(node) && ts.isLiteralTypeNode(node.argument) &&
-      isRelativeTsSpecifier(node.argument.literal)
-    ) {
-      return factory.updateImportTypeNode(
-        node,
-        factory.createLiteralTypeNode(toJsSpecifier(node.argument.literal)),
-        node.attributes,
-        node.qualifier,
-        ts.visitNodes(node.typeArguments, visit, ts.isTypeNode),
-        node.isTypeOf,
-      );
-    }
-    return ts.visitEachChild(node, visit, context);
-  };
-  return (root) =>
-    ts.isSourceFile(root) ? ts.visitEachChild(root, visit, context) : root;
+async function rewriteDeclarationSpecifiers(
+  api: API,
+  fileName: string,
+  text: string,
+): Promise<string> {
+  await using parsed = await api.createSourceFile(fileName, text);
+  const { imports, moduleAugmentations } = parsed.sourceFile;
+  return [...imports, ...moduleAugmentations]
+    .filter(isStringLiteral)
+    .filter((specifier) => /^\.\.?\/.*\.ts$/.test(specifier.text))
+    // Last one first, so the positions of the others stay valid.
+    .toSorted((a, b) => b.end - a.end)
+    .reduce(
+      (rewritten, specifier) =>
+        rewritten.slice(0, specifier.getStart()) +
+        JSON.stringify(specifier.text.replace(/\.ts$/, ".js")) +
+        rewritten.slice(specifier.end),
+      text,
+    );
 }
 
 /**
@@ -200,35 +169,45 @@ function rewriteDeclarationSpecifiers(
  * @returns Diagnostics grouped by the name of the package whose file raised
  * them. A package missing from the map compiled cleanly.
  */
-function emitPackages(packages: SourcePackage[]): Map<string, string[]> {
+async function emitPackages(
+  packages: SourcePackage[],
+): Promise<Map<string, string[]>> {
   const rootNames = packages.flatMap((pkg) =>
     pkg.files.map((file) => join(pkg.dir, file))
   );
-  const program = ts.createProgram({
+  // The async client, because `typescript/sync` does not start under Bun.
+  await using api = new API({ cwd: ROOT_DIR });
+  await using program = await api.createProgram(
     rootNames,
-    options: readCompilerOptions(),
-  });
+    await readCompilerOptions(api),
+  );
   const failures = new Map<string, string[]>();
-  const recordFailure = (diagnostic: ts.Diagnostic) => {
-    const owner = diagnostic.file
-      ? findOwner(packages, diagnostic.file.fileName)
+  const recordFailure = (diagnostic: Diagnostic) => {
+    const owner = diagnostic.fileName
+      ? findOwner(packages, diagnostic.fileName)
       : undefined;
     const key = owner?.manifest.name ?? "(outside the built packages)";
     failures.set(key, [
       ...failures.get(key) ?? [],
-      formatDiagnostic(diagnostic),
+      formatDiagnostics([diagnostic], api).trimEnd(),
     ]);
   };
-  ts.getPreEmitDiagnostics(program).forEach(recordFailure);
-  for (const rootName of rootNames) {
-    // A hand-written declaration file has nothing to emit. It is copied.
-    if (rootName.endsWith(".d.ts")) continue;
-    const sourceFile = program.getSourceFile(rootName);
-    if (!sourceFile) throw new Error(`not part of the program: ${rootName}`);
-    program.emit(sourceFile, undefined, undefined, false, {
-      afterDeclarations: [rewriteDeclarationSpecifiers],
-    }).diagnostics.forEach(recordFailure);
+  const javaScript = await program.getJavaScriptEmit(rootNames);
+  for (const [path, { text }] of javaScript.outputFiles) {
+    await Bun.write(path, text);
   }
+  const declarations = await program.getDeclarationEmit(rootNames);
+  for (const [path, { text }] of declarations.outputFiles) {
+    await Bun.write(path, await rewriteDeclarationSpecifiers(api, path, text));
+  }
+  [
+    ...await program.getProgramDiagnostics(),
+    ...await program.getSyntacticDiagnostics(),
+    ...await program.getGlobalDiagnostics(),
+    ...await program.getSemanticDiagnostics(),
+    ...javaScript.diagnostics,
+    ...declarations.diagnostics,
+  ].forEach(recordFailure);
   return failures;
 }
 
@@ -414,7 +393,7 @@ async function buildPackages(requestedDirs: string[]): Promise<boolean> {
     await mkdir(outDir, { recursive: true });
   }
 
-  const failures = emitPackages(packages);
+  const failures = await emitPackages(packages);
   for (const pkg of packages) {
     try {
       await writePackageFiles(pkg, siblingVersions);
@@ -437,4 +416,4 @@ async function buildPackages(requestedDirs: string[]): Promise<boolean> {
   return failures.size === 0;
 }
 
-process.exit(await buildPackages(process.argv.slice(2)) ? 0 : 1);
+runTool(() => buildPackages(process.argv.slice(2)));
