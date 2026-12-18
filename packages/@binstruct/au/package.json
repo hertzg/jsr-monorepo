@@ -1,6 +1,6 @@
 {
   "name": "@binstruct/au",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sun/NeXT `.au` audio file header",
   "keywords": [
     "binary",

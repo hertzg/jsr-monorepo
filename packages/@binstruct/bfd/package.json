@@ -1,6 +1,6 @@
 {
   "name": "@binstruct/bfd",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "BFD control packet mandatory section (RFC 5880)",
   "keywords": [
     "binary",

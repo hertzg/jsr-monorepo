@@ -1,6 +1,6 @@
 {
   "name": "@binstruct/arp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "ARP packet parsing (RFC 826)",
   "keywords": [
     "binary",

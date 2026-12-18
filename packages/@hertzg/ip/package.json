@@ -1,6 +1,6 @@
 {
   "name": "@hertzg/ip",
-  "version": "5.0.1",
+  "version": "5.0.2",
   "description": "IPv4/IPv6/CIDR utilities",
   "keywords": [
     "ip",

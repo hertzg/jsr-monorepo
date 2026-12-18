@@ -1,6 +1,6 @@
 {
   "name": "@hertzg/wg-conf",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "WireGuard configuration handling",
   "keywords": [
     "wireguard",

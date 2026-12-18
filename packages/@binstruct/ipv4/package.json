@@ -1,6 +1,6 @@
 {
   "name": "@binstruct/ipv4",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "IPv4 packet header parsing",
   "keywords": [
     "binary",

@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.4.1](https://github.com/hertzg/jsr-monorepo/compare/@hertzg/binstruct-v3.4.0...@hertzg/binstruct-v3.4.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* add keywords and a short README to every npm package ([#328](https://github.com/hertzg/jsr-monorepo/issues/328)) ([0a13fdb](https://github.com/hertzg/jsr-monorepo/commit/0a13fdb8e7414c5e4dec37217515f229af8fc2bb))
+
 ## [3.4.0](https://github.com/hertzg/jsr-monorepo/compare/@hertzg/binstruct-v3.3.1...@hertzg/binstruct-v3.4.0) (2026-08-13)
 
 
