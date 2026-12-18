@@ -16,7 +16,7 @@
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">type</span> <span class="tsd-kind-type-alias">Client</span> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#channel">channel</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">channelId</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">ReadableWritablePair</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Uint8Array</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">Uint8Array</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#close">close</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">()</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#droppedblocks">droppedBlocks</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ReadonlyMap</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#request">request</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">request</span><span class="tsd-signature-symbol">:</span> <a href="client.ClientRequest.html" class="tsd-signature-type tsd-kind-type-alias">ClientRequest</a><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><a href="protocol_response.RtspResponse.html" class="tsd-signature-type tsd-kind-type-alias">RtspResponse</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/6231deaa774a6ad6a5daa87f64b072bbaa0a9598/packages/@hertzg/rtsp/client.ts#L200">client.ts:200</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/76b67a347a03ef5dac1ebc9bad09e5e64d6c4b90/packages/@hertzg/rtsp/client.ts#L200">client.ts:200</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -55,7 +55,7 @@ ID claims nothing: it returns a pair whose readable side has failed with
 it.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/6231deaa774a6ad6a5daa87f64b072bbaa0a9598/packages/@hertzg/rtsp/client.ts#L247">client.ts:247</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/76b67a347a03ef5dac1ebc9bad09e5e64d6c4b90/packages/@hertzg/rtsp/client.ts#L247">client.ts:247</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="close"><span>close</span><a href="#close" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">close</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">()</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></div>
@@ -68,7 +68,7 @@ when closing it fails. Calling it again, or after the connection has
 ended some other way, does nothing.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/6231deaa774a6ad6a5daa87f64b072bbaa0a9598/packages/@hertzg/rtsp/client.ts#L264">client.ts:264</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/76b67a347a03ef5dac1ebc9bad09e5e64d6c4b90/packages/@hertzg/rtsp/client.ts#L264">client.ts:264</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="droppedblocks"><span>dropped<wbr/>Blocks</span><a href="#droppedblocks" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">droppedBlocks</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ReadonlyMap</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">&gt;</span></div>
@@ -77,7 +77,7 @@ claimed that Channel ID when they arrived. A live view: it changes as
 blocks are dropped.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/6231deaa774a6ad6a5daa87f64b072bbaa0a9598/packages/@hertzg/rtsp/client.ts#L253">client.ts:253</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/76b67a347a03ef5dac1ebc9bad09e5e64d6c4b90/packages/@hertzg/rtsp/client.ts#L253">client.ts:253</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="request"><span>request</span><a href="#request" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">request</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">request</span><span class="tsd-signature-symbol">:</span> <a href="client.ClientRequest.html" class="tsd-signature-type tsd-kind-type-alias">ClientRequest</a><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><a href="protocol_response.RtspResponse.html" class="tsd-signature-type tsd-kind-type-alias">RtspResponse</a><span class="tsd-signature-symbol">&gt;</span></div>
@@ -99,7 +99,7 @@ the error of the readable or writable side, as it is, after that side
 failed.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/6231deaa774a6ad6a5daa87f64b072bbaa0a9598/packages/@hertzg/rtsp/client.ts#L222">client.ts:222</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/76b67a347a03ef5dac1ebc9bad09e5e64d6c4b90/packages/@hertzg/rtsp/client.ts#L222">client.ts:222</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

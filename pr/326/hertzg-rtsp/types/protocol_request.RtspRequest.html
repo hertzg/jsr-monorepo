@@ -16,7 +16,7 @@
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">type</span> <span class="tsd-kind-type-alias">RtspRequest</span> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#headers">headers</a><span class="tsd-signature-symbol">:</span> <a href="encoding_message.HeaderField.html" class="tsd-signature-type tsd-kind-type-alias">HeaderField</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#messagebody">messageBody</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Uint8Array</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#method">method</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#requesturi">requestUri</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#rtspversion">rtspVersion</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/6231deaa774a6ad6a5daa87f64b072bbaa0a9598/packages/@hertzg/rtsp/protocol/request.ts#L31">protocol/request.ts:31</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/76b67a347a03ef5dac1ebc9bad09e5e64d6c4b90/packages/@hertzg/rtsp/protocol/request.ts#L31">protocol/request.ts:31</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -41,35 +41,35 @@ each name as written. <code>new Headers(request.headers)</code> looks a name up
 whatever its case.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/6231deaa774a6ad6a5daa87f64b072bbaa0a9598/packages/@hertzg/rtsp/protocol/request.ts#L43">protocol/request.ts:43</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/76b67a347a03ef5dac1ebc9bad09e5e64d6c4b90/packages/@hertzg/rtsp/protocol/request.ts#L43">protocol/request.ts:43</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="messagebody"><span>message<wbr/>Body</span><a href="#messagebody" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">messageBody</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Uint8Array</span></div>
 <div class="tsd-comment tsd-typography"><p>The message body, empty when there is none.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/6231deaa774a6ad6a5daa87f64b072bbaa0a9598/packages/@hertzg/rtsp/protocol/request.ts#L45">protocol/request.ts:45</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/76b67a347a03ef5dac1ebc9bad09e5e64d6c4b90/packages/@hertzg/rtsp/protocol/request.ts#L45">protocol/request.ts:45</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="method"><span>method</span><a href="#method" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">method</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>The method, such as <code>&quot;DESCRIBE&quot;</code>, kept as written.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/6231deaa774a6ad6a5daa87f64b072bbaa0a9598/packages/@hertzg/rtsp/protocol/request.ts#L33">protocol/request.ts:33</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/76b67a347a03ef5dac1ebc9bad09e5e64d6c4b90/packages/@hertzg/rtsp/protocol/request.ts#L33">protocol/request.ts:33</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="requesturi"><span>request<wbr/>Uri</span><a href="#requesturi" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">requestUri</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p><code>&quot;*&quot;</code> or an RTSP URI.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/6231deaa774a6ad6a5daa87f64b072bbaa0a9598/packages/@hertzg/rtsp/protocol/request.ts#L35">protocol/request.ts:35</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/76b67a347a03ef5dac1ebc9bad09e5e64d6c4b90/packages/@hertzg/rtsp/protocol/request.ts#L35">protocol/request.ts:35</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="rtspversion"><span>rtsp<wbr/>Version</span><a href="#rtspversion" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">rtspVersion</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>The version, such as <code>&quot;RTSP/2.0&quot;</code> or <code>&quot;RTSP/1.0&quot;</code>, kept as written.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/6231deaa774a6ad6a5daa87f64b072bbaa0a9598/packages/@hertzg/rtsp/protocol/request.ts#L37">protocol/request.ts:37</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/76b67a347a03ef5dac1ebc9bad09e5e64d6c4b90/packages/@hertzg/rtsp/protocol/request.ts#L37">protocol/request.ts:37</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
