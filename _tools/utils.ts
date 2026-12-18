@@ -1,6 +1,31 @@
 import { Glob } from "bun";
 import { basename, dirname, join, resolve } from "node:path";
 
+/**
+ * Runs a tool and exits: 0 when `main` gives `true`, otherwise 1.
+ *
+ * For tools that wait on the TypeScript client, in place of a top-level
+ * `await`. When the compiler process dies, the client never answers. Bun spins
+ * forever on a top-level `await` like that. Without one it runs out of work,
+ * which is `beforeExit`. Bun misses that event in about 1 of 100 such cases, and
+ * the time limit in CI ends those runs.
+ */
+export function runTool(main: () => Promise<boolean>): void {
+  process.once("beforeExit", () => {
+    console.error("The TypeScript compiler process ended before it was done.");
+    process.exit(1);
+  });
+  main().then(
+    (ok) => process.exit(ok ? 0 : 1),
+    (error) => {
+      // Bun prints a SuppressedError without the error that came first.
+      while (error instanceof SuppressedError) error = error.suppressed;
+      console.error(error);
+      process.exit(1);
+    },
+  );
+}
+
 /** Absolute path of the repository root. */
 export const ROOT_DIR = resolve(import.meta.dirname, "..");
 

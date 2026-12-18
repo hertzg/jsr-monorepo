@@ -12,13 +12,15 @@
  */
 import { Glob } from "bun";
 import { dirname, join, relative, resolve } from "node:path";
-import ts from "typescript";
+import { API } from "typescript/async";
+import { isStringLiteralLikeNode } from "typescript/ast/is";
 import {
   getEntryPoints,
   getPackages,
   getRootPackage,
   type PackageInfo,
   ROOT_DIR,
+  runTool,
 } from "./utils.ts";
 
 interface ImportSite {
@@ -42,13 +44,20 @@ function parsePackageName(specifier: string): string {
   return segments.slice(0, specifier.startsWith("@") ? 2 : 1).join("/");
 }
 
-async function listImports(file: string): Promise<ImportSite[]> {
-  const source = await Bun.file(join(ROOT_DIR, file)).text();
-  return ts.preProcessFile(source, true, true).importedFiles.map((ref) => ({
-    file,
-    line: source.slice(0, ref.pos).split("\n").length,
-    specifier: ref.fileName,
-  }));
+/**
+ * Lists every import, re-export and `declare module` of a file, type-only ones
+ * included.
+ */
+async function listImports(api: API, file: string): Promise<ImportSite[]> {
+  await using parsed = await api.createSourceFileFromFile(join(ROOT_DIR, file));
+  const { sourceFile } = parsed;
+  return [...sourceFile.imports, ...sourceFile.moduleAugmentations]
+    .filter(isStringLiteralLikeNode)
+    .map((node) => ({
+      file,
+      line: sourceFile.getLineAndCharacterOfPosition(node.getStart()).line + 1,
+      specifier: node.text,
+    }));
 }
 
 async function listPackageFiles(pkg: PackageInfo): Promise<string[]> {
@@ -88,12 +97,13 @@ function describeSite(site: ImportSite): string {
 }
 
 async function checkPackage(
+  api: API,
   pkg: PackageInfo,
   root: PackageInfo,
 ): Promise<string[]> {
   const importsByFile = new Map<string, ImportSite[]>();
   for (const file of await listPackageFiles(pkg)) {
-    importsByFile.set(file, await listImports(file));
+    importsByFile.set(file, await listImports(api, file));
   }
   const shipped = listShippedFiles(pkg, importsByFile);
 
@@ -165,15 +175,17 @@ async function checkPackage(
   return problems;
 }
 
-async function main(): Promise<void> {
+async function main(): Promise<boolean> {
+  await using api = new API();
   const root = await getRootPackage();
   const problems: string[] = [];
   for (const pkg of await getPackages()) {
-    problems.push(...await checkPackage(pkg, root));
+    problems.push(...await checkPackage(api, pkg, root));
   }
   for (const problem of problems) console.warn(`check_imports: ${problem}`);
-  if (problems.length > 0) process.exit(1);
+  if (problems.length > 0) return false;
   console.log("check_imports: ok");
+  return true;
 }
 
-await main();
+runTool(main);
