@@ -1,6 +1,8 @@
 name: "Pull Request Labeler"
+# Not `pull_request_target`: GitHub blocks it on public repositories by default.
+# On a pull request from a fork the token is read-only, so labels fail there.
 on:
-  - pull_request_target
+  - pull_request
 
 jobs:
   triage:
