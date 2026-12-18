@@ -18,6 +18,11 @@
  * quick sample, meant to be run many times and fed to `bench_diff.ts`. Every
  * file gets its own process, because code that an earlier file made hot
  * changes how fast a later file runs.
+ *
+ * `--json` takes only plain `bench(name, fn)`, without chained calls such as
+ * `.baseline()`. It does not see a slowdown that hits fewer than about 1 in 64
+ * calls: a sample is 64 calls and only a fast sample is kept, so the samples
+ * without a slow call win.
  */
 import { $, Glob, plugin } from "bun";
 import * as mitata from "mitata";
@@ -42,7 +47,10 @@ export interface BenchResult {
   /** Benchmark file, relative to the working directory. */
   origin: string;
   name: string;
-  /** Fastest sample, in nanoseconds per call. */
+  /**
+   * One of the fastest samples, in nanoseconds per call. Above 12 samples
+   * mitata drops the two fastest, so it is the third fastest.
+   */
   time: number;
 }
 
@@ -92,8 +100,8 @@ async function measureBenchFile(file: string): Promise<BenchReport> {
       min_cpu_time: CASE_TIME_MS * 1e6,
       batch_samples: CALLS_PER_SAMPLE,
       // Without these, mitata times single calls when the first ones are slow,
-      // which differs from process to process. The fastest single call hides a
-      // slowdown that does not hit every call.
+      // which differs from process to process. A fast single call would hide
+      // any slowdown that does not hit every call, not just the rare ones.
       batch_threshold: Infinity,
       warmup_threshold: Infinity,
     });

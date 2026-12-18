@@ -16,11 +16,11 @@ function reportRuns(base: string, pr: string): string {
 }
 
 describe("generateReport", () => {
-  it("reports no change when chance gave the PR a few more slow runs", () => {
+  it("reports no change when chance gave the PR more slow runs", () => {
     const fast = [1000, 1010, 1020, 1030, 1040, 1050];
     const slow = [5000, 5010, 5020, 5030, 5040, 5050];
     const base = [...fast, ...fast, ...fast, ...slow];
-    const pr = [...fast, ...fast, ...slow, ...slow];
+    const pr = [...fast, ...slow, ...slow, ...slow];
 
     assertStringIncludes(
       reportRuns(formatRuns(base), formatRuns(pr)),
@@ -43,7 +43,7 @@ describe("generateReport", () => {
 
     assertStringIncludes(
       reportRuns(formatRuns(base), formatRuns(pr)),
-      "| aesDecrypt | 1.01 µs | 1.11 µs | 🔴 +9.85% (1.10x slower) |",
+      "| aesDecrypt | 1.01 µs | 1.11 µs | 🔴 +9.86% (1.10x slower) |",
     );
   });
 
@@ -57,6 +57,26 @@ describe("generateReport", () => {
     assertStringIncludes(
       reportRuns(formatRuns(base), formatRuns(pr)),
       "| 🔴 Regressed | 1 |",
+    );
+  });
+
+  it("prints the real size when luck gave the PR more slow runs", () => {
+    const base = [...Array(52).fill(1000), ...Array(48).fill(5000)];
+    const pr = [...Array(48).fill(1100), ...Array(52).fill(5500)];
+
+    assertStringIncludes(
+      reportRuns(formatRuns(base), formatRuns(pr)),
+      "| aesDecrypt | 5.00 µs | 5.50 µs | 🔴 +10.00% (1.10x slower) |",
+    );
+  });
+
+  it("reports a slowdown when luck gave the PR more fast runs", () => {
+    const base = [...Array(48).fill(1000), ...Array(52).fill(5000)];
+    const pr = [...Array(52).fill(1500), ...Array(48).fill(7500)];
+
+    assertStringIncludes(
+      reportRuns(formatRuns(base), formatRuns(pr)),
+      "🔴 +50.00% (1.50x slower)",
     );
   });
 

@@ -19,7 +19,6 @@
     "lint:labeler": "bun _tools/check_labeler.ts",
     "lint:readme": "bun _tools/check_readme.ts",
     "bench": "bun _tools/bench.ts",
-    "bench:json": "bun _tools/bench.ts --json",
     "build:jsr": "bun _tools/build_jsr.ts",
     "build:npm": "bun _tools/build_npm.ts",
     "verify:npm": "bun _tools/verify_npm.ts",
