@@ -15,7 +15,7 @@
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">IgmpMessage</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#checksum">checksum</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#groupaddress">groupAddress</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#maxresponsetime">maxResponseTime</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#type">type</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/67a9ba4a8ca687cbd697f0e9d6db28098584beeb/packages/@binstruct/igmp/mod.ts#L103">mod.ts:103</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/c45b71ca64b3501767e5d4b5c433c79013d95889/packages/@binstruct/igmp/mod.ts#L103">mod.ts:103</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -37,28 +37,28 @@
 <div class="tsd-comment tsd-typography"><p>Big-endian 16-bit Internet checksum over the entire 8-byte message with this field set to zero. Not auto-computed on encode; use <code>internetChecksum</code> from <code>@binstruct/inet</code>.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/67a9ba4a8ca687cbd697f0e9d6db28098584beeb/packages/@binstruct/igmp/mod.ts#L106">mod.ts:106</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/c45b71ca64b3501767e5d4b5c433c79013d95889/packages/@binstruct/igmp/mod.ts#L106">mod.ts:106</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="groupaddress"><span>group<wbr/>Address</span><a href="#groupaddress" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">groupAddress</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>Multicast group as a raw 32-bit unsigned integer, or <code>0</code> for a General Query. See <a href="https://jsr.io/@hertzg/ip"><code>@hertzg/ip</code></a> for conversion to/from dotted-quad strings.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/67a9ba4a8ca687cbd697f0e9d6db28098584beeb/packages/@binstruct/igmp/mod.ts#L107">mod.ts:107</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/c45b71ca64b3501767e5d4b5c433c79013d95889/packages/@binstruct/igmp/mod.ts#L107">mod.ts:107</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="maxresponsetime"><span>max<wbr/>Response<wbr/>Time</span><a href="#maxresponsetime" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">maxResponseTime</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>Max Response Time in units of 1/10 second; meaningful only on Membership Query messages, <code>0</code> otherwise.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/67a9ba4a8ca687cbd697f0e9d6db28098584beeb/packages/@binstruct/igmp/mod.ts#L105">mod.ts:105</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/c45b71ca64b3501767e5d4b5c433c79013d95889/packages/@binstruct/igmp/mod.ts#L105">mod.ts:105</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="type"><span>type</span><a href="#type" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">type</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>Message type. See <a href="../variables/IGMP_TYPE.html" class="tsd-kind-variable"><code>IGMP_TYPE</code></a>.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/67a9ba4a8ca687cbd697f0e9d6db28098584beeb/packages/@binstruct/igmp/mod.ts#L104">mod.ts:104</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/hertzg/jsr-monorepo/blob/c45b71ca64b3501767e5d4b5c433c79013d95889/packages/@binstruct/igmp/mod.ts#L104">mod.ts:104</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
