@@ -7,8 +7,8 @@
  * Each file holds the output of many runs, taken in turns: base, PR, base, PR.
  * One run is one sample. A benchmark counts as changed only when its base and
  * PR runs are spread differently (two-sample Kolmogorov-Smirnov test) and the
- * medians are also clearly apart. The spread inside one run is not used: it
- * says nothing about how much two runs of the same code differ.
+ * typical change is also large enough. The spread inside one run is not used:
+ * it says nothing about how much two runs of the same code differ.
  *
  * The test fits because run times come in groups, one per JIT tier that the
  * code can end up in. A slowdown moves every group, and the test sees that
@@ -22,7 +22,7 @@ import type { BenchReport } from "./bench.ts";
  */
 const MAX_FALSE_ALARM_RATE = 1 / 5000;
 
-/** Smaller changes of the median are not reported, however consistent. */
+/** Smaller changes are not reported, however consistent. */
 const MIN_CHANGE = 0.05;
 
 interface ParsedBenchmark {
@@ -59,6 +59,29 @@ function median(values: number[]): number {
   return values.toSorted((a, b) => a - b)[Math.floor(values.length / 2)];
 }
 
+/**
+ * Pairs the runs of both sides by rank, fastest with fastest and so on, and
+ * returns the pair with the middle ratio. Its ratio is the size of the change,
+ * and its times are what the report shows, so a row always adds up.
+ *
+ * Comparing the medians instead would mostly measure luck: when about half the
+ * runs got the slow JIT tier, the median lands in either group. The price: a PR
+ * that only makes the slow tier more likely shows once over half the runs move.
+ */
+function typicalPair(
+  baseTimes: number[],
+  prTimes: number[],
+): { baseTime: number; prTime: number } {
+  const base = baseTimes.toSorted((a, b) => a - b);
+  const pairs = prTimes.toSorted((a, b) => a - b).map((prTime, rank) => ({
+    // The run at the same relative rank, in case one side has fewer runs.
+    baseTime: base[Math.floor((rank + 0.5) * base.length / prTimes.length)],
+    prTime,
+  }));
+  pairs.sort((a, b) => a.prTime / a.baseTime - b.prTime / b.baseTime);
+  return pairs[Math.floor(pairs.length / 2)];
+}
+
 /** Share of the runs that took at most `time`, from 0 to 1. */
 function shareWithin(times: number[], time: number): number {
   return times.filter((other) => other <= time).length / times.length;
@@ -84,7 +107,8 @@ function classifyChange(
     -Math.log(MAX_FALSE_ALARM_RATE / 2) / 2 *
       (1 / baseTimes.length + 1 / prTimes.length),
   );
-  const ratio = median(prTimes) / median(baseTimes);
+  const { baseTime, prTime } = typicalPair(baseTimes, prTimes);
+  const ratio = prTime / baseTime;
   if (
     ratio > 1 + MIN_CHANGE && widestLead(baseTimes, prTimes) > chanceLead
   ) {
@@ -200,8 +224,7 @@ export function generateReport(
           key,
           name,
           origin,
-          baseTime: median(base.times),
-          prTime: median(pr.times),
+          ...typicalPair(base.times, pr.times),
           type,
         });
       } else if (pr && !base) {
