@@ -10,29 +10,40 @@
  *
  * `_bench/` directories hold comparisons against third-party packages. A
  * directory scan skips them, because `_tools/bench_diff.ts` compares base
- * against head and the competitor numbers are the same on both sides. Name
- * one explicitly to run it: `bun _tools/bench.ts packages/@hertzg/ip/_bench`.
+ * against head and the comparison library numbers are the same on both sides.
+ * Name one explicitly to run it:
+ * `bun _tools/bench.ts packages/@hertzg/ip/_bench`.
  *
- * `--json` prints one `BenchReport` on stdout, the input of `bench_diff.ts`.
+ * `--json` prints one `BenchReport` per file, one per line. It is a single
+ * quick sample, meant to be run many times and fed to `bench_diff.ts`. Every
+ * file gets its own process, because code that an earlier file made hot
+ * changes how fast a later file runs.
  */
-import { Glob } from "bun";
-import { run } from "mitata";
+import { $, Glob, plugin } from "bun";
+import * as mitata from "mitata";
 import { stat } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { ROOT_DIR } from "./utils.ts";
 
-/** One benchmark case. Durations are nanoseconds per iteration. */
+/**
+ * Time given to one case with `--json`. How fast JavaScriptCore makes a
+ * function is partly luck, and the luck holds for the whole process: the same
+ * AES code can run 5x slower in one process than in the next. Many short
+ * processes average that out, one long process cannot.
+ */
+const CASE_TIME_MS = 20;
+
+/** Calls per timed sample with `--json`. mitata's 4096 do not fit the time. */
+const CALLS_PER_SAMPLE = 64;
+
+/** One benchmark case, measured in one process. */
 export interface BenchResult {
-  /** Benchmark file, relative to the repository root. */
+  /** Benchmark file, relative to the working directory. */
   origin: string;
   name: string;
-  avg: number;
-  min: number;
-  max: number;
-  p75: number;
-  p99: number;
-  iterations: number;
+  /** Fastest sample, in nanoseconds per call. */
+  time: number;
 }
 
 export interface BenchReport {
@@ -49,46 +60,73 @@ async function listBenchFiles(path: string): Promise<string[]> {
   return files.sort();
 }
 
-async function runBenchFile(
-  file: string,
-  format: "quiet" | "mitata",
-): Promise<BenchResult[]> {
-  const origin = relative(ROOT_DIR, resolve(file));
-  if (format === "mitata") console.log(`\n${origin}`);
+async function importBenchFile(file: string): Promise<void> {
   await import(pathToFileURL(resolve(file)).href);
-  const { benchmarks } = await run({ format, throw: true });
-  return benchmarks.flatMap((trial) =>
-    trial.runs.flatMap((trialRun) =>
-      trialRun.stats
-        ? [{
-          origin,
-          name: trialRun.name,
-          avg: trialRun.stats.avg,
-          min: trialRun.stats.min,
-          max: trialRun.stats.max,
-          p75: trialRun.stats.p75,
-          p99: trialRun.stats.p99,
-          iterations: trialRun.stats.samples.length,
-        }]
-        : []
-    )
-  );
+}
+
+/**
+ * Measures one file with mitata's `measure()`. `run()` has no setting for the
+ * time per case and needs about 40 s for what this does in 1 s. `measure()`
+ * takes the function itself, so `bench()` is replaced to collect it.
+ */
+async function measureBenchFile(file: string): Promise<BenchReport> {
+  const cases: { name: string; fn: () => unknown }[] = [];
+  const bench = (name: string, fn: () => unknown) => {
+    cases.push({ name, fn });
+  };
+  plugin({
+    name: "collect-benchmarks",
+    setup(build) {
+      build.module("mitata", () => ({
+        loader: "object",
+        exports: { ...mitata, bench },
+      }));
+    },
+  });
+  await importBenchFile(file);
+
+  const origin = relative(process.cwd(), resolve(file));
+  const benches: BenchResult[] = [];
+  for (const { name, fn } of cases) {
+    const { min } = await mitata.measure(fn, {
+      min_cpu_time: CASE_TIME_MS * 1e6,
+      batch_samples: CALLS_PER_SAMPLE,
+      // Without these, mitata times single calls when the first ones are slow,
+      // which differs from process to process. The fastest single call hides a
+      // slowdown that does not hit every call.
+      batch_threshold: Infinity,
+      warmup_threshold: Infinity,
+    });
+    benches.push({ origin, name, time: min });
+  }
+  return { benches };
 }
 
 async function main(args: string[]): Promise<void> {
   const isJson = args.includes("--json");
   const paths = args.filter((arg) => arg !== "--json");
 
-  const benches: BenchResult[] = [];
+  const files: string[] = [];
   for (const path of paths.length ? paths : [join(ROOT_DIR, "packages")]) {
-    for (const file of await listBenchFiles(path)) {
-      benches.push(...await runBenchFile(file, isJson ? "quiet" : "mitata"));
-    }
+    files.push(...await listBenchFiles(path));
   }
 
-  if (isJson) {
-    const report: BenchReport = { benches };
-    console.log(JSON.stringify(report, null, 2));
+  if (!isJson) {
+    for (const file of files) {
+      console.log(`\n${relative(ROOT_DIR, resolve(file))}`);
+      await importBenchFile(file);
+      await mitata.run({ throw: true });
+    }
+    return;
+  }
+
+  if (files.length === 1) {
+    console.log(JSON.stringify(await measureBenchFile(files[0])));
+    return;
+  }
+
+  for (const file of files) {
+    await $`${process.execPath} ${import.meta.path} --json ${file}`;
   }
 }
 

@@ -19,33 +19,30 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Check out the base branch next to it
+        # The checkout above is the PR already merged into main. Its first
+        # parent is that main, so the PR is the only difference between the two.
+        run: git worktree add ../base HEAD^1
+
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
 
-      - name: Run benchmarks on PR branch
+      - name: Install dependencies
         run: |
           bun install --frozen-lockfile
-          bun run --silent bench:json > bench-pr.json || true
+          (cd ../base && bun install --frozen-lockfile)
 
-      - name: Checkout base branch
+      - name: Run benchmarks on both branches
+        # In turns, so a machine that slows down slows both sides. Both use the
+        # tool of the PR, so a change to it cannot look like a change in speed.
         run: |
-          git checkout ${{ github.event.pull_request.base.sha }}
-
-      - name: Run benchmarks on base branch
-        # A base from before the Bun migration has no lockfile or bench script.
-        # The report then shows every benchmark as new.
-        run: |
-          bun install --frozen-lockfile && bun run --silent bench:json > bench-base.json || true
-
-      - name: Checkout PR branch
-        run: |
-          git checkout ${{ github.event.pull_request.head.sha }}
+          for run in $(seq 100); do
+            (cd ../base && bun "$GITHUB_WORKSPACE/_tools/bench.ts" --json packages) >> bench-base.jsonl
+            bun _tools/bench.ts --json packages >> bench-pr.jsonl
+          done
 
       - name: Compare benchmarks and generate report
-        id: bench-diff
-        run: |
-          bun install --frozen-lockfile
-          bun _tools/bench_diff.ts bench-base.json bench-pr.json > bench-report.md
+        run: bun _tools/bench_diff.ts bench-base.jsonl bench-pr.jsonl > bench-report.md
 
       - name: Find existing comment
         uses: peter-evans/find-comment@v4
