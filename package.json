@@ -92,6 +92,6 @@
     "mitata": "^1.0.34",
     "oxlint": "^1.94.0",
     "typedoc": "^0.28.20",
-    "typescript": "^5.9.0"
+    "typescript": "^7.0.0"
   }
 }
