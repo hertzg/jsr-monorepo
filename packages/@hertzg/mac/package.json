@@ -1,6 +1,6 @@
 {
   "name": "@hertzg/mac",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "EUI-48 MAC address parse/stringify",
   "keywords": [
     "mac-address",

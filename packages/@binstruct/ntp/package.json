@@ -1,6 +1,6 @@
 {
   "name": "@binstruct/ntp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "NTPv4 packet header parsing (RFC 5905)",
   "keywords": [
     "binary",

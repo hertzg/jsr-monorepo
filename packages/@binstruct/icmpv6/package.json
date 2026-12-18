@@ -1,6 +1,6 @@
 {
   "name": "@binstruct/icmpv6",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "ICMPv6 message parsing (RFC 4443)",
   "keywords": [
     "binary",

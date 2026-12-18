@@ -1,6 +1,6 @@
 {
   "name": "@binstruct/mp3",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MPEG audio (MP3) frame header parsing",
   "keywords": [
     "binary",

@@ -1,6 +1,6 @@
 {
   "name": "@binstruct/vxlan",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "VXLAN header encoding/decoding (RFC 7348)",
   "keywords": [
     "binary",

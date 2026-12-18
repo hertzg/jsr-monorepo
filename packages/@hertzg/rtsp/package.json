@@ -1,6 +1,6 @@
 {
   "name": "@hertzg/rtsp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "RTSP connection over a byte stream pair (messages, interleaved binary data, request/response by CSeq)",
   "keywords": [
     "rtsp",

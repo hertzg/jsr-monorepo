@@ -1,6 +1,6 @@
 {
   "name": "@binstruct/tls-record",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TLS record layer header parsing (RFC 8446 section 5.1)",
   "keywords": [
     "binary",

@@ -1,6 +1,6 @@
 {
   "name": "@hertzg/reolink-api",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Reolink camera client over Baichuan (events, siren, privacy mode, snapshot, PTZ, live stream with AI boxes)",
   "keywords": [
     "reolink",

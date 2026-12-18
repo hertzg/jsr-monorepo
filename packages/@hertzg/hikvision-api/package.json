@@ -1,6 +1,6 @@
 {
   "name": "@hertzg/hikvision-api",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Hikvision ISAPI client (alert stream, device info, channels, motion grid, smart rules)",
   "keywords": [
     "hikvision",

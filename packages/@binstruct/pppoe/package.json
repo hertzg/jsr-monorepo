@@ -1,6 +1,6 @@
 {
   "name": "@binstruct/pppoe",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "PPPoE header parsing (RFC 2516)",
   "keywords": [
     "binary",

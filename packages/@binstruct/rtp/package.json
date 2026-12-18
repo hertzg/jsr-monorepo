@@ -1,6 +1,6 @@
 {
   "name": "@binstruct/rtp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "RTP fixed header parsing (RFC 3550)",
   "keywords": [
     "binary",

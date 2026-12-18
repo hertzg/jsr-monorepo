@@ -1,6 +1,6 @@
 {
   "name": "@binstruct/ico",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "ICO/CUR icon directory header parsing",
   "keywords": [
     "binary",

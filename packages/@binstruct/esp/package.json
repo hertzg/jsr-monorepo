@@ -1,6 +1,6 @@
 {
   "name": "@binstruct/esp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "IPsec ESP header parsing (RFC 4303)",
   "keywords": [
     "binary",

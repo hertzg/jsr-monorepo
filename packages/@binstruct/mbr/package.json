@@ -1,6 +1,6 @@
 {
   "name": "@binstruct/mbr",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Master Boot Record (MBR) partition table parsing",
   "keywords": [
     "binary",

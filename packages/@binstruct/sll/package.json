@@ -1,6 +1,6 @@
 {
   "name": "@binstruct/sll",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Linux cooked capture (DLT_LINUX_SLL) header parsing",
   "keywords": [
     "binary",

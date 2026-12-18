@@ -1,6 +1,6 @@
 {
   "name": "@binstruct/ipv6",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "IPv6 fixed header parsing (RFC 8200)",
   "keywords": [
     "binary",

@@ -1,6 +1,6 @@
 {
   "name": "@binstruct/vlan",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "IEEE 802.1Q VLAN tag encoding/decoding",
   "keywords": [
     "binary",

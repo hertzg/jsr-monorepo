@@ -1,6 +1,6 @@
 {
   "name": "@binstruct/png",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "PNG file format support",
   "keywords": [
     "binary",

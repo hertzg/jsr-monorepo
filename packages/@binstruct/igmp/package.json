@@ -1,6 +1,6 @@
 {
   "name": "@binstruct/igmp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "IGMPv2 message parsing (RFC 2236)",
   "keywords": [
     "binary",

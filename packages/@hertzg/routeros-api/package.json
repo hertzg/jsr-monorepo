@@ -1,6 +1,6 @@
 {
   "name": "@hertzg/routeros-api",
-  "version": "0.1.2",
+  "version": "1.0.0",
   "description": "MikroTik RouterOS API client",
   "keywords": [
     "mikrotik",
