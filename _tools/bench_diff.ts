@@ -1,54 +1,102 @@
 /**
- * Compares two `bun _tools/bench.ts --json` outputs and generates a markdown
- * diff report.
+ * Compares two sets of `bun _tools/bench.ts --json` runs and generates a
+ * markdown diff report.
  *
- * Usage: bun _tools/bench_diff.ts <base.json> <pr.json>
+ * Usage: bun _tools/bench_diff.ts <base.jsonl> <pr.jsonl>
+ *
+ * Each file holds the output of many runs, taken in turns: base, PR, base, PR.
+ * One run is one sample. A benchmark counts as changed only when its base and
+ * PR runs are spread differently (two-sample Kolmogorov-Smirnov test) and the
+ * medians are also clearly apart. The spread inside one run is not used: it
+ * says nothing about how much two runs of the same code differ.
+ *
+ * The test fits because run times come in groups, one per JIT tier that the
+ * code can end up in. A slowdown moves every group, and the test sees that
+ * even when the groups themselves are far apart.
  */
 import type { BenchReport } from "./bench.ts";
+
+/**
+ * How often an unchanged benchmark may look changed: once in 5000 comparisons.
+ * Fewer than 10 runs per side can never be that certain.
+ */
+const MAX_FALSE_ALARM_RATE = 1 / 5000;
+
+/** Smaller changes of the median are not reported, however consistent. */
+const MIN_CHANGE = 0.05;
 
 interface ParsedBenchmark {
   name: string;
   origin: string;
-  avg: number;
-  min: number;
-  max: number;
-  p75: number;
-  p99: number;
-  iterations: number;
-  noise: number; // (max - min) / avg — natural variance of this benchmark
+  /** One time per run, in nanoseconds per call. */
+  times: number[];
 }
 
-function parseBenchmarkFile(content: string): Map<string, ParsedBenchmark> {
+/** Reads the output of many `bench.ts --json` runs, one report per line. */
+export function parseBenchmarkRuns(
+  content: string,
+): Map<string, ParsedBenchmark> {
+  // Not `JSONL.parse`: it returns what came before a bad line as if that
+  // were everything.
+  const { values, done, error } = Bun.JSONL.parseChunk(content);
+  if (error) throw error;
+  if (!done) throw new Error("Benchmark output stops in the middle of a line");
+
   const benchmarks = new Map<string, ParsedBenchmark>();
-
-  if (!content.trim()) {
-    return benchmarks;
-  }
-
-  // Find the JSON object in the content (skip any non-JSON lines like task output)
-  const jsonMatch = content.match(/\{[\s\S]*\}/);
-  if (!jsonMatch) {
-    return benchmarks;
-  }
-
-  try {
-    const output = JSON.parse(jsonMatch[0]) as BenchReport;
-
-    if (!output.benches || !Array.isArray(output.benches)) {
-      return benchmarks;
+  for (const { benches } of values as BenchReport[]) {
+    for (const { origin, name, time } of benches) {
+      const key = `${origin}::${name}`;
+      const benchmark = benchmarks.get(key) ?? { name, origin, times: [] };
+      benchmark.times.push(time);
+      benchmarks.set(key, benchmark);
     }
-
-    for (const bench of output.benches) {
-      benchmarks.set(`${bench.origin}::${bench.name}`, {
-        ...bench,
-        noise: bench.avg > 0 ? (bench.max - bench.min) / bench.avg : 0,
-      });
-    }
-  } catch {
-    // Unable to parse JSON
   }
 
   return benchmarks;
+}
+
+function median(values: number[]): number {
+  return values.toSorted((a, b) => a - b)[Math.floor(values.length / 2)];
+}
+
+/** Share of the runs that took at most `time`, from 0 to 1. */
+function shareWithin(times: number[], time: number): number {
+  return times.filter((other) => other <= time).length / times.length;
+}
+
+/**
+ * Kolmogorov-Smirnov statistic for one direction: the widest lead `fast` has
+ * over `slow` in the share of runs that finish within some time. 1 when every
+ * run of `fast` beats every run of `slow`.
+ */
+function widestLead(fast: number[], slow: number[]): number {
+  return Math.max(
+    ...fast.map((time) => shareWithin(fast, time) - shareWithin(slow, time)),
+  );
+}
+
+function classifyChange(
+  baseTimes: number[],
+  prTimes: number[],
+): "improved" | "regressed" | "unchanged" {
+  // The lead that two sets of runs of the same code reach by chance.
+  const chanceLead = Math.sqrt(
+    -Math.log(MAX_FALSE_ALARM_RATE / 2) / 2 *
+      (1 / baseTimes.length + 1 / prTimes.length),
+  );
+  const ratio = median(prTimes) / median(baseTimes);
+  if (
+    ratio > 1 + MIN_CHANGE && widestLead(baseTimes, prTimes) > chanceLead
+  ) {
+    return "regressed";
+  }
+  if (
+    ratio < 1 - MIN_CHANGE && widestLead(prTimes, baseTimes) > chanceLead
+  ) {
+    return "improved";
+  }
+
+  return "unchanged";
 }
 
 function formatDuration(ns: number): string {
@@ -63,20 +111,13 @@ function formatDuration(ns: number): string {
   }
 }
 
-function formatChange(
-  baseAvg: number,
-  prAvg: number,
-  noiseFloor: number,
-): string {
-  const diff = ((prAvg - baseAvg) / baseAvg) * 100;
-  const sign = diff > 0 ? "+" : "";
-  const thresholdPct = noiseFloor * 100;
-  const emoji = diff > thresholdPct ? "🔴" : diff < -thresholdPct ? "🟢" : "⚪";
-  return `${emoji} ${sign}${diff.toFixed(2)}%`;
+function formatChange(baseTime: number, prTime: number): string {
+  const diff = ((prTime - baseTime) / baseTime) * 100;
+  return diff > 0 ? `🔴 +${diff.toFixed(2)}%` : `🟢 ${diff.toFixed(2)}%`;
 }
 
-function formatSpeedChange(baseAvg: number, prAvg: number): string {
-  const ratio = baseAvg / prAvg;
+function formatSpeedChange(baseTime: number, prTime: number): string {
+  const ratio = baseTime / prTime;
   if (ratio >= 1) {
     return `${ratio.toFixed(2)}x faster`;
   } else {
@@ -84,7 +125,8 @@ function formatSpeedChange(baseAvg: number, prAvg: number): string {
   }
 }
 
-function generateReport(
+/** Writes the markdown report that the workflow posts on the pull request. */
+export function generateReport(
   baseBenchmarks: Map<string, ParsedBenchmark>,
   prBenchmarks: Map<string, ParsedBenchmark>,
 ): string {
@@ -127,10 +169,8 @@ function generateReport(
     key: string;
     name: string;
     origin: string;
-    baseAvg?: number;
-    prAvg?: number;
-    change?: number;
-    noiseFloor?: number;
+    baseTime?: number;
+    prTime?: number;
     type: "improved" | "regressed" | "new" | "removed";
   }> = [];
 
@@ -149,43 +189,27 @@ function generateReport(
       const key = `${origin}::${name}`;
 
       if (base && pr) {
-        const changePct = ((pr.avg - base.avg) / base.avg) * 100;
-        // Use the larger noise floor of the two runs as the threshold
-        const noiseFloor = Math.max(base.noise, pr.noise);
-        const thresholdPct = noiseFloor * 100;
-        if (changePct > thresholdPct) {
-          totalRegressed++;
-          significantResults.push({
-            key,
-            name,
-            origin,
-            baseAvg: base.avg,
-            prAvg: pr.avg,
-            change: changePct,
-            noiseFloor,
-            type: "regressed",
-          });
-        } else if (changePct < -thresholdPct) {
-          totalImproved++;
-          significantResults.push({
-            key,
-            name,
-            origin,
-            baseAvg: base.avg,
-            prAvg: pr.avg,
-            change: changePct,
-            noiseFloor,
-            type: "improved",
-          });
-        } else {
+        const type = classifyChange(base.times, pr.times);
+        if (type === "unchanged") {
           totalUnchanged++;
+          continue;
         }
+        if (type === "regressed") totalRegressed++;
+        if (type === "improved") totalImproved++;
+        significantResults.push({
+          key,
+          name,
+          origin,
+          baseTime: median(base.times),
+          prTime: median(pr.times),
+          type,
+        });
       } else if (pr && !base) {
         significantResults.push({
           key,
           name,
           origin,
-          prAvg: pr.avg,
+          prTime: median(pr.times),
           type: "new",
         });
         totalNew++;
@@ -194,7 +218,7 @@ function generateReport(
           key,
           name,
           origin,
-          baseAvg: base.avg,
+          baseTime: median(base.times),
           type: "removed",
         });
         totalRemoved++;
@@ -206,7 +230,7 @@ function generateReport(
 
   if (!hasSignificantChanges) {
     lines.push(
-      `No significant changes detected. ${totalUnchanged} benchmark(s) within their noise floor.\n`,
+      `No significant changes detected. ${totalUnchanged} benchmark(s) compared.\n`,
     );
     return lines.join("\n");
   }
@@ -215,10 +239,10 @@ function generateReport(
   lines.push("| Category | Count |");
   lines.push("|----------|-------|");
   if (totalImproved > 0) {
-    lines.push(`| 🟢 Improved (beyond noise floor) | ${totalImproved} |`);
+    lines.push(`| 🟢 Improved | ${totalImproved} |`);
   }
   if (totalRegressed > 0) {
-    lines.push(`| 🔴 Regressed (beyond noise floor) | ${totalRegressed} |`);
+    lines.push(`| 🔴 Regressed | ${totalRegressed} |`);
   }
   if (totalNew > 0) lines.push(`| 🆕 New | ${totalNew} |`);
   if (totalRemoved > 0) lines.push(`| 🗑️ Removed | ${totalRemoved} |`);
@@ -244,26 +268,22 @@ function generateReport(
     for (
       const result of originResults.sort((a, b) => a.name.localeCompare(b.name))
     ) {
-      if (result.baseAvg !== undefined && result.prAvg !== undefined) {
-        const change = formatChange(
-          result.baseAvg,
-          result.prAvg,
-          result.noiseFloor ?? 0,
-        );
-        const speed = formatSpeedChange(result.baseAvg, result.prAvg);
+      if (result.baseTime !== undefined && result.prTime !== undefined) {
+        const change = formatChange(result.baseTime, result.prTime);
+        const speed = formatSpeedChange(result.baseTime, result.prTime);
         lines.push(
-          `| ${result.name} | ${formatDuration(result.baseAvg)} | ${
-            formatDuration(result.prAvg)
+          `| ${result.name} | ${formatDuration(result.baseTime)} | ${
+            formatDuration(result.prTime)
           } | ${change} (${speed}) |`,
         );
-      } else if (result.prAvg !== undefined) {
+      } else if (result.prTime !== undefined) {
         lines.push(
-          `| ${result.name} | - | ${formatDuration(result.prAvg)} | 🆕 New |`,
+          `| ${result.name} | - | ${formatDuration(result.prTime)} | 🆕 New |`,
         );
-      } else if (result.baseAvg !== undefined) {
+      } else if (result.baseTime !== undefined) {
         lines.push(
           `| ${result.name} | ${
-            formatDuration(result.baseAvg)
+            formatDuration(result.baseTime)
           } | - | 🗑️ Removed |`,
         );
       }
@@ -283,33 +303,14 @@ async function main() {
   const args = process.argv.slice(2);
 
   if (args.length !== 2) {
-    console.error("Usage: bench_diff.ts <base.json> <pr.json>");
+    console.error("Usage: bench_diff.ts <base.jsonl> <pr.jsonl>");
     process.exit(1);
   }
 
-  const [baseFile, prFile] = args;
-
-  let baseContent = "";
-  let prContent = "";
-
-  try {
-    baseContent = await Bun.file(baseFile).text();
-  } catch {
-    // Base file might not exist if benchmarks are new
-  }
-
-  try {
-    prContent = await Bun.file(prFile).text();
-  } catch {
-    console.error(`Error: Cannot read PR benchmark file: ${prFile}`);
-    process.exit(1);
-  }
-
-  const baseBenchmarks = parseBenchmarkFile(baseContent);
-  const prBenchmarks = parseBenchmarkFile(prContent);
-
-  const report = generateReport(baseBenchmarks, prBenchmarks);
-  console.log(report);
+  const [baseRuns, prRuns] = await Promise.all(
+    args.map(async (file) => parseBenchmarkRuns(await Bun.file(file).text())),
+  );
+  console.log(generateReport(baseRuns, prRuns));
 }
 
-main();
+if (import.meta.main) await main();
